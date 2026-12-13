@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageHero, SectionHead, Accordion, CTA } from '../components/UI'
 import { Arrow } from '../components/Icons'
-import { useCountdown } from '../lib/hooks'
+import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
 
 const TYPES = [
@@ -12,13 +12,13 @@ const TYPES = [
 ]
 
 function Countdown({ ne }) {
-  const c = useCountdown(DATES.localTermsEnd)
-  const L = ne ? ['दिन', 'घण्टा', 'मिनेट', 'सेकेन्ड'] : ['Days', 'Hours', 'Minutes', 'Seconds']
+  const d = daysUntil(DATES.localTermsEnd)
   return (
-    <div className="glass widget" style={{ maxWidth: 520, marginTop: '2rem' }}>
-      <div className="widget-title"><span>{ne ? 'हालको कार्यकाल सकिन बाँकी' : 'Until current local terms end (19 May 2027)'}</span><span className="live">Live</span></div>
-      <div className="countdown"><div><b>{c.days}</b><span>{L[0]}</span></div><div><b>{c.hours}</b><span>{L[1]}</span></div><div><b>{c.minutes}</b><span>{L[2]}</span></div><div><b>{c.seconds}</b><span>{L[3]}</span></div></div>
-    </div>
+    <dl className="hero-facts">
+      <div><dt>{ne ? 'हालको कार्यकाल सकिन बाँकी' : 'Days until current terms end'}</dt><dd>{d}</dd></div>
+      <div><dt>{ne ? 'स्थानीय तह' : 'Local governments'}</dt><dd>{ne ? '७५३' : '753'}</dd></div>
+      <div><dt>{ne ? 'वडा' : 'Wards'}</dt><dd>{ne ? '६,७४३' : '6,743'}</dd></div>
+    </dl>
   )
 }
 
@@ -31,7 +31,7 @@ function Ward() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: '.6rem' }}>
         {seats.map(([l, c], i) => (
           <div key={i} style={{ textAlign: 'center' }}>
-            <div style={{ aspectRatio: '1', borderRadius: '50%', background: c, display: 'grid', placeItems: 'center', color: '#fff', fontFamily: 'var(--serif)', fontSize: '1.4rem' }}>{i + 1}</div>
+            <div style={{ aspectRatio: '1', borderRadius: '50%', background: c, display: 'grid', placeItems: 'center', color: '#fff', fontSize: '1.3rem', fontWeight: 800 }}>{i + 1}</div>
             <p className="small" style={{ marginTop: '.5rem' }}>{l}</p>
           </div>
         ))}
@@ -146,7 +146,7 @@ export function LocalElection2027Ne() {
           <SectionHead eyebrow="केका लागि निर्वाचन" title="७५३ स्थानीय तह र ६,७४३ वडा" id="ne-what">महानगरपालिका, उपमहानगरपालिका, नगरपालिका र गाउँपालिकाले पहिलो हुने निर्वाचित हुने प्रणालीबाट आफ्नो नेतृत्व चुन्छन्।</SectionHead>
           <div className="grid g4">
             {[['महानगरपालिका', '६', 'प्रमुख र उपप्रमुख'], ['उपमहानगरपालिका', '११', 'प्रमुख र उपप्रमुख'], ['नगरपालिका', '२७६', 'प्रमुख र उपप्रमुख'], ['गाउँपालिका', '४६०', 'अध्यक्ष र उपाध्यक्ष']].map(([t, n, l], k) => (
-              <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.06}s` }}><p style={{ fontFamily: 'var(--serif)', fontSize: '2.6rem', margin: 0, fontWeight: 600 }}>{n}</p><h3>{t}</h3><p style={{ margin: 0 }}>{l}</p></div>
+              <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.06}s` }}><p className="big-num">{n}</p><h3>{t}</h3><p style={{ margin: 0 }}>{l}</p></div>
             ))}
           </div>
           <div className="note" style={{ marginTop: '1.5rem' }}>प्रत्येक वडाले एक वडाध्यक्ष र चार वडा सदस्य चुन्छ। चार वडा सदस्यमध्ये दुई जना महिला हुनुपर्छ, जसमध्ये एक जना दलित महिला हुनुपर्छ। सन् २०२२ को स्थानीय निर्वाचनमा १ करोड ७७ लाख मतदाता दर्ता थिए र मतदान करिब ७१ प्रतिशत भएको थियो।</div>

@@ -50,12 +50,7 @@ export default function Services() {
   return (
     <>
       <PageHero eyebrow="Services" title="Four pillars across the democratic continuum" photo="workshop"
-        lede="From the first explainer a citizen reads to the first briefing a new representative receives, our services connect. Policy research runs through all of them.">
-        <div className="hero-meta">
-          {PILLARS.map((p) => <a className="chip" key={p.id} href={`#${p.id}`} onClick={() => setActive(p.id)}>{p.n} · {p.title.split(' ')[0]} {p.title.split(' ')[1]}</a>)}
-          <a className="chip" href="#research">Policy research</a>
-        </div>
-      </PageHero>
+        lede="From the first explainer a citizen reads to the first briefing a new representative receives, our services connect. Policy research runs through all of them." />
 
       <section className="section" aria-labelledby="pillars-title">
         {PILLARS.map((p) => <span key={p.id} id={p.id} style={{ position: 'relative', top: -40 }} />)}

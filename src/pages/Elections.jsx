@@ -5,7 +5,7 @@ import { PageHero, SectionHead, Tabs, Seg, PartyChip, SubNav, CTA } from '../com
 import { Hemicycle, StackBar, Bar } from '../components/Charts'
 import { Arrow, I } from '../components/Icons'
 import { party } from '../lib/parties'
-import { fmt, useCountdown } from '../lib/hooks'
+import { fmt, daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
 
 const PROVINCES = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim']
@@ -14,19 +14,19 @@ const FED_SEATS = { Koshi: 28, Madhesh: 32, Bagmati: 33, Gandaki: 18, Lumbini: 2
 
 const ELECTIONS = {
   fed: {
-    label: 'Federal · 2026', title: 'House of Representatives, 5 March 2026',
+    label: 'Federal 2026', title: 'House of Representatives, 5 March 2026',
     kpis: [['Election day', '5 Mar 2026'], ['Seats', '275', '165 FPTP + 110 PR'], ['Registered voters', '18,903,689'], ['Turnout', '59.7%', 'PR ballot'], ['Valid votes', '10,540,090', 'FPTP, 165 seats']],
     notes: ['Only the House of Representatives was elected on 5 March 2026. Provincial assemblies elected in 2022 continue until November 2027.', 'PR seats are allocated only to parties with at least 3% of the PR vote. Six parties crossed it.', 'PR seats are allocated nationally, not by province; province views show FPTP seats only.'],
     sources: [['Election Commission of Nepal, HoR 2082 (2026) results portal', 'https://result.election.gov.np/MapElectionResult2082.aspx'], ['Wikipedia, 2026 Nepalese general election (compiled from EC data)', 'https://en.wikipedia.org/wiki/2026_Nepalese_general_election'], ['The Kathmandu Post, PR vote counting completes', 'https://kathmandupost.com/national/2026/03/11/pr-vote-counting-completes-rsp-secures-highest-votes']]
   },
   prov: {
-    label: 'Provincial · 2022', title: 'Provincial assemblies, 20 November 2022',
+    label: 'Provincial 2022', title: 'Provincial assemblies, 20 November 2022',
     kpis: [['Election day', '20 Nov 2022'], ['Seats', '550', '330 FPTP + 220 PR'], ['Registered voters', '17,988,570'], ['Turnout', '≈61%'], ['Valid votes', '10,585,300', 'FPTP, 330 seats']],
     notes: ['Each federal constituency is split into two provincial constituencies, (A) and (B).', 'CPN (Maoist Centre) contested jointly with the Nepal Socialist Party on the PR ballot.', 'In 2025 CPN (Maoist Centre) and CPN (Unified Socialist) merged into the Nepali Communist Party; results show parties as they stood in 2022.'],
     sources: [['Election Commission of Nepal, results portal', 'https://result.election.gov.np/ElectionResultState2079.aspx'], ['Wikipedia, 2022 Nepalese provincial elections (compiled from EC data)', 'https://en.wikipedia.org/wiki/2022_Nepalese_provincial_elections']]
   },
   local: {
-    label: 'Local · 2022', title: 'Local elections, 13 May 2022',
+    label: 'Local 2022', title: 'Local elections, 13 May 2022',
     kpis: [['Election day', '13 May 2022'], ['Posts filled', '35,097', 'in 753 local levels'], ['Registered voters', '17,733,723'], ['Turnout', '70.96%'], ['Valid votes', '11,236,861', 'mayor or chairperson']],
     notes: ['Chief means mayor (metropolitan city, sub-metropolitan city, municipality) or chairperson (rural municipality). Deputy means deputy mayor or vice-chairperson.', 'Parties are shown as they stood in May 2022. Some office holders have since changed party or been replaced.'],
     sources: [['Election Commission of Nepal, local election results', 'https://result.election.gov.np/LocalElectionResult2079.aspx'], ['Wikipedia, 2022 Nepalese local elections (compiled from EC data)', 'https://en.wikipedia.org/wiki/2022_Nepalese_local_elections']]
@@ -238,13 +238,13 @@ function Explorer() {
 }
 
 function UpcomingCard({ status, title, expected, ends, countdown, note }) {
-  const c = useCountdown(countdown || DATES.localTermsEnd)
+  const days = daysUntil(countdown || DATES.localTermsEnd)
   return (
     <article className="up" data-reveal>
-      <span className="status">● {status}</span>
+      <span className="tag tag--research">{status}</span>
       <h3>{title}</h3>
       <dl><div><dt>Expected</dt><dd>{expected}</dd></div><div><dt>Current terms end</dt><dd>{ends}</dd></div></dl>
-      {countdown && <div className="mini-count" aria-label="Countdown to end of current terms"><div><b>{c.days}</b><span>days</span></div><div><b>{c.hours}</b><span>hrs</span></div><div><b>{c.minutes}</b><span>min</span></div></div>}
+      {countdown && <p className="days-left"><b>{days}</b> days until current terms end</p>}
       {note && <p className="small muted" style={{ marginTop: '1rem', marginBottom: 0 }}>{note}</p>}
       <p className="small" style={{ marginTop: '1rem', marginBottom: 0 }}>Candidates will be added once the Election Commission publishes them, and results after counting.</p>
     </article>

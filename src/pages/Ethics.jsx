@@ -70,15 +70,16 @@ export default function Ethics() {
           </div>
         </div>
       </section>
-      <section className="section section--surface" id="concerns" aria-labelledby="concern-title">
-        <div className="container">
-          <div className="cta" style={{ background: 'var(--crimson)' }} data-reveal>
-            <span className="eyebrow" style={{ color: '#fff' }}>Accountability</span>
-            <h2 id="concern-title">Raise a concern</h2>
-            <p style={{ color: '#ffe3e8' }}>If you believe NiTi_LAB, a member of our team or someone working on our behalf has breached this code, please tell us. Concerns are reviewed by senior leadership independently of the team involved, and we will not penalise anyone for raising a concern in good faith.</p>
-            <p style={{ color: '#ffe3e8' }}>We will acknowledge your message and report on the number and nature of concerns, without identifying anyone, in our public reports.</p>
+      <section className="section section--dark" id="concerns" aria-labelledby="concern-title">
+        <div className="container split" style={{ alignItems: 'start' }}>
+          <SectionHead eyebrow="Accountability" title="Raise a concern" id="concern-title">
+            If you believe NiTi_LAB, a member of our team or someone working on our behalf has breached this code, please tell us.
+          </SectionHead>
+          <div data-reveal>
+            <p>Concerns are reviewed by senior leadership independently of the team involved, and we will not penalise anyone for raising a concern in good faith.</p>
+            <p>We will acknowledge your message and report on the number and nature of concerns, without identifying anyone, in our public reports.</p>
             <div className="btn-row">
-              <a className="btn btn--light" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Ethics concern')}`}>Email “Ethics concern” <Arrow /></a>
+              <a className="btn btn--crimson" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Ethics concern')}`}>Email an ethics concern <Arrow /></a>
               <Link className="btn btn--ghost-light" to="/contact/?topic=ethics">Use the contact form</Link>
             </div>
           </div>

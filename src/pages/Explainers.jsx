@@ -99,7 +99,7 @@ export function ElectoralSystem() {
           </div>
           <div className="grid g3" style={{ marginTop: '1.25rem' }}>
             {[['275', 'House of Representatives', '165 FPTP + 110 PR, five-year term'], ['550', 'Provincial assemblies', '330 FPTP + 220 PR across 7 provinces'], ['59', 'National Assembly', '56 elected by electoral colleges (8 per province) + 3 nominated; six-year terms']].map(([n, t, d], k) => (
-              <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.07}s` }}><p style={{ fontFamily: 'var(--serif)', fontSize: '3rem', fontWeight: 600, margin: 0, lineHeight: 1 }}>{n}</p><h3 style={{ marginTop: '.6rem' }}>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>
+              <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.07}s` }}><p className="big-num">{n}</p><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>
             ))}
           </div>
           <div className="note note--blue">The Constitution requires that at least one-third of each party's members in the Federal Parliament and provincial assemblies are women. Local elections use first-past-the-post only, with reserved ward seats for women and Dalit women.</div>

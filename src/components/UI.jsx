@@ -48,9 +48,6 @@ export function PageHero({ eyebrow, title, lede, photo, crumbs, children, positi
       {photo && <Bg name={photo} eager position={position} />}
       {photo && <Credit name={photo} />}
       <div className="container">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link to="/">Home</Link><span aria-hidden="true">/</span><span>{crumbs || eyebrow}</span>
-        </nav>
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h1 id="page-title" data-reveal>{title}</h1>
         {lede && <p className="lede" data-reveal style={{ '--d': '.1s' }}>{lede}</p>}
@@ -156,14 +153,14 @@ export function CTA({ title = "Working on democratic participation or governance
     <section className="section section--tight" aria-label="Get in touch">
       <div className="container">
         <div className="cta" data-reveal>
-          <span className="eyebrow">Next step</span>
-          <h2>{title}</h2>
-          {text && <p>{text}</p>}
+          <div>
+            <h2>{title}</h2>
+            {text && <p>{text}</p>}
+          </div>
           <div className="btn-row">
-            <Link className="btn btn--light" to={primary.to}>{primary.label} <Arrow /></Link>
+            <Link className="btn btn--crimson" to={primary.to}>{primary.label} <Arrow /></Link>
             {secondary && <Link className="btn btn--ghost-light" to={secondary.to}>{secondary.label}</Link>}
           </div>
-          <svg className="flagmark" viewBox="0 0 36.5 40" aria-hidden="true"><rect width="15.6" height="40" rx="2.6" fill="#fff" /><rect x="20.4" width="15.6" height="17.7" rx="2.6" fill="#fff" /><rect x="20.4" y="22.3" width="15.6" height="17.7" rx="2.6" fill="#fff" /></svg>
         </div>
       </div>
     </section>
@@ -185,8 +182,8 @@ export function SubNav({ items }) {
     <nav className="subnav" aria-label="On this page">
       <div className="container">
         <ul>
-          {items.map((i, n) => (
-            <li key={i.id}><a href={`#${i.id}`} className={on === i.id ? 'on' : ''}><span className="num">{String(n + 1).padStart(2, '0')}</span>{i.label}</a></li>
+          {items.map((i) => (
+            <li key={i.id}><a href={`#${i.id}`} className={on === i.id ? 'on' : ''}>{i.label}</a></li>
           ))}
         </ul>
       </div>

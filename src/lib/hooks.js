@@ -63,3 +63,6 @@ export function useCountdown(iso) {
 
 export const fmt = (n) => (n == null || n === '' ? '–' : Number(n).toLocaleString('en-US'))
 export const fmtIntl = (n) => (n == null || n === '' ? '–' : Number(n).toLocaleString('en-US'))
+
+/** Whole days from now until an ISO date (Nepal time), never negative. */
+export const daysUntil = (iso) => Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 864e5))

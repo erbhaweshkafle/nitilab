@@ -33,8 +33,8 @@ export default function About() {
         <div className="container split">
           <div>
             <SectionHead eyebrow="Vision" title="Why we exist" id="vision-title" />
-            <p className="lede" data-reveal style={{ color: 'var(--ink)', fontFamily: 'var(--serif)', fontSize: '1.5rem', lineHeight: 1.4 }}>
-              “To become a trusted independent institution that strengthens democratic quality by raising civic literacy, professionalising electoral contests and enabling elected representatives to govern effectively.”
+            <p className="statement" data-reveal>
+              To become a trusted independent institution that strengthens democratic quality by raising civic literacy, professionalising electoral contests and enabling elected representatives to govern effectively.
             </p>
             <p data-reveal className="muted">Democracy needs informed citizens, prepared candidates and capable representatives who can translate mandates into policy and delivery. Most political consulting is either purely commercial and short-term, or purely activist and non-professional. We set out to be neither.</p>
           </div>
@@ -48,7 +48,7 @@ export default function About() {
           <div className="grid g3">
             {MISSION.map(([t, d, ic], k) => (
               <article className="card" key={t} data-reveal style={{ '--d': `${(k % 3) * 0.07}s` }}>
-                <div className="card-icon">{ic}</div>
+                <span className="card-num">{String(k + 1).padStart(2, '0')}</span>
                 <h3>{t}</h3><p style={{ margin: 0 }}>{d}</p>
               </article>
             ))}
@@ -64,12 +64,12 @@ export default function About() {
           </div>
           <div className="grid g2">
             <div className="card card--dark" data-reveal>
-              <p className="mono" style={{ fontSize: '3rem', color: '#fff', fontFamily: 'var(--serif)', margin: 0 }} lang="ne">नीति</p>
+              <p className="word" lang="ne">नीति</p>
               <h3>Niti · policy</h3>
               <p style={{ margin: 0 }}>Our commitment to evidence, rigour and public purpose.</p>
             </div>
             <div className="card card--dark" data-reveal style={{ '--d': '.1s' }}>
-              <p style={{ fontSize: '3rem', color: '#fff', fontFamily: 'var(--serif)', margin: 0 }}>Lab</p>
+              <p className="word">Lab</p>
               <h3>Lab · method</h3>
               <p style={{ margin: 0 }}>An experimental, solutions-oriented approach: test what works, measure it, share what we learn.</p>
             </div>
@@ -104,7 +104,6 @@ export default function About() {
           <SectionHead eyebrow="Leadership" title="People accountable for our work" id="lead-title" />
           <div className="leader">
             <aside className="leader-card" data-reveal>
-              <div className="monogram" aria-hidden="true">AB</div>
               <h3>Amrita Ban</h3>
               <p className="role">Chief Executive Officer</p>
               <p style={{ color: 'var(--on-dark-muted)', marginTop: '1rem' }}>Kathmandu-based civic leader and campaign strategist. Leads strategy, partnerships and programme design, and is accountable for our ethics and compliance framework.</p>

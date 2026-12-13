@@ -20,7 +20,7 @@ export default function Transparency() {
         <div className="container">
           <SectionHead eyebrow="What we will publish" title="Each report will cover" id="cover-title" />
           <div className="grid g3">
-            {COVER.map(([t, d, ic], k) => <div className="card" key={t} data-reveal style={{ '--d': `${(k % 3) * 0.06}s` }}><div className="card-icon">{ic}</div><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>)}
+            {COVER.map(([t, d, ic], k) => <div className="card" key={t} data-reveal style={{ '--d': `${(k % 3) * 0.06}s` }}><span className="card-num">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>)}
           </div>
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function Partner() {
           <div className="grid g3">
             {WAYS.map(([id, tag, t, d, ic], k) => (
               <article className="card" id={id} key={id} data-reveal style={{ '--d': `${(k % 3) * 0.06}s` }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}><div className="card-icon">{ic}</div><span className={`tag ${tag === 'Commissioned' ? 'tag--research' : tag === 'Paid workshop' ? 'tag--paid' : 'tag--public'}`}>{tag}</span></div>
+                <div className="card-top"><span className="card-num">{String(k + 1).padStart(2, '0')}</span><span className={`tag ${tag === 'Commissioned' ? 'tag--research' : tag === 'Paid workshop' ? 'tag--paid' : 'tag--public'}`}>{tag}</span></div>
                 <h3>{t}</h3><p>{d}</p>
                 <div className="foot"><a className="text-link" href="#enquire">Enquire <Arrow /></a></div>
               </article>

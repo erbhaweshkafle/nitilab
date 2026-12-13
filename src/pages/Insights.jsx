@@ -49,13 +49,10 @@ export default function Insights() {
           <div className="grid g3">
             {list.map((p, k) => (
               <article className="card post" key={p.title} data-reveal style={{ '--d': `${(k % 3) * 0.06}s` }}>
-                <div className="thumb" style={{ background: p.bg }}><span className="glyph">{p.g}</span></div>
-                <div className="body">
-                  <div className="tag-row"><span className={`tag ${p.type === 'Policy brief' ? 'tag--research' : ''}`}>{p.type}</span><span className="tag tag--soon">{p.area}</span></div>
-                  <h3 lang={p.ne ? 'ne' : undefined}>{p.to ? <Link to={p.to} className="stretched" style={{ color: 'inherit', textDecoration: 'none' }}>{p.title}</Link> : p.title}</h3>
-                  <p className="muted" lang={p.ne ? 'ne' : undefined}>{p.d}</p>
-                  <div className="meta"><span className={`status-dot ${p.to ? '' : 'soon'}`} lang={p.ne ? 'ne' : undefined}>{p.status}</span>{p.to && <span className="text-link">Read <Arrow /></span>}</div>
-                </div>
+                <span className="post-type">{p.type} · {p.area}</span>
+                <h3 lang={p.ne ? 'ne' : undefined}>{p.to ? <Link to={p.to} className="stretched">{p.title}</Link> : p.title}</h3>
+                <p lang={p.ne ? 'ne' : undefined}>{p.d}</p>
+                <div className="meta"><span className={`status-dot ${p.to ? '' : 'soon'}`} lang={p.ne ? 'ne' : undefined}>{p.status}</span>{p.to && <span className="text-link">Read <Arrow /></span>}</div>
               </article>
             ))}
           </div>
@@ -66,13 +63,13 @@ export default function Insights() {
           <SectionHead eyebrow="Newsletter" title="Civic sense, in your inbox" id="news-title">
             A periodic, nonpartisan briefing on new explainers, data stories and research. No campaign messaging, ever. Unsubscribe at any time.
           </SectionHead>
-          <form className="glass widget" onSubmit={subscribe} data-reveal>
-            <label htmlFor="nl-email" className="widget-title" style={{ color: '#fff' }}>Email address</label>
-            <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap' }}>
-              <input id="nl-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" style={{ flex: 1, minWidth: 220, height: 50, borderRadius: 999, border: '1px solid rgba(255,255,255,.25)', background: 'rgba(255,255,255,.08)', color: '#fff', padding: '0 1.1rem', font: 'inherit' }} />
-              <button className="btn btn--light" type="submit">Subscribe <Arrow /></button>
+          <form className="newsletter" onSubmit={subscribe} data-reveal>
+            <label htmlFor="nl-email">Email address</label>
+            <div className="newsletter-row">
+              <input id="nl-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <button className="btn btn--crimson" type="submit">Subscribe</button>
             </div>
-            <p className="small" style={{ marginTop: '1rem', marginBottom: 0 }}>{ok ? 'Thank you. Your email app should open to confirm the subscription.' : 'By subscribing you agree to receive the NiTi_LAB newsletter and can unsubscribe at any time.'}</p>
+            <p className="small">{ok ? 'Thank you. Your email app should open to confirm the subscription.' : 'By subscribing you agree to receive the NiTi_LAB newsletter and can unsubscribe at any time.'}</p>
           </form>
         </div>
       </section>
@@ -82,7 +79,7 @@ export default function Insights() {
           <div className="grid g3">
             {STANDARDS.map(([t, d], k) => (
               <div className="card" key={t} data-reveal style={{ '--d': `${(k % 3) * 0.06}s` }}>
-                <div className="card-icon" style={{ background: 'var(--green-soft)', color: 'var(--green)' }}>{I.shield}</div>
+                <span className="card-num">{String(k + 1).padStart(2, '0')}</span>
                 <h3>{t}</h3><p style={{ margin: 0 }}>{d}{k === 5 && <> <Link to="/contact/?topic=correction">Report an error</Link>.</>}</p>
               </div>
             ))}

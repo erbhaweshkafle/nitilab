@@ -2,7 +2,7 @@ export const NAV = [
   { to: '/about/', label: 'About' },
   { to: '/services/', label: 'Services' },
   { to: '/who-we-serve/', label: 'Who we serve' },
-  { to: '/elections/', label: 'Elections', badge: 'Data' },
+  { to: '/elections/', label: 'Elections' },
   { to: '/insights/', label: 'Insights' },
   { to: '/ethics/', label: 'Ethics' },
   { to: '/partner/', label: 'Partner' }

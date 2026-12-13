@@ -60,7 +60,7 @@ export default function WhoWeServe() {
           <div className="grid g4">
             {AUD.map((x, k) => (
               <button key={x.id} type="button" className="card" style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit' }} data-reveal onClick={() => { setTab(x.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
-                <div className="card-icon">{x.icon}</div>
+                <span className="card-num">{String(k + 1).padStart(2, '0')}</span>
                 <h3>{x.label}</h3>
                 <p>{x.intro}</p>
                 <div className="foot"><span className={`tag ${k === 0 ? 'tag--public' : k === 3 ? 'tag--research' : 'tag--paid'}`}>{k === 0 ? 'Free' : k === 3 ? 'Grants & commissions' : 'Paid, written terms'}</span></div>
