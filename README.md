@@ -1,0 +1,78 @@
+# NiTi_LAB website (React + Vite)
+
+Independent, nonpartisan research, strategy and capacity-building for democratic participation and effective governance in Nepal.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+### Windows note (Application Control / Smart App Control)
+
+Some Windows PCs block the native `.node`/`.exe` helpers that Vite's bundlers ship with
+(`An Application Control policy has blocked this file`). This project avoids them:
+`package.json` uses `overrides` to swap `rollup` for `@rollup/wasm-node` and `esbuild` for `esbuild-wasm`,
+which run as WebAssembly inside Node. If you ever see the error again, delete `node_modules` and run `npm install`.
+
+On the same PCs Node may also fail with `ERR_OSSL_ENTROPY_SOURCE_STRENGTH_TOO_WEAK`. The npm scripts run Vite through
+`scripts/vite.mjs`, which preloads `scripts/entropy-shim.cjs`: if, and only if, the system random source is blocked, it falls back
+to `Math.random` for the build tools' internal hashing. On normal machines (and GitHub Actions) it does nothing.
+
+## Build
+
+```bash
+npm run build      # outputs dist/ with one folder per page:
+                   # dist/index.html, dist/about/index.html, dist/services/index.html, ...
+npm run preview    # check the production build
+```
+
+`scripts/postbuild.mjs` copies the app shell into a folder for every route in `src/routes.json`
+(each with its own `<title>` and description), writes `404.html` as the single-page-app fallback,
+and adds redirects from the old flat URLs (`about.html` → `about/`).
+
+## Deploy to GitHub Pages (automatic)
+
+`npm install` copies `github-deploy.yml` to `.github/workflows/deploy.yml` (or copy it there yourself). Make sure that file is committed.
+
+1. Create a repository on GitHub and push this folder to the `main` branch:
+   ```bash
+   git init
+   git add .
+   git commit -m "NiTi_LAB website v2"
+   git branch -M main
+   git remote add origin https://github.com/<your-account>/<repo-name>.git
+   git push -u origin main
+   ```
+2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it.
+   The base path is detected automatically:
+   - `https://<account>.github.io/<repo-name>/` for a project site
+   - `/` for a custom domain such as nitilabnepal.com (add it under Settings → Pages → Custom domain)
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `src/pages/` | One file per page |
+| `src/components/` | Layout, header/footer, tabs, accordion, charts, search palette, forms |
+| `src/data/elections.json` | 2022 local, 2022 provincial and 2026 federal results (from the Election Commission of Nepal) |
+| `src/lib/images.js` | Unsplash photos and their credits |
+| `src/lib/site.js` | Navigation, contact details, key dates |
+| `src/routes.json` | Page list, titles and descriptions (also used by the build script) |
+| `scripts/extract-elections.py` | One-off script that converted the old elections.html tables into JSON |
+
+## Notes
+
+- **Ctrl K** (or **/**) opens search across pages, services, all 753 local levels and 165 constituencies (also available from the search icon in the header).
+- Photos load from Unsplash, so the venue needs an internet connection.
+
+## Forms
+
+Forms validate in the browser and open the visitor's email app addressed to nitilab@nitilabnepal.com.
+To post directly to a form service (Formspree, Getform, your own API), set `ENDPOINT` in `src/components/Form.jsx`.
+
+## Credits
+
+Photography from [Unsplash](https://unsplash.com), credited on each image and on `/credits/`.

@@ -1,0 +1,18 @@
+[
+  {"path": "/", "title": "NiTi_LAB | From civic sense to effective governance", "description": "Independent, nonpartisan research, strategy and capacity-building for democratic participation and effective governance in Nepal."},
+  {"path": "/about/", "title": "About | NiTi_LAB", "description": "Vision, mission, leadership and roadmap of NiTi_LAB (Niti Lab Nepal)."},
+  {"path": "/services/", "title": "Services | NiTi_LAB", "description": "Civic education, campaign strategy, candidate-preparation cohorts, post-election support and policy research."},
+  {"path": "/who-we-serve/", "title": "Who we serve | NiTi_LAB", "description": "Citizens, candidates, elected representatives, and foundations, media and institutions."},
+  {"path": "/insights/", "title": "Insights | NiTi_LAB", "description": "Research, data stories, explainers and the NiTi_LAB newsletter."},
+  {"path": "/elections/", "title": "Nepal election results explorer | NiTi_LAB", "description": "Interactive, nonpartisan results of Nepal's 2022 local and provincial elections and the 2026 federal election."},
+  {"path": "/election-map/", "title": "Explore by place | NiTi_LAB", "description": "Drill down by province, district and local level to see who was elected in 2022."},
+  {"path": "/nepal-local-election-2027/", "title": "Nepal local election 2027: what to know | NiTi_LAB", "description": "Where the 2027 local election stands, what is elected across 753 local governments and 6,743 wards, and how to prepare."},
+  {"path": "/nepal-local-election-2027-ne/", "title": "स्थानीय तह निर्वाचन २०८४ | NiTi_LAB", "description": "उम्मेदवार र मतदाताले जान्नुपर्ने कुरा।"},
+  {"path": "/local-government-nepal/", "title": "How your local government works | NiTi_LAB", "description": "Wards, municipalities and rural municipalities in Nepal: who is responsible for what."},
+  {"path": "/electoral-system-nepal/", "title": "Nepal's mixed electoral system, explained | NiTi_LAB", "description": "How first-past-the-post and proportional representation work together in Nepal."},
+  {"path": "/ethics/", "title": "Ethics & compliance | NiTi_LAB", "description": "Our public code of conduct: ten commitments, nonpartisan policy and separation of tracks."},
+  {"path": "/partner/", "title": "Partner with us | NiTi_LAB", "description": "Fund civic education, commission research, and build media and knowledge partnerships."},
+  {"path": "/transparency/", "title": "Public reporting | NiTi_LAB", "description": "What we do, who pays for it, and how we report on it."},
+  {"path": "/contact/", "title": "Contact | NiTi_LAB", "description": "Get in touch with NiTi_LAB in Kamalpokhari, Kathmandu."},
+  {"path": "/credits/", "title": "Photo credits | NiTi_LAB", "description": "Photography used on this website, with credits."}
+]
