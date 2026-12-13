@@ -280,11 +280,8 @@ export default function Elections({ explore }) {
   return (
     <>
       <PageHero eyebrow="Elections · Data" title="Nepal election results, explored"
-        lede="Party-by-party results of Nepal's most recent local, provincial and federal elections, every winner searchable, and a slot for each upcoming election. Nonpartisan and sourced to the Election Commission of Nepal.">
-        <div className="hero-meta">
-          <span className="chip">Updated 13 December 2026</span><span className="chip">753 local levels</span><span className="chip">330 provincial seats</span><span className="chip">165 House constituencies</span>
-        </div>
-        <div className="btn-row"><a className="btn btn--light" href="#results">See results <Arrow /></a><a className="btn btn--ghost-light" href="#explore">Explore by place</a><a className="btn btn--ghost-light" href="#upcoming">Upcoming elections</a></div>
+        lede="Every result from the 2022 local and provincial elections and the 2026 federal election. Searchable, nonpartisan and sourced to the Election Commission of Nepal.">
+        <div className="btn-row"><a className="btn btn--light" href="#results">See results <Arrow /></a><a className="btn btn--ghost-light" href="#explore">Explore by place</a></div>
       </PageHero>
       <SubNav items={[{ id: 'results', label: 'Results' }, { id: 'detail', label: 'Every winner' }, { id: 'upcoming', label: 'Upcoming' }, { id: 'explore', label: 'Explore by place' }, { id: 'accuracy', label: 'Data & sources' }]} />
 

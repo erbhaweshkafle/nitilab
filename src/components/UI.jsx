@@ -42,16 +42,17 @@ export function Bg({ name, eager, position }) {
   )
 }
 
-export function PageHero({ eyebrow, title, lede, photo, crumbs, children, position }) {
+export function PageHero({ eyebrow, title, lede, photo, children, position }) {
   return (
-    <section className={`page-hero ${photo ? '' : 'plain'}`} aria-labelledby="page-title">
-      {photo && <Bg name={photo} eager position={position} />}
-      {photo && <Credit name={photo} />}
-      <div className="container">
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h1 id="page-title" data-reveal>{title}</h1>
-        {lede && <p className="lede" data-reveal style={{ '--d': '.1s' }}>{lede}</p>}
-        {children}
+    <section className={`page-hero ${photo ? 'has-photo' : ''}`} aria-labelledby="page-title">
+      <div className="container page-hero-grid">
+        <div className="page-hero-text">
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          <h1 id="page-title">{title}</h1>
+          {lede && <p className="lede">{lede}</p>}
+          {children}
+        </div>
+        {photo && <Photo name={photo} className="photo page-hero-photo" eager position={position} sizes="(min-width: 900px) 40vw, 100vw" />}
       </div>
     </section>
   )

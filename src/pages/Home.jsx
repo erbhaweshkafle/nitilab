@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bg, Credit, Photo, SectionHead, Counter, Tabs, CTA } from '../components/UI'
+import { Photo, SectionHead, Counter, Tabs, CTA } from '../components/UI'
 import { Hemicycle } from '../components/Charts'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
@@ -34,29 +34,30 @@ export default function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Bg name="kathmanduAerial" eager />
-        <Credit name="kathmanduAerial" />
         <div className="container">
           <span className="eyebrow">Independent · Nonpartisan · Research-led</span>
-          <h1 id="hero-title" data-reveal>Casting a vote is necessary. <span className="accent">It is not sufficient.</span></h1>
-          <p className="lede" data-reveal style={{ '--d': '.08s' }}>NiTi_LAB is a research, strategy and capacity-building organisation for democratic participation and effective governance in Nepal, working across the whole continuum: informed citizens, prepared candidates and capable representatives.</p>
-          <div className="btn-row" data-reveal style={{ '--d': '.16s' }}>
+          <h1 id="hero-title">Casting a vote is necessary. <span className="accent">It is not sufficient.</span></h1>
+          <p className="lede">Research, strategy and capacity building for democratic participation and effective governance in Nepal.</p>
+          <div className="btn-row">
             <Link className="btn btn--crimson" to="/services/">Explore our work <Arrow /></Link>
-            <Link className="btn btn--ghost-light" to="/elections/">Election data</Link>
+            <Link className="btn btn--ghost" to="/elections/">Election data</Link>
           </div>
-          <dl className="hero-facts" data-reveal style={{ '--d': '.24s' }}>
-            <div><dt>Local governments</dt><dd>753</dd></div>
-            <div><dt>Wards</dt><dd>6,743</dd></div>
-            <div><dt>Days until local terms end</dt><dd>{days}</dd></div>
-            <div><dt>Next local election</dt><dd>2027</dd></div>
-          </dl>
+          <div className="fact-cards">
+            <div className="fact"><span className="fact-k">Local governments</span><b>753</b><span>elect new leaders in 2027</span></div>
+            <div className="fact"><span className="fact-k">Wards</span><b>6,743</b><span>each with five elected seats</span></div>
+            <div className="fact fact--fill"><span className="fact-k">Local terms end</span><b>{days}<small> days</small></b><span>on 19 May 2027</span></div>
+          </div>
         </div>
       </section>
+
+      <div className="container hero-band">
+        <Photo name="kathmanduAerial" className="photo band" eager sizes="(min-width: 1240px) 1200px, 100vw" position="center 60%" />
+      </div>
 
       <section className="section" aria-labelledby="continuum-title">
         <div className="container">
           <SectionHead eyebrow="The problem we work on" title="Democracy doesn't end at the ballot box" id="continuum-title">
-            A healthy democracy needs three things at once. Most work in Nepal serves one of them. We connect all three, with policy research underneath.
+            A healthy democracy needs all three. We work across the whole continuum.
           </SectionHead>
           <div className="continuum" role="tablist" aria-label="The democratic continuum">
             {CONTINUUM.map((c) => (
@@ -82,7 +83,7 @@ export default function Home() {
         <div className="container">
           <div className="head-row">
             <SectionHead eyebrow="What we do" title="Four service pillars, one evidence base" id="pillars-title">
-              Each pillar serves a different stage of democratic life. All four draw on the same independent research, under one published ethical code.
+              One evidence base and one public ethics code behind every service.
             </SectionHead>
             <Link className="btn btn--ghost" to="/services/">All services <Arrow /></Link>
           </div>
@@ -103,12 +104,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--dark photo-section" aria-labelledby="scale-title">
-        <Bg name="himalaya" />
-        <Credit name="himalaya" />
+      <section className="section section--dark" aria-labelledby="scale-title">
         <div className="container">
           <SectionHead eyebrow="Why it matters" title="Democracy in Nepal is delivered locally, at scale" id="scale-title">
-            Federalism brought government closer to people and created tens of thousands of elected roles with steep learning curves. We start where that need is greatest: local elections and local governance.
+            Federalism created tens of thousands of elected roles. We start where the need is greatest: local government.
           </SectionHead>
           <dl className="stats" data-reveal>
             <div className="stat"><dt>Local governments</dt><dd><Counter to={753} /></dd></div>
@@ -124,7 +123,7 @@ export default function Home() {
         <div className="container split">
           <div>
             <SectionHead eyebrow="Election data" title="A sourced, nonpartisan view of every result" id="snap-title">
-              Party-by-party results for the 2022 local and provincial elections and the March 2026 House of Representatives election. Search any of 753 local levels or 165 constituencies, compare provinces and find the closest races.
+              Every result from 2022 and 2026, searchable by local level, constituency and province.
             </SectionHead>
             <div className="btn-row"><Link className="btn" to="/elections/">Open the explorer <Arrow /></Link><Link className="btn btn--ghost" to="/election-map/">Explore by place</Link></div>
           </div>
@@ -139,7 +138,7 @@ export default function Home() {
       <section className="section section--surface" aria-labelledby="tracks-title">
         <div className="container">
           <SectionHead eyebrow="How we keep our work honest" title="Public-interest work and paid services are kept apart" id="tracks-title">
-            Two separate tracks, with separate staffing, funding and editorial decisions. Knowing which is which helps you judge everything we publish and offer.
+            Separate staffing, funding and editorial decisions.
           </SectionHead>
           <Tabs label="Choose a track" value={track} onChange={setTrack} tabs={[{ id: 'public', label: 'Public interest' }, { id: 'paid', label: 'Paid services' }, { id: 'both', label: 'Compare' }]} />
           <div className="tracks" key={track}>
@@ -188,7 +187,7 @@ export default function Home() {
         <div className="container split">
           <div>
             <SectionHead eyebrow="Ethics & compliance" title="Our commitments are public, so you can hold us to them" id="ethics-title">
-              We exist to strengthen democratic quality. The way we work matters as much as what we deliver.
+              How we work matters as much as what we deliver.
             </SectionHead>
             <div className="btn-row"><Link className="btn btn--light" to="/ethics/">Read the ethics code <Arrow /></Link><Link className="btn btn--ghost-light" to="/transparency/">Public reporting</Link></div>
           </div>
@@ -204,7 +203,7 @@ export default function Home() {
       <section className="section" aria-labelledby="road-title">
         <div className="container">
           <SectionHead eyebrow="Roadmap" title="How we plan to grow" id="road-title">
-            Start with local elections and civic content, then expand into structured candidate training and long-term support for elected offices.
+            Local first, then cohorts, then long-term support for elected offices.
           </SectionHead>
           <div className="timeline">
             {[

@@ -35,7 +35,7 @@ function Header({ onSearch }) {
 
   const solid = scrolled || open
   return (
-    <header className={`site-header ${solid ? 'is-solid' : 'is-top'}`}>
+    <header className={`site-header ${solid ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="NiTi_LAB home">
           <Logo />
