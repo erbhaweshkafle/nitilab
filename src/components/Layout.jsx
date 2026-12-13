@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, Suspense } from 'react'
+import { useEffect, useState, useCallback, useRef, Suspense, Component } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { NAV, CONTACT, SOCIAL } from '../lib/site'
 import { useRevealAll } from '../lib/hooks'
@@ -6,12 +6,32 @@ import { Logo, I } from './Icons'
 import CommandPalette from './CommandPalette'
 import routes from '../routes.json'
 
+/** iOS-safe scroll lock: pins the page in place while the menu is open and restores the exact position after. */
+function useScrollLock(locked) {
+  const y = useRef(0)
+  useEffect(() => {
+    if (!locked) return
+    const b = document.body
+    y.current = window.scrollY
+    const prev = { position: b.style.position, top: b.style.top, width: b.style.width }
+    b.style.position = 'fixed'; b.style.top = `-${y.current}px`; b.style.width = '100%'
+    document.documentElement.classList.add('menu-open')
+    return () => {
+      b.style.position = prev.position; b.style.top = prev.top; b.style.width = prev.width
+      document.documentElement.classList.remove('menu-open')
+      window.scrollTo({ top: y.current, behavior: 'instant' })
+    }
+  }, [locked])
+}
+
 function Header({ onSearch }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const loc = useLocation()
+  useScrollLock(open)
 
-  useEffect(() => setOpen(false), [loc.pathname, loc.hash])
+  // Close on every navigation, including tapping the page you are already on (location.key always changes)
+  useEffect(() => setOpen(false), [loc.key])
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24)
@@ -22,9 +42,9 @@ function Header({ onSearch }) {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  // Mobile drawer: lock page scroll, close on Escape or when resized to desktop
+  // Mobile drawer: close on Escape or when resized to desktop
   useEffect(() => {
-    document.documentElement.classList.toggle('menu-open', open)
+    if (!open) return
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
     const mq = window.matchMedia('(min-width: 1101px)')
     const onMq = () => mq.matches && setOpen(false)
@@ -52,7 +72,7 @@ function Header({ onSearch }) {
         </nav>
 
         <div className="header-tools">
-          <button className="icon-btn" type="button" onClick={onSearch} aria-label="Search the site">
+          <button className="icon-btn" type="button" onClick={() => { setOpen(false); onSearch() }} aria-label="Search the site">
             {I.search}
           </button>
           <Link className="btn btn--crimson btn--sm header-cta" to="/contact/">Contact</Link>
@@ -63,7 +83,7 @@ function Header({ onSearch }) {
       </div>
       <div className="progress" aria-hidden="true" />
 
-      <div className={`drawer ${open ? 'open' : ''}`} id="mobile-menu" inert={!open}>
+      <div className={`drawer ${open ? 'open' : ''}`} id="mobile-menu" inert={!open} onClick={(e) => { if (e.target.closest('a')) setOpen(false) }}>
         <nav aria-label="Mobile">
           <ul>
             {[{ to: '/', label: 'Home' }, ...NAV].map((n, i) => (
@@ -84,6 +104,30 @@ function Header({ onSearch }) {
       <div className={`drawer-scrim ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
     </header>
   )
+}
+
+/** Keeps one broken component from blanking the whole site: shows a calm fallback with a reload button. */
+class ErrorBoundary extends Component {
+  constructor(p) { super(p); this.state = { error: null } }
+  static getDerivedStateFromError(error) { return { error } }
+  componentDidCatch(error, info) { console.error('NiTi_LAB page error', error, info) }
+  componentDidUpdate(prev) { if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null }) }
+  render() {
+    if (!this.state.error) return this.props.children
+    return (
+      <section className="page-hero not-found">
+        <div className="container narrow">
+          <span className="eyebrow">Something went wrong</span>
+          <h1>This section could not load.</h1>
+          <p className="lede" style={{ marginInline: 'auto' }}>Please reload the page. If it keeps happening, email {CONTACT.email}.</p>
+          <div className="btn-row" style={{ justifyContent: 'center' }}>
+            <button className="btn" type="button" onClick={() => window.location.reload()}>Reload page</button>
+            <Link className="btn btn--ghost" to="/">Go home</Link>
+          </div>
+        </div>
+      </section>
+    )
+  }
 }
 
 function Footer() {
@@ -166,6 +210,7 @@ function BackToTop() {
 }
 
 export default function Layout() {
+  const loc = useLocation()
   const [cmd, setCmd] = useState(false)
   useRevealAll()
   const onKey = useCallback((e) => {
@@ -181,7 +226,9 @@ export default function Layout() {
       <Header onSearch={() => setCmd(true)} />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<section className="page-hero plain" style={{ minHeight: '70vh' }}><div className="container"><p className="lede">Loading…</p></div></section>}>
-          <Outlet />
+          <ErrorBoundary resetKey={loc.pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </Suspense>
       </main>
       <Footer />

@@ -30,6 +30,9 @@ jobs:
         env:
           # "" for a custom domain or username.github.io, "/repo-name" for a project site
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          # Repository variables (Settings → Secrets and variables → Actions → Variables)
+          VITE_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

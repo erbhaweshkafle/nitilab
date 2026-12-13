@@ -68,10 +68,12 @@ and adds redirects from the old flat URLs (`about.html` → `about/`).
 - **Ctrl K** (or **/**) opens search across pages, services, all 753 local levels and 165 constituencies (also available from the search icon in the header).
 - Photos load from Unsplash, so the venue needs an internet connection.
 
-## Forms
+## Forms → Google Sheets
 
-Forms validate in the browser and open the visitor's email app addressed to nitilab@nitilabnepal.com.
-To post directly to a form service (Formspree, Getform, your own API), set `ENDPOINT` in `src/components/Form.jsx`.
+Contact, partnership and newsletter forms save to a private Google Sheet through a secure, write-only
+Google Apps Script. Setup takes about 10 minutes: see **[apps-script/README.md](apps-script/README.md)**.
+The endpoint is supplied at build time from the GitHub repository variable `FORM_ENDPOINT` (and optionally
+`TURNSTILE_SITE_KEY`), so it is not written in the source code. Without it, forms fall back to email.
 
 ## Credits
 

@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero, SectionHead, Seg } from '../components/UI'
 import { Arrow, I } from '../components/Icons'
 import { CONTACT } from '../lib/site'
+import { submitForm, FORM_ENDPOINT } from '../lib/submit'
 
 const POSTS = [
   { type: 'Explainer', area: 'Civic Education · Elections', title: "Nepal's 2027 local elections: what candidates and voters should know", d: 'Where the election date stands, what is elected across 753 local governments and 6,743 wards, and how candidates and voters can prepare.', to: '/nepal-local-election-2027/', status: 'Published 12 December 2026', g: '2027', bg: 'linear-gradient(135deg,#0a192c,#1d4ed8)' },
@@ -27,13 +28,20 @@ const STANDARDS = [
 export default function Insights() {
   const [f, setF] = useState('All')
   const [email, setEmail] = useState('')
-  const [ok, setOk] = useState(false)
+  const [nl, setNl] = useState(null) // null | 'sending' | {ok, text}
+  const nlStarted = useRef(Date.now())
   const list = useMemo(() => POSTS.filter((p) => f === 'All' || (f === 'Published' ? !!p.to : p.type === f)), [f])
-  const subscribe = (e) => {
+  const subscribe = async (e) => {
     e.preventDefault()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent(`Please add ${email} to the NiTi_LAB newsletter.`)}`
-    setOk(true)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setNl({ ok: false, text: 'Please enter a valid email address.' }); return }
+    if (!FORM_ENDPOINT) {
+      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent(`Please add ${email} to the NiTi_LAB newsletter.`)}`
+      setNl({ ok: true, text: 'Your email app should open to confirm the subscription.' }); return
+    }
+    setNl('sending')
+    const r = await submitForm('newsletter', { email: email.trim() }, { startedAt: nlStarted.current })
+    if (r.ok) { setNl({ ok: true, text: r.ref === 'already-subscribed' ? 'You are already on the list. Thank you.' : 'You are subscribed. Look out for the first briefing.' }); setEmail('') }
+    else setNl({ ok: false, text: r.message })
   }
   return (
     <>
@@ -67,9 +75,9 @@ export default function Insights() {
             <label htmlFor="nl-email">Email address</label>
             <div className="newsletter-row">
               <input id="nl-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-              <button className="btn btn--crimson" type="submit">Subscribe</button>
+              <button className="btn btn--light" type="submit" disabled={nl === 'sending'}>{nl === 'sending' ? 'Subscribing…' : 'Subscribe'}</button>
             </div>
-            <p className="small">{ok ? 'Thank you. Your email app should open to confirm the subscription.' : 'By subscribing you agree to receive the NiTi_LAB newsletter and can unsubscribe at any time.'}</p>
+            <p className="small" aria-live="polite">{nl && nl !== 'sending' ? <b style={{ color: '#fff' }}>{nl.text}</b> : 'By subscribing you agree to receive the NiTi_LAB newsletter and can unsubscribe at any time.'}</p>
           </form>
         </div>
       </section>

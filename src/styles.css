@@ -170,7 +170,7 @@ ul, ol { margin: 0; }
   .drawer-cta { width: 100%; min-height: 52px; }
   .drawer-foot p { margin: 1.1rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
   .drawer-foot a:not(.btn) { color: var(--ink); text-decoration: none; }
-  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open { overscroll-behavior: none; }
 }
 @media (max-width: 1100px) and (hover: hover) { .drawer li a:hover .chev { color: var(--brand); } }
 
@@ -553,6 +553,19 @@ table .party-chip { white-space: nowrap; }
 .newsletter-row input:focus { outline: none; border-color: #fff; }
 .newsletter .small { margin: .9rem 0 0; }
 @media (max-width: 560px) { .newsletter-row .btn { flex: 1 1 100%; } }
+
+textarea + .counter { display: block; text-align: right; font-size: .78rem; color: var(--muted-2); margin-top: .25rem; }
+.form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.form-status.err { background: var(--red-soft); color: var(--red); }
+.turnstile { min-height: 0; }
+.turnstile:not(:empty) { min-height: 65px; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form-done { text-align: left; padding: .5rem 0; outline: none; }
+.form-done-mark { width: 52px; height: 52px; border-radius: 50%; background: var(--blue-soft); color: var(--brand); display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+.form-done h3 { font-size: 1.35rem; }
+.form-done p { color: var(--muted); }
+.form-done b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---------- About ---------- */
 .statement { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 750; line-height: 1.32; letter-spacing: -0.02em; color: var(--brand-deep); border-left: 3px solid var(--brand); padding-left: 1.25rem; margin-bottom: 1.25rem; }
