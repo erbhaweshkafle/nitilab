@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PageHero, SectionHead, Accordion, CTA } from '../components/UI'
+import { Readiness, ShareBar } from '../components/Interactive'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
@@ -49,6 +50,7 @@ export function LocalElection2027() {
         lede="Nepal will elect new leaders for all 753 local governments in 2027. This guide sets out where the election stands, what is being elected, and how NiTi_LAB supports candidates and voters on a nonpartisan basis.">
         <div className="hero-meta"><span className="chip">Updated 12 December 2026</span><span className="chip">Date not yet fixed</span><Link className="chip" to="/nepal-local-election-2027-ne/" lang="ne">नेपालीमा पढ्नुहोस् →</Link></div>
         <Countdown />
+        <ShareBar title="Nepal's 2027 local elections: what candidates and voters should know" />
       </PageHero>
       <section className="section" aria-labelledby="when-title">
         <div className="container split" style={{ alignItems: 'start' }}>
@@ -91,6 +93,12 @@ export function LocalElection2027() {
               <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.07}s` }}><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section section--surface" aria-labelledby="ready-title">
+        <div className="container">
+          <SectionHead eyebrow="For aspiring candidates" title="Am I ready to stand in 2027?" id="ready-title">Tick what is true today. Your answers stay on this device.</SectionHead>
+          <Readiness />
         </div>
       </section>
       <section className="section section--dark" aria-labelledby="voter-title">

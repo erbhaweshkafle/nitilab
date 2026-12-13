@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PageHero, SectionHead } from '../components/UI'
-import EnquiryForm from '../components/Form'
+import FormBuilder from '../components/FormBuilder'
 import { Arrow, I } from '../components/Icons'
 
 const WAYS = [
@@ -69,7 +69,7 @@ export default function Partner() {
             <p>We aim to reply within five working days. You can also write to <a href="mailto:nitilab@nitilabnepal.com">nitilab@nitilabnepal.com</a>.</p>
             <p className="small muted">Prefer to talk first? <Link to="/contact/">See all contact options</Link>.</p>
           </SectionHead>
-          <div className="form-card"><EnquiryForm form="partner" topics={TOPICS} subjectPrefix="Partnership enquiry" topicLabel="Type of partnership" /></div>
+          <div className="form-card"><FormBuilder id="partner" /></div>
         </div>
       </section>
     </>

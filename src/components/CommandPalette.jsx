@@ -74,13 +74,12 @@ export default function CommandPalette({ onClose }) {
               <li key={r.g + r.to + i} role="presentation">
                 {head && <div className="grp">{head}</div>}
                 <button type="button" role="option" aria-selected={i === sel} className={i === sel ? 'on' : ''} onMouseEnter={() => setSel(i)} onClick={() => go(r)}>
-                  <span>{r.label}</span>{r.sub && <small>{r.sub.length > 60 ? r.sub.slice(0, 58) + '…' : r.sub}</small>}
+                  <span className="cmdk-label">{r.label}</span>{r.sub && <small>{r.sub}</small>}
                 </button>
               </li>
             )
           })}
         </ul>
-        <footer><span><span className="kbd">↑↓</span> move</span><span><span className="kbd">Enter</span> open</span><span><span className="kbd">Esc</span> close</span><span style={{ marginLeft: 'auto' }}>Tip: press <span className="kbd">Ctrl K</span> or <span className="kbd">/</span> anywhere</span></footer>
       </div>
     </div>
   )

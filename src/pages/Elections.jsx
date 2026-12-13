@@ -7,6 +7,8 @@ import { Arrow, I } from '../components/Icons'
 import { party } from '../lib/parties'
 import { fmt, daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
+import { downloadCSV, copyText } from '../lib/toast'
+import { ShareBar } from '../components/Interactive'
 
 const PROVINCES = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim']
 const PROV_SEATS = { Koshi: '93 seats (56 FPTP + 37 PR)', Madhesh: '107 seats (64 FPTP + 43 PR)', Bagmati: '110 seats (66 FPTP + 44 PR)', Gandaki: '60 seats (36 FPTP + 24 PR)', Lumbini: '87 seats (52 FPTP + 35 PR)', Karnali: '40 seats (24 FPTP + 16 PR)', Sudurpashchim: '53 seats (32 FPTP + 21 PR)' }
@@ -144,6 +146,8 @@ function DetailTable({ tab, rows, q, setQ }) {
             </select>
           )}
           <button className="btn btn--ghost btn--sm" type="button" onClick={() => setSort({ k: 'marginPct', dir: 1 })}>Closest races first</button>
+          <button className="btn btn--ghost btn--sm" type="button" onClick={() => exportCSV(tab, filtered)}>Download CSV</button>
+          <button className="btn btn--ghost btn--sm" type="button" onClick={() => copyText(window.location.href, 'Link to this view copied')}>Copy link</button>
         </div>
       </div>
       <p className="small muted" aria-live="polite" style={{ margin: '0 0 .6rem' }}>{fmt(filtered.length)} {tab === 'local' ? 'local levels' : 'constituencies'}{q && <> matching “{q}” · <button type="button" className="text-link" style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => setQ('')}>clear</button></>}</p>
@@ -189,6 +193,18 @@ function DetailTable({ tab, rows, q, setQ }) {
       </div>
     </div>
   )
+}
+
+function exportCSV(tab, rows) {
+  if (tab === 'local') {
+    downloadCSV('nepal-local-election-2022.csv',
+      ['Local level', 'Type', 'District', 'Province', 'Mayor/chair', 'Party', 'Votes', 'Margin', 'Valid votes', 'Deputy', 'Deputy party', 'Deputy votes'],
+      rows.map((r) => [r.l, r.k, r.d, r.r, r.c.n, party(r.c.p).name, r.c.v, r.c.m, r.c.t, r.x.n, party(r.x.p).name, r.x.v]))
+  } else {
+    downloadCSV(tab === 'fed' ? 'nepal-house-of-representatives-2026.csv' : 'nepal-provincial-assemblies-2022.csv',
+      ['Constituency', 'District', 'Province', 'Elected member', 'Party', 'Votes', 'Runner-up', 'Runner-up party', 'Margin', 'Valid votes'],
+      rows.map((r) => [r.c, r.d, r.r, r.w, party(r.p).name, r.v, r.ru.n, party(r.ru.p).name, r.m, r.t]))
+  }
 }
 
 /* ───────── Explore by place ───────── */
@@ -282,6 +298,7 @@ export default function Elections({ explore }) {
       <PageHero eyebrow="Elections · Data" title="Nepal election results, explored"
         lede="Every result from the 2022 local and provincial elections and the 2026 federal election. Searchable, nonpartisan and sourced to the Election Commission of Nepal.">
         <div className="btn-row"><a className="btn btn--light" href="#results">See results <Arrow /></a><a className="btn btn--ghost-light" href="#explore">Explore by place</a></div>
+        <ShareBar title="Nepal election results, explored · NiTi_LAB" />
       </PageHero>
       <SubNav items={[{ id: 'results', label: 'Results' }, { id: 'detail', label: 'Every winner' }, { id: 'upcoming', label: 'Upcoming' }, { id: 'explore', label: 'Explore by place' }, { id: 'accuracy', label: 'Data & sources' }]} />
 

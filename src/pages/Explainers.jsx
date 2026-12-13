@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHero, SectionHead, Tabs, CTA, PartyChip } from '../components/UI'
+import { Quiz, ShareBar } from '../components/Interactive'
 import { Arrow } from '../components/Icons'
 import { party } from '../lib/parties'
 import fed from '../data/fed2026-summary.json'
@@ -23,6 +24,7 @@ export function LocalGovernment() {
         title="How your local government works"
         lede="Since the Constitution of 2015, Nepal has three levels of government. The local level is the closest to you, and it decides many of the services you use every day.">
         <div className="hero-meta"><span className="chip">Published 12 December 2026</span><span className="chip">6 min read</span><span className="chip">Nonpartisan</span></div>
+        <ShareBar title="How your local government works · NiTi_LAB" />
       </PageHero>
       <section className="section" aria-labelledby="lg-levels">
         <div className="container">
@@ -65,6 +67,12 @@ export function LocalGovernment() {
           </ol>
         </div>
       </section>
+      <section className="section" aria-labelledby="lg-quiz">
+        <div className="container narrow">
+          <SectionHead eyebrow="Check what you learned" title="Civic quiz: six questions" id="lg-quiz" />
+          <Quiz />
+        </div>
+      </section>
       <CTA title="Want a workshop on local government for your community?" primary={{ to: '/contact/?topic=civic', label: 'Ask about a workshop' }} secondary={{ to: '/nepal-local-election-2027/', label: '2027 local election guide' }} />
     </>
   )
@@ -79,6 +87,7 @@ export function ElectoralSystem() {
         title="Nepal's mixed electoral system, explained"
         lede="When you vote for the House of Representatives or a provincial assembly, you get two ballots. One elects a local representative; the other decides how many seats each party gets nationally.">
         <div className="hero-meta"><span className="chip">Published 12 December 2026</span><span className="chip">7 min read</span><span className="chip">Nonpartisan</span></div>
+        <ShareBar title="Nepal's mixed electoral system, explained · NiTi_LAB" />
       </PageHero>
       <section className="section" aria-labelledby="es-two">
         <div className="container">

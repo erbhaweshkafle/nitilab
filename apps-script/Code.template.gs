@@ -1,0 +1,219 @@
+/**
+ * NiTi_LAB website forms → Google Sheets            (generated file: edit src/data/forms.json, then run `npm run apps-script`)
+ * ------------------------------------------------------------------------------------------------------------------
+ * A write-only endpoint. It validates each submission against the same form definitions the website uses,
+ * appends one row to the matching tab and returns a reference number. It never sends sheet data back out.
+ *
+ * Script properties (Project Settings → Script properties):
+ *   SHEET_ID          required  ID of your Google Sheet (the long part of its URL)
+ *   NOTIFY_EMAIL      optional  where new enquiries are emailed (your Gmail or team address)
+ *   TURNSTILE_SECRET  optional  Cloudflare Turnstile secret; when set, every submission must pass the bot check
+ */
+
+const TZ = 'Asia/Kathmandu';
+const FORMS = /*__FORMS__*/;
+
+const MIN_FILL_MS = 2500;          // humans take longer than this to fill a form
+const PER_SENDER_PER_HOUR = 5;     // per email address (or per anonymous browser) per form
+const GLOBAL_PER_MINUTE = 40;      // overall flood guard
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+const PATTERNS = {
+  email: EMAIL_RE,
+  url: /^https?:\/\/[^\s<>"]{3,}$/i,
+  date: /^\d{4}-\d{2}-\d{2}$/,
+  tel: /^[0-9+()\-\s]{6,20}$/
+};
+
+function doPost(e) {
+  try {
+    const body = parse_(e);
+    const form = FORMS[body.form];
+    if (!form) return reply_({ ok: false, error: 'invalid_form' });
+
+    // Spam trap: bots fill hidden fields. Pretend success so they learn nothing.
+    if (body._gotcha) return reply_({ ok: true, ref: makeRef_(body.form) });
+    const minMs = form.minMs != null ? form.minMs : MIN_FILL_MS;
+    if (typeof body.elapsed !== 'number' || body.elapsed < minMs) return reply_({ ok: false, error: 'too_fast' });
+
+    const props = PropertiesService.getScriptProperties();
+    const secret = props.getProperty('TURNSTILE_SECRET');
+    if (secret && form.botCheck && !verifyTurnstile_(secret, body.token)) return reply_({ ok: false, error: 'bot_check' });
+
+    // Validate every field against the form definition
+    const data = body.data || {};
+    const row = {};
+    for (const f of form.fields) {
+      const res = clean_(f, data[f.name]);
+      if (res.error) return reply_({ ok: false, error: res.error, field: f.name });
+      row[f.name] = res.value;
+    }
+    if (row.email) row.email = row.email.toLowerCase();
+
+    // Rate limits (Apps Script cannot see IP addresses, so limit per sender and globally)
+    const cache = CacheService.getScriptCache();
+    const who = row.email || ('anon:' + String(body.client || '').slice(0, 64));
+    const senderKey = 'rl_' + hash_(body.form + ':' + who);
+    const count = Number(cache.get(senderKey) || 0);
+    const limit = form.onePerClient ? 1 : body.form === 'feedback' ? 12 : PER_SENDER_PER_HOUR;
+    if (count >= limit) return reply_({ ok: false, error: form.onePerClient ? 'already_voted' : 'rate_limited' });
+    const minuteKey = 'rl_global_' + Math.floor(Date.now() / 60000);
+    const global = Number(cache.get(minuteKey) || 0);
+    if (global >= GLOBAL_PER_MINUTE) return reply_({ ok: false, error: 'busy' });
+    cache.put(senderKey, String(count + 1), form.onePerClient ? 21600 : 3600);
+    cache.put(minuteKey, String(global + 1), 120);
+
+    const ref = makeRef_(body.form);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(15000);
+    try {
+      const sheet = getSheet_(props, form);
+      if (form.dedupe && valueExists_(sheet, form, form.dedupe, row[form.dedupe])) return reply_({ ok: true, ref: 'already-subscribed' });
+      sheet.appendRow([
+        ref,
+        Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+        ...form.fields.map((f) => safe_(row[f.name])),
+        safe_(String(body.page || '').slice(0, 200)),
+        'New'
+      ]);
+    } finally {
+      lock.releaseLock();
+    }
+
+    if (form.notify) notify_(props, body.form, form, ref, row);
+    return reply_({ ok: true, ref: ref });
+  } catch (err) {
+    console.error(err && err.stack ? err.stack : err);
+    return reply_({ ok: false, error: 'server' });
+  }
+}
+
+/** Health check. Says nothing about the sheet. */
+function doGet() {
+  return reply_({ ok: true, service: 'nitilab-forms' });
+}
+
+/** Run once from the editor: authorises the script and creates every tab with headers. */
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  Object.keys(FORMS).forEach((k) => getSheet_(props, FORMS[k]));
+  Logger.log('Ready: ' + Object.keys(FORMS).length + ' tabs in sheet ' + props.getProperty('SHEET_ID'));
+}
+
+/** Optional: run from the editor to add one test row to the Contact tab and send a test email. */
+function testSubmission() {
+  const res = doPost({ postData: { contents: JSON.stringify({
+    form: 'contact', elapsed: 9999, page: '/test',
+    data: { name: 'Test from Apps Script', email: 'test@example.com', topic: 'General enquiry', message: 'Testing the NiTi_LAB form endpoint.', consent: true }
+  }) } });
+  Logger.log(res.getContent());
+}
+
+/* ---------- validation ---------- */
+
+function clean_(f, raw) {
+  if (f.type === 'consent') {
+    if (f.required && raw !== true) return { error: 'missing_' + f.name };
+    return { value: raw === true ? 'Yes' : '' };
+  }
+  if (f.type === 'checkboxes') {
+    const arr = Array.isArray(raw) ? raw.map(String) : [];
+    if (f.required && !arr.length) return { error: 'missing_' + f.name };
+    for (const v of arr) if (f.options.indexOf(v) < 0) return { error: 'invalid_' + f.name };
+    return { value: arr.join('; ') };
+  }
+  let v = String(raw == null ? '' : raw).replace(/\u0000/g, '').trim();
+  const max = f.max || (f.type === 'textarea' ? 5000 : 300);
+  if (v.length > max) v = v.slice(0, max);
+  if (!v) return f.required ? { error: 'missing_' + f.name } : { value: '' };
+  if ((f.type === 'select' || f.type === 'radio') && f.options.indexOf(v) < 0) return { error: 'invalid_' + f.name };
+  if (PATTERNS[f.type] && !PATTERNS[f.type].test(v)) return { error: 'invalid_' + f.name };
+  return { value: v };
+}
+
+/* ---------- sheet helpers ---------- */
+
+function headerFor_(form) {
+  return ['Reference', 'Received (Nepal time)', ...form.fields.map((f) => f.type === 'consent' ? 'Consent' : (f.label || title_(f.name))), 'Page', 'Status'];
+}
+
+function getSheet_(props, form) {
+  const id = props.getProperty('SHEET_ID');
+  if (!id) throw new Error('SHEET_ID script property is not set');
+  const ss = SpreadsheetApp.openById(id);
+  const header = headerFor_(form);
+  let sh = ss.getSheetByName(form.sheet);
+  if (!sh) {
+    sh = ss.insertSheet(form.sheet);
+    sh.appendRow(header);
+    sh.setFrozenRows(1);
+  }
+  // Keep the header in step with the form definition
+  const current = sh.getRange(1, 1, 1, header.length).getValues()[0];
+  if (current.join('|') !== header.join('|')) sh.getRange(1, 1, 1, header.length).setValues([header]);
+  sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#1736a8').setFontColor('#ffffff');
+  return sh;
+}
+
+function valueExists_(sheet, form, field, value) {
+  const last = sheet.getLastRow();
+  if (last < 2 || !value) return false;
+  const col = 3 + form.fields.findIndex((f) => f.name === field);
+  return sheet.getRange(2, col, last - 1, 1).getValues().some((r) => String(r[0]).toLowerCase() === String(value).toLowerCase());
+}
+
+/** Stops spreadsheet formula injection: values starting with = + - @ are stored as plain text. */
+function safe_(v) {
+  v = String(v == null ? '' : v);
+  return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+
+/* ---------- other helpers ---------- */
+
+function parse_(e) {
+  const raw = e && e.postData && e.postData.contents;
+  if (!raw || raw.length > 30000) throw new Error('empty or oversized body');
+  return JSON.parse(raw);
+}
+
+function verifyTurnstile_(secret, token) {
+  if (!token || String(token).length > 4096) return false;
+  const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', payload: { secret: secret, response: String(token) }, muteHttpExceptions: true
+  });
+  try { return JSON.parse(res.getContentText()).success === true; } catch (e) { return false; }
+}
+
+function notify_(props, formName, form, ref, row) {
+  const to = props.getProperty('NOTIFY_EMAIL');
+  if (!to) return;
+  try {
+    const lines = form.fields.filter((f) => f.type !== 'consent').map((f) => (f.label || title_(f.name)) + ': ' + (row[f.name] || '-'));
+    const flag = formName === 'concern' || (formName === 'help' && row.type === 'Complaint') ? '[CONCERN] ' : '';
+    const opts = {
+      to: to,
+      subject: flag + '[NiTi_LAB website] ' + form.title + ' · ' + ref,
+      body: lines.join('\n') + '\n\nReference: ' + ref + (row.email ? '\nReply to this email to answer the sender directly.' : '\nNo email given (anonymous).')
+    };
+    if (row.email) opts.replyTo = row.email;
+    MailApp.sendEmail(opts);
+  } catch (e) {
+    console.error('notify failed: ' + e);
+  }
+}
+
+function makeRef_(formName) {
+  const prefix = 'NL-' + String(formName).slice(0, 3).toUpperCase();
+  return prefix + '-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 4).toUpperCase();
+}
+
+function hash_(s) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s)).slice(0, 32);
+}
+
+function title_(k) {
+  return k.charAt(0).toUpperCase() + k.slice(1);
+}
+
+function reply_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

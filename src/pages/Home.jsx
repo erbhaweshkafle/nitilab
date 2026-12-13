@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Photo, SectionHead, Counter, Tabs, CTA } from '../components/UI'
 import { Hemicycle } from '../components/Charts'
+import { FindRep, HaveYourSay, Quiz, Readiness, HeroFind } from '../components/Interactive'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
@@ -26,6 +27,40 @@ const PILLARS = [
   ['04', 'Professional service', 'Post-Election Support', 'Office systems, constituent-engagement protocols, research briefings and speech support for elected offices.', '/services/#post-election']
 ]
 
+function CivicTools() {
+  const [tool, setTool] = useState('quiz')
+  const best = (() => { try { return localStorage.getItem('nl_quiz_best') } catch { return null } })()
+  const INFO = {
+    quiz: { kicker: 'Civic quiz', title: 'How well do you know your local government?', meta: ['6 questions', 'About 2 minutes', 'No sign-up'],
+      learn: ['How many people your ward elects', 'Who must be represented on ward committees', 'How the House of Representatives is elected', 'When the next local terms end'] },
+    ready: { kicker: 'Self-check', title: 'Am I ready to stand for office?', meta: ['8 statements', 'About 1 minute', 'Private to you'],
+      learn: ['Where you are strong already', 'The three gaps to close first', 'Which support fits your stage', 'Answers never leave your device'] }
+  }[tool]
+  return (
+    <section className="section" id="tools" aria-labelledby="tools-title">
+      <div className="container">
+        <div className="head-row">
+          <SectionHead eyebrow="Civic tools" title="Learn by doing" id="tools-title">Interactive, nonpartisan and free. Nothing to sign up for.</SectionHead>
+          <Tabs label="Choose a tool" value={tool} onChange={setTool} tabs={[{ id: 'quiz', label: 'Civic quiz' }, { id: 'ready', label: 'Am I ready to stand?' }]} />
+        </div>
+        <div className="tool-layout" key={tool}>
+          <aside className="tool-info tab-panel">
+            <span className="tool-kicker">{INFO.kicker}</span>
+            <h3>{INFO.title}</h3>
+            <ul className="tool-meta">{INFO.meta.map((m) => <li key={m}>{m}</li>)}</ul>
+            <p className="tool-learn-title">{tool === 'quiz' ? 'You will learn' : 'You will see'}</p>
+            <ul className="checklist">{INFO.learn.map((l) => <li key={l}>{l}</li>)}</ul>
+            {tool === 'quiz' && best && <p className="tool-best">Your best score: <b>{best}/6</b></p>}
+          </aside>
+          <div className="tool-main tab-panel" role="tabpanel" id={`panel-${tool}`} aria-labelledby={`tab-${tool}`}>
+            {tool === 'quiz' ? <Quiz /> : <Readiness />}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const [step, setStep] = useState('citizens')
   const cur = CONTINUUM.find((c) => c.id === step)
@@ -35,17 +70,22 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="container">
+          <div className="hero-grid">
+          <div className="hero-copy">
           <span className="eyebrow">Independent · Nonpartisan · Research-led</span>
-          <h1 id="hero-title">Casting a vote is necessary. <span className="accent">It is not sufficient.</span></h1>
-          <p className="lede">Research, strategy and capacity building for democratic participation and effective governance in Nepal.</p>
+          <h1 id="hero-title"><span className="line">Casting a vote</span> <span className="line">is necessary.</span> <span className="accent line">It is not sufficient.</span></h1>
+          <p className="lede">An independent, nonpartisan institution helping citizens, candidates and elected representatives make Nepal's democracy work better.</p>
           <div className="btn-row">
-            <Link className="btn btn--crimson" to="/services/">Explore our work <Arrow /></Link>
-            <Link className="btn btn--ghost" to="/elections/">Election data</Link>
+            <Link className="btn" to="/elections/">See election results <Arrow /></Link>
+            <Link className="btn btn--ghost" to="/insights/">Read our explainers</Link>
+          </div>
+          </div>
+          <HeroFind />
           </div>
           <div className="fact-cards">
             <div className="fact"><span className="fact-k">Local governments</span><b>753</b><span>elect new leaders in 2027</span></div>
             <div className="fact"><span className="fact-k">Wards</span><b>6,743</b><span>each with five elected seats</span></div>
-            <div className="fact fact--fill"><span className="fact-k">Local terms end</span><b>{days}<small> days</small></b><span>on 19 May 2027</span></div>
+            <div className="fact fact--red"><span className="fact-k">Local terms end</span><b>{days}<small> days</small></b><span>on 19 May 2027</span></div>
           </div>
         </div>
       </section>
@@ -54,7 +94,16 @@ export default function Home() {
         <Photo name="kathmanduAerial" className="photo band" eager sizes="(min-width: 1240px) 1200px, 100vw" position="center 60%" />
       </div>
 
-      <section className="section" aria-labelledby="continuum-title">
+      <section className="section" id="find" aria-labelledby="find-title">
+        <div className="container">
+          <SectionHead eyebrow="For citizens" title="Who represents you?" id="find-title">
+            Type your municipality or rural municipality to see your mayor or chair, your deputy, and the members elected from your district.
+          </SectionHead>
+          <FindRep />
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="continuum-title">
         <div className="container">
           <SectionHead eyebrow="The problem we work on" title="Democracy doesn't end at the ballot box" id="continuum-title">
             A healthy democracy needs all three. We work across the whole continuum.
@@ -79,13 +128,15 @@ export default function Home() {
         </div>
       </section>
 
+      <CivicTools />
+
       <section className="section section--surface" aria-labelledby="pillars-title">
         <div className="container">
           <div className="head-row">
             <SectionHead eyebrow="What we do" title="Four service pillars, one evidence base" id="pillars-title">
               One evidence base and one public ethics code behind every service.
             </SectionHead>
-            <Link className="btn btn--ghost" to="/services/">All services <Arrow /></Link>
+            <Link className="btn btn--ghost" to="/services/">How we help <Arrow /></Link>
           </div>
           <div className="pillar-grid">
             <Photo name="dialogue" className="photo pillar-photo" sizes="(min-width: 900px) 40vw, 100vw" />
@@ -200,24 +251,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="road-title">
-        <div className="container">
-          <SectionHead eyebrow="Roadmap" title="How we plan to grow" id="road-title">
-            Local first, then cohorts, then long-term support for elected offices.
+      <section className="section" id="have-your-say" aria-labelledby="say-title">
+        <div className="container split" style={{ alignItems: 'start' }}>
+          <SectionHead eyebrow="Have your say" title="Tell us what Nepal needs explained" id="say-title">
+            <p>Vote on our next explainer, suggest a research topic or ask a question. Every submission is read by our research team.</p>
           </SectionHead>
-          <div className="timeline">
-            {[
-              ['Phase 1 · Year 1', 'Foundation', ['Regular civic content: explainers, videos, data visualisations and podcasts', 'Professional campaign services for the 2027 local elections', 'A first pilot candidate cohort']],
-              ['Phase 2 · Years 2–3', 'Expansion', ['Multi-month cohorts on policy, communication, campaigns, ethics and constituency work', 'Post-election support packages for newly elected representatives', 'A steady stream of independent policy research']],
-              ['Phase 3', 'Institutionalisation', ['Long-term relationships with elected offices', 'A knowledge partner for democratic institutions, media and civil society']]
-            ].map(([w, t, items], k) => (
-              <div className="phase" key={t} data-reveal style={{ '--d': `${k * 0.08}s` }}>
-                <span className="when">{w}</span>
-                <h3>{t}</h3>
-                <ul className="checklist">{items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <HaveYourSay />
         </div>
       </section>
 

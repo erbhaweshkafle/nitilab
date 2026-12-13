@@ -4,6 +4,7 @@ import { PageHero, SectionHead, Seg } from '../components/UI'
 import { Arrow, I } from '../components/Icons'
 import { CONTACT } from '../lib/site'
 import { submitForm, FORM_ENDPOINT } from '../lib/submit'
+import { HaveYourSay } from '../components/Interactive'
 
 const POSTS = [
   { type: 'Explainer', area: 'Civic Education · Elections', title: "Nepal's 2027 local elections: what candidates and voters should know", d: 'Where the election date stands, what is elected across 753 local governments and 6,743 wards, and how candidates and voters can prepare.', to: '/nepal-local-election-2027/', status: 'Published 12 December 2026', g: '2027', bg: 'linear-gradient(135deg,#0a192c,#1d4ed8)' },
@@ -64,6 +65,14 @@ export default function Insights() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section section--surface" id="have-your-say" aria-labelledby="say-title">
+        <div className="container split" style={{ alignItems: 'start' }}>
+          <SectionHead eyebrow="Have your say" title="What should we research next?" id="say-title">
+            <p>Vote on our next explainer, suggest a topic or ask a question. Every submission is read by our research team.</p>
+          </SectionHead>
+          <HaveYourSay />
         </div>
       </section>
       <section className="section section--dark" id="newsletter" aria-labelledby="news-title">

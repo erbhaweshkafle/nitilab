@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { party } from '../lib/parties'
-import { fmt } from '../lib/hooks'
+import { fmt, useInView } from '../lib/hooks'
 
 /** Parliament hemicycle: one dot per seat, parties in wedges from left to right. */
 export function Hemicycle({ data, total, label, valueKey = 'total' }) {
   const [focus, setFocus] = useState(null)
+  const [ref, inView] = useInView({ threshold: 0.25 })
   const seats = useMemo(() => {
     const N = total
     const rows = Math.max(2, Math.round(Math.sqrt(N) * 0.55))
@@ -37,10 +38,10 @@ export function Hemicycle({ data, total, label, valueKey = 'total' }) {
   return (
     <div>
       <div className="hemi-wrap">
-        <svg className="hemi" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}: ${shown.map((d) => `${party(d.p).short} ${d[valueKey]}`).join(', ')}`}>
+        <svg ref={ref} className={`hemi ${inView ? 'in' : ''}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}: ${shown.map((d) => `${party(d.p).short} ${d[valueKey]}`).join(', ')}`}>
           {seats.pts.map((p, i) => (
             <circle key={i} cx={cx + p.x * R} cy={cy - p.y * R} r={seats.dot * R}
-              fill={party(p.p).color} opacity={focus && focus !== p.p ? 0.15 : 1}>
+              fill={party(p.p).color} fillOpacity={focus && focus !== p.p ? 0.15 : 1} style={{ '--dd': `${Math.min(i * (900 / seats.pts.length), 900)}ms` }}>
               <title>{party(p.p).name}</title>
             </circle>
           ))}

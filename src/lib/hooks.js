@@ -15,12 +15,22 @@ export function useRevealAll() {
     const io = reduce ? null : new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 })
-    const scan = () => document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
+    const AUTO = 'main .grid > *, main .fact-cards > *, main .timeline > *, main .highlights > *, main .upcoming > *, main .kpis > *, main .tracks > *, main .commitments > li, main .steps > li, main .pillar-grid > *, main .photo, main .tool-layout > *'
+    const scan = () => {
+      document.querySelectorAll(AUTO).forEach((el) => { if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', el.classList.contains('photo') ? 'zoom' : '') })
+      document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
       if (seen.has(el)) return
       seen.add(el)
+      // Siblings that reveal together get a gentle stagger, unless a delay is already set
+      if (!el.style.getPropertyValue('--d') && el.parentElement) {
+        const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'))
+        const k = sibs.indexOf(el)
+        if (sibs.length > 1 && k > 0) el.style.setProperty('--d', `${Math.min(k, 6) * 70}ms`)
+      }
       if (reduce) el.classList.add('is-in')
       else io.observe(el)
-    })
+      })
+    }
     scan()
     const mo = new MutationObserver(scan)
     mo.observe(document.body, { childList: true, subtree: true })

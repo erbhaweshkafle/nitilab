@@ -4,7 +4,7 @@ export const Logo = ({ size = 28 }) => (
   <svg viewBox="0 0 36.5 40" width={size} aria-hidden="true" focusable="false">
     <rect x="0" y="0" width="15.6" height="40" rx="2.6" fill="#1d4ed8" />
     <rect x="20.4" y="0" width="15.6" height="17.7" rx="2.6" fill="#dc2626" />
-    <rect x="20.4" y="22.3" width="15.6" height="17.7" rx="2.6" fill="currentColor" />
+    <rect x="20.4" y="22.3" width="15.6" height="17.7" rx="2.6" fill="#ffffff" />
   </svg>
 )
 export const I = {

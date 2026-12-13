@@ -7,7 +7,8 @@
     "dev": "node scripts/vite.mjs",
     "build": "node scripts/vite.mjs build && node scripts/postbuild.mjs",
     "preview": "node scripts/vite.mjs preview",
-    "postinstall": "node scripts/setup-pages.mjs"
+    "postinstall": "node scripts/setup-pages.mjs",
+    "apps-script": "node scripts/build-apps-script.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

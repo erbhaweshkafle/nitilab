@@ -1,0 +1,1132 @@
+{
+ "contact": {
+  "title": "General enquiry",
+  "blurb": "Questions about our work, publications or anything else.",
+  "sheet": "Contact",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "organisation",
+    "label": "Organisation or office",
+    "type": "text",
+    "required": false,
+    "max": 160,
+    "autocomplete": "organization",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": false,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "topic",
+    "label": "What is it about?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "General enquiry",
+     "Civic education or explainers",
+     "Funding or transparency",
+     "Report an error in our content",
+     "Something else"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Message",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": "Tell us briefly what you are working on and how we can help."
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "cohort": {
+  "title": "Register for a candidate cohort",
+  "blurb": "For people seriously considering standing in 2027 or later.",
+  "sheet": "Cohort registrations",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "district",
+    "label": "District",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Achham",
+     "Arghakhanchi",
+     "Baglung",
+     "Baitadi",
+     "Bajhang",
+     "Bajura",
+     "Banke",
+     "Bara",
+     "Bardiya",
+     "Bhaktapur",
+     "Bhojpur",
+     "Chitwan",
+     "Dadeldhura",
+     "Dailekh",
+     "Dang",
+     "Darchula",
+     "Dhading",
+     "Dhankuta",
+     "Dhanusha",
+     "Dolakha",
+     "Dolpa",
+     "Doti",
+     "Eastern Rukum",
+     "Gorkha",
+     "Gulmi",
+     "Humla",
+     "Ilam",
+     "Jajarkot",
+     "Jhapa",
+     "Jumla",
+     "Kailali",
+     "Kalikot",
+     "Kanchanpur",
+     "Kapilvastu",
+     "Kaski",
+     "Kathmandu",
+     "Kavrepalanchok",
+     "Khotang",
+     "Lalitpur",
+     "Lamjung",
+     "Mahottari",
+     "Makwanpur",
+     "Manang",
+     "Morang",
+     "Mugu",
+     "Mustang",
+     "Myagdi",
+     "Nawalpur",
+     "Nuwakot",
+     "Okhaldhunga",
+     "Palpa",
+     "Panchthar",
+     "Parasi",
+     "Parbat",
+     "Parsa",
+     "Pyuthan",
+     "Ramechhap",
+     "Rasuwa",
+     "Rautahat",
+     "Rolpa",
+     "Rupandehi",
+     "Salyan",
+     "Sankhuwasabha",
+     "Saptari",
+     "Sarlahi",
+     "Sindhuli",
+     "Sindhupalchok",
+     "Siraha",
+     "Solukhumbu",
+     "Sunsari",
+     "Surkhet",
+     "Syangja",
+     "Tanahun",
+     "Taplejung",
+     "Tehrathum",
+     "Udayapur",
+     "Western Rukum"
+    ],
+    "half": true
+   },
+   {
+    "name": "localLevel",
+    "label": "Municipality or rural municipality",
+    "type": "text",
+    "required": false,
+    "max": 120,
+    "half": true
+   },
+   {
+    "name": "post",
+    "label": "Post you are considering",
+    "type": "select",
+    "required": true,
+    "half": true,
+    "options": [
+     "Mayor or chairperson",
+     "Deputy mayor or vice-chairperson",
+     "Ward chairperson",
+     "Ward member",
+     "Provincial assembly",
+     "House of Representatives",
+     "Not decided yet"
+    ]
+   },
+   {
+    "name": "affiliation",
+    "label": "Affiliation",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Party member",
+     "Independent",
+     "Not decided"
+    ]
+   },
+   {
+    "name": "experience",
+    "label": "Experience",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "First time",
+     "Stood before",
+     "Currently elected"
+    ]
+   },
+   {
+    "name": "language",
+    "label": "Preferred language for sessions",
+    "type": "radio",
+    "required": false,
+    "options": [
+     "Nepali",
+     "English",
+     "Either"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Anything we should know?",
+    "type": "textarea",
+    "required": false,
+    "max": 5000,
+    "placeholder": "e.g. your main issues, availability, accessibility needs"
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "campaign": {
+  "title": "Campaign support enquiry",
+  "blurb": "Professional, lawful campaign strategy. One client per race.",
+  "sheet": "Campaign enquiries",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "role",
+    "label": "You are",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "The candidate",
+     "On the candidate’s team"
+    ]
+   },
+   {
+    "name": "level",
+    "label": "Election level",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Local",
+     "Provincial",
+     "Federal"
+    ]
+   },
+   {
+    "name": "district",
+    "label": "District",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Achham",
+     "Arghakhanchi",
+     "Baglung",
+     "Baitadi",
+     "Bajhang",
+     "Bajura",
+     "Banke",
+     "Bara",
+     "Bardiya",
+     "Bhaktapur",
+     "Bhojpur",
+     "Chitwan",
+     "Dadeldhura",
+     "Dailekh",
+     "Dang",
+     "Darchula",
+     "Dhading",
+     "Dhankuta",
+     "Dhanusha",
+     "Dolakha",
+     "Dolpa",
+     "Doti",
+     "Eastern Rukum",
+     "Gorkha",
+     "Gulmi",
+     "Humla",
+     "Ilam",
+     "Jajarkot",
+     "Jhapa",
+     "Jumla",
+     "Kailali",
+     "Kalikot",
+     "Kanchanpur",
+     "Kapilvastu",
+     "Kaski",
+     "Kathmandu",
+     "Kavrepalanchok",
+     "Khotang",
+     "Lalitpur",
+     "Lamjung",
+     "Mahottari",
+     "Makwanpur",
+     "Manang",
+     "Morang",
+     "Mugu",
+     "Mustang",
+     "Myagdi",
+     "Nawalpur",
+     "Nuwakot",
+     "Okhaldhunga",
+     "Palpa",
+     "Panchthar",
+     "Parasi",
+     "Parbat",
+     "Parsa",
+     "Pyuthan",
+     "Ramechhap",
+     "Rasuwa",
+     "Rautahat",
+     "Rolpa",
+     "Rupandehi",
+     "Salyan",
+     "Sankhuwasabha",
+     "Saptari",
+     "Sarlahi",
+     "Sindhuli",
+     "Sindhupalchok",
+     "Siraha",
+     "Solukhumbu",
+     "Sunsari",
+     "Surkhet",
+     "Syangja",
+     "Tanahun",
+     "Taplejung",
+     "Tehrathum",
+     "Udayapur",
+     "Western Rukum"
+    ],
+    "half": true
+   },
+   {
+    "name": "constituency",
+    "label": "Local level or constituency",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "half": true
+   },
+   {
+    "name": "support",
+    "label": "Support you need",
+    "type": "checkboxes",
+    "required": true,
+    "options": [
+     "Strategy and planning",
+     "Messaging",
+     "Digital outreach",
+     "Ground coordination",
+     "Compliance guidance",
+     "Full campaign"
+    ]
+   },
+   {
+    "name": "timeline",
+    "label": "When do you need to start?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Within a month",
+     "In 1–3 months",
+     "In 3–6 months",
+     "Not sure yet"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Anything else?",
+    "type": "textarea",
+    "required": false,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "note": "Every client agrees to our public code of conduct before work starts. We never promise results: voters decide elections.",
+  "botCheck": true
+ },
+ "office": {
+  "title": "Support for an elected office",
+  "blurb": "Systems, research and communications for representatives and their teams.",
+  "sheet": "Office support",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": false,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "office",
+    "label": "Office",
+    "type": "text",
+    "required": true,
+    "max": 160,
+    "placeholder": "e.g. Tokha Municipality, Ward 5",
+    "half": true
+   },
+   {
+    "name": "role",
+    "label": "Your role",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Elected representative",
+     "Office staff"
+    ]
+   },
+   {
+    "name": "support",
+    "label": "Support you are interested in",
+    "type": "checkboxes",
+    "required": true,
+    "options": [
+     "Office systems",
+     "Constituent engagement and grievances",
+     "Research briefings",
+     "Speeches and statements",
+     "Communications and social media",
+     "Staff orientation"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Tell us about your office",
+    "type": "textarea",
+    "required": false,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "workshop": {
+  "title": "Request a workshop",
+  "blurb": "Civic-literacy and governance sessions for schools, colleges and communities.",
+  "sheet": "Workshop requests",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "organisation",
+    "label": "Organisation",
+    "type": "text",
+    "required": true,
+    "max": 160,
+    "half": true
+   },
+   {
+    "name": "orgType",
+    "label": "Type of organisation",
+    "type": "select",
+    "required": true,
+    "half": true,
+    "options": [
+     "School",
+     "College or university",
+     "Community organisation",
+     "Government office",
+     "Other"
+    ]
+   },
+   {
+    "name": "topic",
+    "label": "Workshop topic",
+    "type": "select",
+    "required": true,
+    "half": true,
+    "options": [
+     "How local government works",
+     "Elections and voting",
+     "Civic participation for young people",
+     "Governance and accountability",
+     "Something tailored"
+    ]
+   },
+   {
+    "name": "participants",
+    "label": "Participants",
+    "type": "select",
+    "required": false,
+    "half": true,
+    "options": [
+     "Under 25",
+     "25–50",
+     "50–100",
+     "Over 100"
+    ]
+   },
+   {
+    "name": "location",
+    "label": "Location",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "half": true
+   },
+   {
+    "name": "date",
+    "label": "Preferred date",
+    "type": "date",
+    "required": false,
+    "half": true
+   },
+   {
+    "name": "message",
+    "label": "Anything else?",
+    "type": "textarea",
+    "required": false,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "media": {
+  "title": "Press and media",
+  "blurb": "Interviews, comment and data requests from journalists.",
+  "sheet": "Media",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": false,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "outlet",
+    "label": "Outlet",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "half": true
+   },
+   {
+    "name": "deadline",
+    "label": "Deadline",
+    "type": "date",
+    "required": false,
+    "half": true
+   },
+   {
+    "name": "message",
+    "label": "Your request",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "careers": {
+  "title": "Work or volunteer with us",
+  "blurb": "Join our team or our specialist network.",
+  "sheet": "Careers",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": false,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "interest",
+    "label": "Area of interest",
+    "type": "select",
+    "required": true,
+    "half": true,
+    "options": [
+     "Research and policy",
+     "Communications and content",
+     "Campaign operations",
+     "Programmes and training",
+     "Data and design",
+     "Volunteering"
+    ]
+   },
+   {
+    "name": "link",
+    "label": "CV or LinkedIn link",
+    "type": "url",
+    "required": false,
+    "max": 300,
+    "placeholder": "https://",
+    "half": true
+   },
+   {
+    "name": "message",
+    "label": "Tell us about yourself",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "concern": {
+  "title": "Raise a concern",
+  "blurb": "Report a possible breach of our ethics code. You can stay anonymous.",
+  "sheet": "Concerns",
+  "notify": true,
+  "anonymousOk": true,
+  "fields": [
+   {
+    "name": "about",
+    "label": "What is it about?",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Our published content",
+     "A member of our team or a contractor",
+     "A breach of our ethics code",
+     "Data or privacy",
+     "Something else"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "What happened?",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": "Please describe what happened, when and where. Do not include other people’s private details."
+   },
+   {
+    "name": "when",
+    "label": "When did it happen?",
+    "type": "date",
+    "required": false,
+    "half": true
+   },
+   {
+    "name": "name",
+    "label": "Name (optional)",
+    "type": "text",
+    "required": false,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email (optional, for a reply)",
+    "type": "email",
+    "required": false,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I understand my report will be reviewed by senior leadership, independently of the team involved."
+   }
+  ],
+  "note": "Concerns are reviewed independently of the team involved. We will not penalise anyone for raising a concern in good faith.",
+  "botCheck": true
+ },
+ "partner": {
+  "title": "Partnership or research",
+  "blurb": "Funders, media, institutions and commissioned research.",
+  "sheet": "Partnerships",
+  "notify": true,
+  "fields": [
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": true,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "organisation",
+    "label": "Organisation or office",
+    "type": "text",
+    "required": false,
+    "max": 160,
+    "autocomplete": "organization",
+    "half": true
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": false,
+    "max": 40,
+    "autocomplete": "tel",
+    "half": true
+   },
+   {
+    "name": "topic",
+    "label": "Type of partnership",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Fund or sponsor civic education",
+     "Commission research",
+     "Media or content partnership",
+     "Knowledge partnership",
+     "Workshop for my organisation",
+     "Fund cohort bursaries"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Message",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": "Tell us about your organisation, the question or programme you have in mind, and any timeline."
+   },
+   {
+    "name": "consent",
+    "type": "consent",
+    "required": true,
+    "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are not shared with anyone else."
+   }
+  ],
+  "botCheck": true
+ },
+ "help": {
+  "title": "Help desk",
+  "sheet": "Help desk",
+  "notify": true,
+  "anonymousOk": true,
+  "minMs": 1500,
+  "fields": [
+   {
+    "name": "type",
+    "label": "Type",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Feedback",
+     "Suggestion",
+     "Complaint",
+     "Report an error",
+     "Question"
+    ]
+   },
+   {
+    "name": "rating",
+    "label": "Rating",
+    "type": "select",
+    "required": false,
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   {
+    "name": "area",
+    "label": "About",
+    "type": "select",
+    "required": true,
+    "options": [
+     "This website",
+     "Our content or research",
+     "Our services",
+     "Our team",
+     "Something else"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Details",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": false,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": false,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   }
+  ]
+ },
+ "newsletter": {
+  "title": "Newsletter",
+  "sheet": "Newsletter",
+  "dedupe": "email",
+  "minMs": 1500,
+  "fields": [
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   },
+   {
+    "name": "interest",
+    "label": "I am mainly",
+    "type": "select",
+    "required": false,
+    "options": [
+     "A citizen",
+     "A candidate or would-be candidate",
+     "An elected representative or staff",
+     "An organisation, funder or journalist"
+    ]
+   }
+  ]
+ },
+ "feedback": {
+  "title": "Page feedback",
+  "sheet": "Page feedback",
+  "minMs": 800,
+  "anonymousOk": true,
+  "fields": [
+   {
+    "name": "helpful",
+    "type": "select",
+    "required": true,
+    "options": [
+     "yes",
+     "no",
+     "problem"
+    ]
+   },
+   {
+    "name": "comment",
+    "type": "textarea",
+    "required": false,
+    "max": 2000
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": false,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   }
+  ]
+ },
+ "suggestion": {
+  "title": "Suggestions",
+  "sheet": "Suggestions",
+  "notify": true,
+  "anonymousOk": true,
+  "fields": [
+   {
+    "name": "kind",
+    "type": "select",
+    "required": true,
+    "options": [
+     "Suggest a research topic",
+     "Ask a question",
+     "Other feedback"
+    ]
+   },
+   {
+    "name": "message",
+    "label": "Message",
+    "type": "textarea",
+    "required": true,
+    "max": 5000,
+    "placeholder": ""
+   },
+   {
+    "name": "name",
+    "label": "Full name",
+    "type": "text",
+    "required": false,
+    "max": 120,
+    "autocomplete": "name",
+    "half": true
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": false,
+    "max": 160,
+    "autocomplete": "email",
+    "half": true
+   }
+  ]
+ },
+ "poll": {
+  "title": "Topic votes",
+  "sheet": "Topic votes",
+  "onePerClient": true,
+  "minMs": 800,
+  "anonymousOk": true,
+  "fields": [
+   {
+    "name": "choice",
+    "type": "select",
+    "required": true,
+    "options": [
+     "How a municipal budget is made",
+     "How to file a grievance with your ward",
+     "What proportional representation lists mean for inclusion",
+     "Campaign spending rules, explained",
+     "What a ward committee can and cannot do"
+    ]
+   }
+  ]
+ }
+}

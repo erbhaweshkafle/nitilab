@@ -4,6 +4,8 @@ import { NAV, CONTACT, SOCIAL } from '../lib/site'
 import { useRevealAll } from '../lib/hooks'
 import { Logo, I } from './Icons'
 import CommandPalette from './CommandPalette'
+import { PageFeedback, NitiSpinner } from './Interactive'
+import { HelpWidget, WelcomePopup } from './Engage'
 import routes from '../routes.json'
 
 /** iOS-safe scroll lock: pins the page in place while the menu is open and restores the exact position after. */
@@ -225,16 +227,19 @@ export default function Layout() {
       <a className="skip-link" href="#main">Skip to main content</a>
       <Header onSearch={() => setCmd(true)} />
       <main id="main" tabIndex={-1}>
-        <Suspense fallback={<section className="page-hero plain" style={{ minHeight: '70vh' }}><div className="container"><p className="lede">Loading…</p></div></section>}>
+        <Suspense fallback={<section className="page-loading" role="status"><NitiSpinner /><span>Loading…</span></section>}>
           <ErrorBoundary resetKey={loc.pathname}>
             <Outlet />
           </ErrorBoundary>
         </Suspense>
       </main>
+      <PageFeedback />
       <Footer />
       <ScrollManager />
       <BackToTop />
       {cmd && <CommandPalette onClose={() => setCmd(false)} />}
+      <HelpWidget />
+      <WelcomePopup />
     </>
   )
 }
