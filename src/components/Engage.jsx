@@ -171,10 +171,10 @@ export function HelpWidget() {
    Welcome popup: after 10 s or 3 sections, whichever first. Two steps.
    ───────────────────────────────────────────────────────────── */
 const PATHS = {
-  citizen: { label: 'I want to understand how my government works', who: 'A citizen', title: 'Start with these', links: [['Who represents you?', '/#find'], ['How your local government works', '/local-government-nepal/'], ['Take the civic quiz', '/#tools']] },
-  candidate: { label: 'I am thinking of standing for office', who: 'A candidate or would-be candidate', title: 'Prepare seriously', links: [['Am I ready to stand?', '/nepal-local-election-2027/'], ['Register for a candidate cohort', '/contact/?topic=cohort'], ['The 2027 local election guide', '/nepal-local-election-2027/']] },
-  office: { label: 'I work in an elected office', who: 'An elected representative or staff', title: 'Support for your office', links: [['Post-election support', '/services/#post-election'], ['Ask about office support', '/contact/?topic=office'], ['Election results explorer', '/elections/']] },
-  org: { label: 'I represent an organisation, funder or newsroom', who: 'An organisation, funder or journalist', title: 'Work with us', links: [['Partnerships and research', '/partner/'], ['Press and media', '/contact/?topic=media'], ['Our ethics code', '/ethics/']] }
+  candidate: { label: 'I am contesting an election', who: 'A candidate or campaign team', title: 'Plan your campaign', links: [['What kind of leader are you? (2-min test)', '/lab/candidate-type/'], ['Your win number', '/lab/win-number/'], ['Check a post against the algorithm', '/lab/post-check/']] },
+  party: { label: 'I represent a party or panel', who: 'A party or panel', title: 'Run many races as one', links: [['Packages, including War Room', '/services/#packages'], ['Close-race finder', '/data/#margins'], ['Talk to us', '/contact/?topic=proposal&role=A%20party%20or%20panel']] },
+  org: { label: 'I am running in an organisation election', who: 'An organisation election', title: 'NRNA, ICAN, Bar, FNCCI and more', links: [['Elections we cover', '/campaigns/'], ['Speech lab and teleprompter', '/lab/speech/'], ['Get a proposal', '/contact/?topic=proposal&role=An%20organisation']] },
+  voter: { label: 'I am a voter or journalist', who: 'A voter or journalist', title: 'Free tools for you', links: [['Who represents you?', '/#find'], ['Election results explorer', '/elections/'], ['Election calendar', '/campaigns/#cal-title']] }
 }
 export function WelcomePopup() {
   const { pathname } = useLocation()
@@ -249,7 +249,7 @@ export function WelcomePopup() {
           ) : state?.done ? (
             <>
               <h2 id="welcome-title">{state.already ? 'You are already subscribed.' : 'You are on the list.'}</h2>
-              <p className="muted">One short, nonpartisan briefing when we publish something new. Unsubscribe any time.</p>
+              <p className="muted">One short election briefing when there is news worth knowing. Unsubscribe any time.</p>
               <button type="button" className="btn" onClick={() => close(180)}>Continue browsing</button>
             </>
           ) : (
@@ -257,7 +257,7 @@ export function WelcomePopup() {
               <h2 id="welcome-title">{p.title}</h2>
               <ul className="welcome-links">{p.links.map(([l, to]) => <li key={l}><Link to={to} onClick={() => close(30)}>{l} <span aria-hidden="true">→</span></Link></li>)}</ul>
               <form className="welcome-form" onSubmit={subscribe} noValidate>
-                <label htmlFor="wl-email">Get our nonpartisan briefing</label>
+                <label htmlFor="wl-email">Get our election briefing</label>
                 <div className="newsletter-row">
                   <input id="wl-email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
                   <button className="btn" type="submit" disabled={state?.sending}>{state?.sending ? 'Subscribing…' : 'Subscribe'}</button>

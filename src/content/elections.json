@@ -1,0 +1,813 @@
+{
+  "asOf": "29 December 2026",
+  "items": [
+    {
+      "slug": "local-election-2084",
+      "name": "Local elections 2084",
+      "chip": "Local 2084",
+      "ne": "स्थानीय तह निर्वाचन २०८४",
+      "category": "Public office",
+      "featured": true,
+      "status": "Upcoming",
+      "next": "Expected April–May 2027",
+      "voters": "18.9 million registered voters (2026 roll)",
+      "seats": "753 mayors and chairs, their deputies, and 6,743 wards",
+      "short": "Every mayor, chair, deputy and ward seat in all 753 local governments is up for election.",
+      "intro": "The biggest election in Nepal by number of seats. Every ward elects five people, and every municipality and rural municipality elects a head and a deputy. Races are won street by street, so ward-level data, a strong local face and disciplined door-to-door work decide most of them.",
+      "dateNote": "As of 29 December 2026 the government has not fixed the date. The Election Commission has proposed April–May 2027, and the government is reported to be considering 28 April 2027. Current terms end on 19 May 2027 (Jestha 5, 2084).",
+      "facts": [
+        {
+          "k": "Local governments",
+          "v": "753"
+        },
+        {
+          "k": "Wards",
+          "v": "6,743"
+        },
+        {
+          "k": "Posts filled in 2022",
+          "v": "35,097"
+        },
+        {
+          "k": "Current terms end",
+          "v": "19 May 2027"
+        }
+      ],
+      "stakes": [
+        "Ward races are decided by a few hundred votes, so knowing every tole matters",
+        "Party tickets are often settled late, which leaves little time for name recognition",
+        "Voters judge the outgoing office's record, so incumbents need delivery stories and challengers need a credible plan",
+        "The campaign window is short and the Code of Conduct limits what can be done in it"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "social",
+        "paid",
+        "media",
+        "field",
+        "training",
+        "election-day"
+      ],
+      "phases": [
+        {
+          "when": "Now",
+          "what": "Ward data brief, opponent and issue research, ticket strategy"
+        },
+        {
+          "when": "90 days out",
+          "what": "Brand, manifesto, social pages and content bank; volunteer team built"
+        },
+        {
+          "when": "Campaign window",
+          "what": "Door-to-door plan, daily content, paid reach inside your boundary, media"
+        },
+        {
+          "when": "Polling day",
+          "what": "Booth agents trained, turnout tracking, results desk"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post: Election Commission for May local polls (12 Dec 2026)",
+          "url": "https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible"
+        },
+        {
+          "label": "Onlinekhabar: Govt preparing to announce local election date (24 Dec 2026)",
+          "url": "https://english.onlinekhabar.com/govt-announce-local-election-date.html"
+        },
+        {
+          "label": "Spotlight: Election Commission prepares for local elections (14 Dec 2026)",
+          "url": "https://www.spotlightnepal.com/2026/12/14/election-commission-prepares-local-elections/"
+        }
+      ]
+    },
+    {
+      "slug": "provincial-election-2084",
+      "name": "Provincial Assembly elections",
+      "chip": "Provincial 2084",
+      "ne": "प्रदेश सभा निर्वाचन",
+      "category": "Public office",
+      "featured": true,
+      "status": "Upcoming",
+      "next": "Proposed for November–December 2027",
+      "voters": "18.9 million registered voters (2026 roll)",
+      "seats": "550 members across 7 provinces",
+      "short": "All 550 provincial assembly seats in the seven provinces, by direct and proportional vote.",
+      "intro": "Provincial constituencies are larger than wards but smaller than House seats, and the proportional list rewards parties that hold their vote across a whole province. Candidates need both a local base and a province-wide party message.",
+      "dateNote": "Provincial terms end in November 2027. The Election Commission has proposed holding the vote in Mangsir 2084 (November–December 2027); there is also a debate about holding it on the same day as the local elections.",
+      "facts": [
+        {
+          "k": "Seats",
+          "v": "550"
+        },
+        {
+          "k": "Provinces",
+          "v": "7"
+        },
+        {
+          "k": "Terms end",
+          "v": "November 2027"
+        }
+      ],
+      "stakes": [
+        "Constituencies cross several local governments, so coalitions of local leaders matter",
+        "Proportional votes depend on party-wide messaging, not just candidates",
+        "Media attention is shared with the local campaign if the dates are close"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "polling",
+        "social",
+        "paid",
+        "media",
+        "training"
+      ],
+      "phases": [
+        {
+          "when": "Now",
+          "what": "Constituency profile, previous results, swing analysis"
+        },
+        {
+          "when": "120 days out",
+          "what": "Message testing, candidate brand, content plan"
+        },
+        {
+          "when": "Campaign window",
+          "what": "Paid and organic reach, media, events, field"
+        },
+        {
+          "when": "Polling day",
+          "what": "Booth coverage and results tracking"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post: Nepal has two major elections next year (22 Nov 2026)",
+          "url": "https://kathmandupost.com/politics/2026/11/22/nepal-has-two-major-elections-next-year-search-on-for-ways-to-hold-them-together"
+        },
+        {
+          "label": "Republica: EC proposes local elections in April 2027 (20 Nov 2026)",
+          "url": "https://myrepublica.nagariknetwork.com/news/election-commission-proposes-local-elections-in-april-2027-30-24.html"
+        }
+      ]
+    },
+    {
+      "slug": "federal-and-by-elections",
+      "name": "House of Representatives and by-elections",
+      "chip": "House & by-elections",
+      "ne": "प्रतिनिधि सभा र उपनिर्वाचन",
+      "category": "Public office",
+      "featured": false,
+      "status": "Next cycle",
+      "next": "Due by 2031; by-elections as seats fall vacant",
+      "voters": "18,903,689 registered in 2026",
+      "seats": "275 seats: 165 direct, 110 proportional",
+      "short": "The federal House, plus the local and federal by-elections that happen between general elections.",
+      "intro": "The March 2026 election showed how fast Nepal's electorate can move: more than half of registered voters were aged 18 to 40, and the result reshaped the House. Whether you are building towards the next general election or fighting a by-election, the work starts with data and a clear message.",
+      "dateNote": "The House elected on 5 March 2026 serves a five-year term unless dissolved earlier. By-elections are called by the government in consultation with the Election Commission.",
+      "facts": [
+        {
+          "k": "Registered voters 2026",
+          "v": "18,903,689"
+        },
+        {
+          "k": "Voters aged 18–40",
+          "v": "About 52%"
+        },
+        {
+          "k": "Polling locations",
+          "v": "10,967"
+        },
+        {
+          "k": "Turnout 2026 (preliminary)",
+          "v": "About 60%"
+        }
+      ],
+      "stakes": [
+        "Younger voters respond to social-first campaigns and authenticity",
+        "Online ad spending counts as election expense and must be reported",
+        "By-elections are short, low-turnout contests where organisation wins"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "polling",
+        "social",
+        "paid",
+        "media",
+        "content",
+        "training",
+        "election-day"
+      ],
+      "phases": [
+        {
+          "when": "Between elections",
+          "what": "Constituency presence, issue research, profile building"
+        },
+        {
+          "when": "Pre-campaign",
+          "what": "Message testing, content bank, team and volunteer build"
+        },
+        {
+          "when": "Campaign window",
+          "what": "Full media, social and paid campaign within the code"
+        },
+        {
+          "when": "Polling day",
+          "what": "Agents, turnout and results desk"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IFES Election Snapshot: Nepal 2026 general elections",
+          "url": "https://www.ifes.org/tools-resources/election-snapshots/elections-nepal-2026-general-elections"
+        },
+        {
+          "label": "Kathmandu Post: Voter turnout reaches 18 percent by noon (5 Mar 2026)",
+          "url": "https://kathmandupost.com/national/2026/03/05/voter-turnout-reaches-18-percent-by-noon"
+        }
+      ]
+    },
+    {
+      "slug": "party-conventions",
+      "name": "Party conventions and ticket contests",
+      "chip": "Party conventions",
+      "ne": "पार्टी महाधिवेशन र टिकट",
+      "category": "Party",
+      "featured": false,
+      "status": "Rolling",
+      "next": "Throughout the year, by party calendar",
+      "voters": "Convention delegates and committee members",
+      "seats": "Central, provincial, district and ward committees; candidate tickets",
+      "short": "General conventions, committee elections and the internal race for a party ticket.",
+      "intro": "Before a candidate faces voters, they often have to win inside their own party. Delegate contests reward relationships, a clear platform and visible support. We help candidates and panels organise delegates, present themselves professionally and build momentum.",
+      "dateNote": "Each party sets its own convention calendar. 136 parties were registered with the Election Commission before the 2026 election.",
+      "facts": [
+        {
+          "k": "Registered parties (2026)",
+          "v": "136"
+        }
+      ],
+      "stakes": [
+        "Delegate lists are small, so every relationship counts",
+        "Panels need one shared message and visible unity",
+        "Ticket decisions weigh surveys and perceived winnability"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "polling",
+        "media",
+        "content",
+        "training"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Delegate mapping and outreach plan"
+        },
+        {
+          "when": "Build-up",
+          "what": "Platform, profile, media and endorsements"
+        },
+        {
+          "when": "Convention",
+          "what": "Floor operation, speeches and vote tracking"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post via ANN: Nepal's upcoming House election explained",
+          "url": "https://asianews.network/?p=254340"
+        }
+      ]
+    },
+    {
+      "slug": "nrna-election",
+      "name": "NRNA elections",
+      "chip": "NRNA",
+      "ne": "गैरआवासीय नेपाली संघ निर्वाचन",
+      "category": "Diaspora",
+      "featured": true,
+      "status": "Next cycle",
+      "next": "ICC: 2028 (estimated); country councils on their own calendars",
+      "voters": "Delegates and members in more than 90 countries",
+      "seats": "International Coordination Council and National Coordination Councils",
+      "short": "The International Coordination Council and the National Coordination Councils in every country.",
+      "intro": "NRNA campaigns are global: voters sit in dozens of time zones, communicate on WhatsApp, Viber and Facebook groups, and meet in person only at conventions. Winning needs a digital-first campaign, a country-by-country delegate map and a strong presence on convention days in Kathmandu.",
+      "dateNote": "The 12th Global Conference and General Assembly met in Kathmandu in March 2026 and chose its president by consensus. Earlier terms ran for two years, so the next international election is estimated for 2028. National Coordination Councils hold their own elections.",
+      "facts": [
+        {
+          "k": "Countries in the network",
+          "v": "92"
+        },
+        {
+          "k": "Last global convention",
+          "v": "March 2026"
+        },
+        {
+          "k": "2019: candidates for 42 posts",
+          "v": "76"
+        }
+      ],
+      "stakes": [
+        "Voters are spread across time zones and platforms",
+        "Country delegations often vote as blocs, so country leads matter",
+        "Convention days are intense and decide close races"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "social",
+        "paid",
+        "content",
+        "media",
+        "training",
+        "election-day"
+      ],
+      "phases": [
+        {
+          "when": "6–9 months out",
+          "what": "Country-by-country delegate map and panel strategy"
+        },
+        {
+          "when": "3–6 months out",
+          "what": "Digital campaign across platforms and time zones"
+        },
+        {
+          "when": "Convention",
+          "what": "Kathmandu media, events, speeches and vote tracking"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post: Consensus picks Hem Raj Sharma as NRNA president (15 Mar 2026)",
+          "url": "https://kathmandupost.com/nepali-diaspora/2026/03/15/consensus-picks-hem-raj-sharma-as-nrna-president"
+        },
+        {
+          "label": "Ekantipur: We will rebrand NRNA (16 Mar 2026)",
+          "url": "https://ekantipur.com/news/2026/03/16/en/we-will-rebrand-nrna-newly-elected-president-sharma-36-03.html"
+        },
+        {
+          "label": "Republica: Kumar Pant elected as NRNA global president (2019)",
+          "url": "https://myrepublica.nagariknetwork.com/index.php/news/kumar-pant-elected-as-nrna-global-chair"
+        }
+      ]
+    },
+    {
+      "slug": "ican-election",
+      "name": "ICAN and accountancy elections",
+      "chip": "ICAN & ACAN",
+      "ne": "आईक्यान र लेखा व्यवसायी निर्वाचन",
+      "category": "Professional body",
+      "featured": true,
+      "status": "Rolling",
+      "next": "By ICAN council and ACAN cycles",
+      "voters": "Chartered accountants and members",
+      "seats": "ICAN council, president and vice-president; ACAN executive",
+      "short": "Council elections at the Institute of Chartered Accountants of Nepal, and the ACAN executive.",
+      "intro": "Professional electorates are small, informed and sceptical. They vote on credibility, policy for the profession and personal trust. A good campaign is precise: a clear agenda, well-made content, one-to-one outreach and a candidate who performs well in debates.",
+      "dateNote": "ICAN's councillors elect the president and vice-president from among themselves. The Association of Chartered Accountants of Nepal (ACAN) elects its own executive committee.",
+      "facts": [
+        {
+          "k": "ICAN members (2022/23)",
+          "v": "9,052"
+        },
+        {
+          "k": "Established",
+          "v": "1997, by Act of Parliament"
+        }
+      ],
+      "stakes": [
+        "Members expect substance on standards, exams and practice issues",
+        "Word of mouth among firms and batches moves votes",
+        "Debates and member meetings can swing undecided voters"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "social",
+        "training",
+        "media"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Member segment map and agenda research"
+        },
+        {
+          "when": "Build-up",
+          "what": "Manifesto, content and one-to-one outreach"
+        },
+        {
+          "when": "Polling",
+          "what": "Debate prep and turnout reminders"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia: Institute of Chartered Accountants of Nepal",
+          "url": "https://wikipedia.com/wiki/Institute_of_Chartered_Accountants_of_Nepal"
+        },
+        {
+          "label": "Ekantipur: ACAN's new executive committee takes office (Nov 2025)",
+          "url": "https://ekantipur.com/business/2025/11/11/en/icans-new-executive-committee-takes-office-39-40.html"
+        }
+      ]
+    },
+    {
+      "slug": "nepal-bar-election",
+      "name": "Nepal Bar Association elections",
+      "chip": "Nepal Bar",
+      "ne": "नेपाल बार एसोसिएसन निर्वाचन",
+      "category": "Professional body",
+      "featured": true,
+      "status": "Next cycle",
+      "next": "Central committee and unit bars on their own cycles",
+      "voters": "9,957 eligible voters in the 2025 central election",
+      "seats": "25-member central working committee, plus district and unit bars",
+      "short": "The central working committee and the district and court-unit bars across Nepal.",
+      "intro": "Bar elections are national campaigns in miniature: polling happens at dozens of stations across the country and panels compete for every post. Strong panels combine a credible presidential candidate, provincial vice-presidents with local standing and a disciplined get-out-the-vote operation.",
+      "dateNote": "The 27th central working committee election was held on 5 April 2025, with voting at 36 polling stations and about 80% turnout.",
+      "facts": [
+        {
+          "k": "Eligible voters 2025",
+          "v": "9,957"
+        },
+        {
+          "k": "Turnout",
+          "v": "About 80%"
+        },
+        {
+          "k": "Posts / candidates",
+          "v": "25 / 75"
+        },
+        {
+          "k": "Polling stations",
+          "v": "36"
+        }
+      ],
+      "stakes": [
+        "Panels win or lose together, so one message matters",
+        "Votes are cast across the country, not just in Kathmandu",
+        "Counting runs over several days, so communication must too"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "social",
+        "media",
+        "training",
+        "election-day"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Panel building and member map by bar unit"
+        },
+        {
+          "when": "Build-up",
+          "what": "Agenda, content and unit-by-unit outreach"
+        },
+        {
+          "when": "Polling and count",
+          "what": "Turnout operation and results communication"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post: Mishra widens lead in Nepal Bar election (9 Apr 2025)",
+          "url": "https://kathmandupost.com/national/2025/04/09/mishra-widens-lead-in-nepal-bar-association-election"
+        },
+        {
+          "label": "Spotlight: Mishra elected Bar Association president (10 Apr 2025)",
+          "url": "https://www.spotlightnepal.com/2025/04/10/senior-advocate-vijaya-prasad-mishra-elected-bar-association-president/"
+        },
+        {
+          "label": "Nepalnews: Bar election, 75 candidates for 25 posts",
+          "url": "https://english.nepalnews.com/?p=152352"
+        }
+      ]
+    },
+    {
+      "slug": "fncci-chamber-election",
+      "name": "FNCCI and chamber elections",
+      "chip": "FNCCI & chambers",
+      "ne": "महासंघ र उद्योग वाणिज्य संघ निर्वाचन",
+      "category": "Business body",
+      "featured": true,
+      "status": "Next cycle",
+      "next": "FNCCI: 2029 (estimated), with a directly elected president",
+      "voters": "Member chambers, associations and firms",
+      "seats": "President, vice-presidents and executive committee; district chambers",
+      "short": "The FNCCI general assembly and the district, municipal and commodity chambers.",
+      "intro": "Business elections run on relationships and credibility. From the next FNCCI term, the president will be chosen by direct election at the general assembly, which turns leadership into a genuine campaign across districts and commodity associations.",
+      "dateNote": "FNCCI elected its current committee at its 60th annual general meeting in May 2026 for a three-year term. Its amended statute requires a direct presidential election in future terms.",
+      "facts": [
+        {
+          "k": "Current term began",
+          "v": "May 2026"
+        },
+        {
+          "k": "Term",
+          "v": "Three years"
+        },
+        {
+          "k": "Votes in the 2026 associate VP race",
+          "v": "1,829"
+        }
+      ],
+      "stakes": [
+        "Districts, commodities and associates each need their own pitch",
+        "Panels need visible business credibility and a reform agenda",
+        "The first direct presidential vote rewards early starters"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "media",
+        "training",
+        "polling"
+      ],
+      "phases": [
+        {
+          "when": "12 months out",
+          "what": "Member map by district, commodity and associate group"
+        },
+        {
+          "when": "Build-up",
+          "what": "Agenda, panel brand, media and member meetings"
+        },
+        {
+          "when": "General assembly",
+          "what": "Speeches, floor operation, vote tracking"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Nepali Times: FNCCI leadership",
+          "url": "https://nepalitimes.com/fncci-leadership"
+        },
+        {
+          "label": "ICT Frame: FNCCI Election 2026",
+          "url": "https://ictframe.com/?p=117439"
+        },
+        {
+          "label": "Ratopati: Pabaljang Pandey elected associate vice-president",
+          "url": "https://english.ratopati.com/story/61685"
+        }
+      ]
+    },
+    {
+      "slug": "ecan-election",
+      "name": "ECAN and education-sector elections",
+      "chip": "ECAN",
+      "ne": "इक्यान निर्वाचन",
+      "category": "Business body",
+      "featured": false,
+      "status": "Next cycle",
+      "next": "Early 2028 (estimated)",
+      "voters": "Member consultancies",
+      "seats": "President and executive committee",
+      "short": "The Educational Consultancy Association of Nepal and similar sector associations.",
+      "intro": "Sector associations like ECAN elect their leaders from a few hundred member firms, often through electronic voting. Campaigns are decided by a credible agenda on regulation and standards, panel strength and personal outreach to every member.",
+      "dateNote": "ECAN's 20th annual general meeting elected its president in January 2026. Leadership terms have run for two years, so the next election is estimated for early 2028.",
+      "facts": [
+        {
+          "k": "Member consultancies",
+          "v": "300+"
+        },
+        {
+          "k": "Voters in 2023",
+          "v": "419"
+        },
+        {
+          "k": "Voting method",
+          "v": "Electronic"
+        }
+      ],
+      "stakes": [
+        "Every member can be reached personally",
+        "Regulation and sector reputation dominate the agenda",
+        "Panels need a mix of established and new firms"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "social",
+        "training"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Member list analysis and agenda research"
+        },
+        {
+          "when": "Build-up",
+          "what": "Panel brand, content and one-to-one outreach"
+        },
+        {
+          "when": "AGM",
+          "what": "Speech, presentation and turnout"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Ratopati: Poudel elected ECAN president (Jan 2026)",
+          "url": "https://english.ratopati.com/story/44928/poudel-elected-ecan-president"
+        },
+        {
+          "label": "B360: Sesharaj Bhattarai elected ECAN president (2023)",
+          "url": "https://b360nepal.com/public/sesharaj-bhattarai-elected-ecan-president"
+        },
+        {
+          "label": "Kathmandu Post: Two panels vying for ECAN leadership (2018)",
+          "url": "https://kathmandupost.com/national/2018/04/20/two-panels-vying-for-ecan-leadership"
+        }
+      ]
+    },
+    {
+      "slug": "trade-union-election",
+      "name": "Trade union elections",
+      "chip": "Trade unions",
+      "ne": "ट्रेड युनियन निर्वाचन",
+      "category": "Labour",
+      "featured": true,
+      "status": "Rolling",
+      "next": "Enterprise by enterprise, all year",
+      "voters": "Workers in each enterprise; federation delegates",
+      "seats": "Authorised (official) enterprise unions, federation and confederation leadership",
+      "short": "Authorised trade union elections in enterprises, and federation and confederation leadership.",
+      "intro": "Under the Trade Union Act, the union that wins an enterprise's election becomes the authorised union for collective bargaining. These are close, workplace-level contests where trust, a clear bargaining agenda and shift-by-shift organising decide the result.",
+      "dateNote": "Elections are held enterprise by enterprise. Confederation and federation conventions follow their own statutes.",
+      "facts": [
+        {
+          "k": "Example: one enterprise election",
+          "v": "104 voters"
+        },
+        {
+          "k": "NTUC membership (2025)",
+          "v": "453,000"
+        }
+      ],
+      "stakes": [
+        "Margins are small and every shift matters",
+        "Workers want a concrete bargaining agenda",
+        "Communication must work on the factory floor and on the phone"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "training",
+        "field"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Workforce map by shift and department"
+        },
+        {
+          "when": "Build-up",
+          "what": "Agenda, leaflets, short videos and meetings"
+        },
+        {
+          "when": "Polling",
+          "what": "Turnout by shift and observer training"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Law Commission: Trade Union Act, recognition of the authorised union",
+          "url": "https://lawcommission.gov.np/en/?cat=540"
+        },
+        {
+          "label": "GEFONT: WHIN wins Annapurna Vegetable's official union election",
+          "url": "https://gefont.org/news-more/1733031274"
+        },
+        {
+          "label": "Wikipedia: Nepal Trade Union Congress",
+          "url": "https://en.wikipedia.org/wiki/Nepal_Trade_Union_Congress"
+        }
+      ]
+    },
+    {
+      "slug": "free-student-union-election",
+      "name": "Free Student Union (FSU) elections",
+      "chip": "Campus FSU",
+      "ne": "स्ववियु निर्वाचन",
+      "category": "Campus",
+      "featured": true,
+      "status": "Upcoming",
+      "next": "Due 2027 (two-year term since March 2025)",
+      "voters": "Students under 28 at each campus",
+      "seats": "FSU committees at Tribhuvan University campuses",
+      "short": "Student union elections across Tribhuvan University's constituent and affiliated campuses.",
+      "intro": "FSU elections are where many political careers start. They are fought campus by campus under a mixed system of direct and proportional seats, by young voters who live on social media. Campaigns need sharp short-form content, faculty-by-faculty organisation and candidates who can speak with confidence.",
+      "dateNote": "The last nationwide FSU elections were held on 18 March 2025 for a two-year term, so the next round is due in 2027. Only students under 28 can vote, and seats are split equally between direct and proportional systems.",
+      "facts": [
+        {
+          "k": "Affiliated campuses (TU)",
+          "v": "1,040"
+        },
+        {
+          "k": "Last held",
+          "v": "18 March 2025"
+        },
+        {
+          "k": "Voting age limit",
+          "v": "Under 28"
+        }
+      ],
+      "stakes": [
+        "Short-form video and Instagram decide awareness",
+        "Faculty and year groups vote differently",
+        "Disputes and delays are common, so plans must flex"
+      ],
+      "help": [
+        "strategy",
+        "social",
+        "content",
+        "training",
+        "field"
+      ],
+      "phases": [
+        {
+          "when": "Semester before",
+          "what": "Campus map by faculty and year"
+        },
+        {
+          "when": "Build-up",
+          "what": "Panel brand, reels, events and speeches"
+        },
+        {
+          "when": "Polling",
+          "what": "Turnout and booth observers"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kathmandu Post: FSU elections underway nationwide (18 Mar 2025)",
+          "url": "https://kathmandupost.com/national/2025/03/18/free-students-union-elections-underway-nationwide"
+        },
+        {
+          "label": "Rising Nepal: Should FSU polls have political or academic focus?",
+          "url": "https://risingnepaldaily.com/news/59897"
+        },
+        {
+          "label": "Khabarhub: FSU election, TU faces tensions",
+          "url": "https://english.khabarhub.com/?p=438977"
+        }
+      ]
+    },
+    {
+      "slug": "association-election",
+      "name": "Associations, cooperatives and sports bodies",
+      "chip": "Associations",
+      "ne": "संघसंस्था, सहकारी र खेलकुद निर्वाचन",
+      "category": "Associations",
+      "featured": false,
+      "status": "Rolling",
+      "next": "By each body's statute",
+      "voters": "Members, delegates or shareholders",
+      "seats": "Presidents, boards and executive committees",
+      "short": "Medical, engineering, media and teachers' associations, cooperatives, tourism bodies and sports federations.",
+      "intro": "Hundreds of member organisations in Nepal elect their leaders every year. The electorates differ, but the job is the same: know your voters, give them a reason to choose you, and make sure your supporters turn out.",
+      "dateNote": "Each organisation sets its own election calendar in its statute.",
+      "facts": [],
+      "stakes": [
+        "Member lists are known, so the campaign can be precise",
+        "Professional voters expect substance and good conduct",
+        "A short, well-run campaign beats a long, noisy one"
+      ],
+      "help": [
+        "strategy",
+        "data",
+        "content",
+        "social",
+        "training"
+      ],
+      "phases": [
+        {
+          "when": "Early",
+          "what": "Member analysis and agenda"
+        },
+        {
+          "when": "Build-up",
+          "what": "Content, meetings and outreach"
+        },
+        {
+          "when": "Polling",
+          "what": "Turnout and presentation"
+        }
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+# NiTi_LAB content admin (Sveltia CMS)
+# Open https://erbhaweshkafle.github.io/nitilab/admin/ and choose "Sign in with Token" (a GitHub fine-grained token
+# with Contents: read and write on this repository). Every save is a commit; the site redeploys in about 2 minutes.
+# On your laptop you can also open http://localhost:5173/admin/ while `npm run dev` is running and choose
+# "Work with Local Repository" to edit the files directly (Chrome or Edge).
+
+backend:
+  name: github
+  repo: erbhaweshkafle/nitilab
+  branch: main
+  commit_messages:
+    update: 'Content: update {{slug}}'
+
+site_url: https://erbhaweshkafle.github.io/nitilab/
+display_url: https://erbhaweshkafle.github.io/nitilab/
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: elections
+    label: Elections we cover
+    icon: how_to_vote
+    files:
+      - name: elections
+        label: Election types (one page each)
+        file: src/content/elections.json
+        format: json
+        fields:
+          - { name: asOf, label: Information correct as of, widget: string, hint: 'e.g. 29 December 2026' }
+          - name: items
+            label: Elections
+            label_singular: Election
+            widget: list
+            summary: '{{fields.name}} · {{fields.status}}'
+            fields:
+              - { name: slug, label: Web address, widget: string, hint: 'Lowercase words joined by dashes. The page lives at /campaigns/<this>/. Changing it changes the link.' }
+              - { name: name, label: Name, widget: string }
+              - { name: chip, label: Short label, widget: string, hint: 'Used on buttons and the scrolling strip, e.g. NRNA' }
+              - { name: ne, label: Name in Nepali, widget: string, required: false }
+              - { name: category, label: Category, widget: select, options: [Public office, Party, Diaspora, Professional body, Business body, Labour, Campus, Associations] }
+              - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+              - { name: status, label: Status, widget: select, options: [Upcoming, Next cycle, Rolling] }
+              - { name: next, label: Next election, widget: string }
+              - { name: voters, label: Electorate, widget: string }
+              - { name: seats, label: What is elected, widget: string }
+              - { name: short, label: One-line summary, widget: text }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: dateNote, label: Date note, widget: text, hint: 'Where the date stands. Keep it factual and dated.' }
+              - name: facts
+                label: Key facts
+                widget: list
+                required: false
+                summary: '{{fields.k}}: {{fields.v}}'
+                fields:
+                  - { name: k, label: Label, widget: string }
+                  - { name: v, label: Value, widget: string }
+              - name: stakes
+                label: What decides it
+                widget: list
+                field: { name: item, label: Point, widget: string }
+              - name: help
+                label: Services to show
+                widget: select
+                multiple: true
+                options:
+                  - { label: Campaign strategy, value: strategy }
+                  - { label: Voter data, value: data }
+                  - { label: Media and PR, value: media }
+                  - { label: Social media, value: social }
+                  - { label: Paid ads, value: paid }
+                  - { label: Content and video, value: content }
+                  - { label: Surveys and polling, value: polling }
+                  - { label: Speech and media training, value: training }
+                  - { label: Field operations, value: field }
+                  - { label: Polling day, value: election-day }
+                  - { label: Branding and manifesto, value: brand }
+                  - { label: After you win, value: office }
+              - name: phases
+                label: Campaign plan
+                widget: list
+                summary: '{{fields.when}}'
+                fields:
+                  - { name: when, label: When, widget: string }
+                  - { name: what, label: What happens, widget: string }
+              - name: sources
+                label: Sources
+                widget: list
+                required: false
+                summary: '{{fields.label}}'
+                fields:
+                  - { name: label, label: Title, widget: string }
+                  - { name: url, label: Link, widget: string }
+      - name: calendar
+        label: Election calendar
+        file: src/content/calendar.json
+        format: json
+        fields:
+          - { name: note, label: Note under the calendar, widget: text }
+          - name: items
+            label: Dates
+            widget: list
+            summary: '{{fields.when}} · {{fields.title}}'
+            fields:
+              - { name: when, label: When, widget: string }
+              - { name: title, label: Election, widget: string }
+              - { name: status, label: Status, widget: select, options: [Confirmed, Expected, Proposed, Due, Estimated, Rolling] }
+              - { name: slug, label: Links to (web address of the election page), widget: string }
+              - { name: detail, label: Detail, widget: string }
+
+  - name: offer
+    label: Services and packages
+    icon: work
+    files:
+      - name: services
+        label: Services
+        file: src/content/services.json
+        format: json
+        fields:
+          - name: items
+            label: Services
+            widget: list
+            summary: '{{fields.n}} · {{fields.title}}'
+            fields:
+              - { name: id, label: ID (do not change), widget: string }
+              - { name: n, label: Number, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: chip, label: Short label, widget: string }
+              - { name: short, label: Summary, widget: text }
+              - name: deliverables
+                label: Deliverables
+                widget: list
+                field: { name: item, label: Deliverable, widget: string }
+      - name: packages
+        label: Packages
+        file: src/content/packages.json
+        format: json
+        fields:
+          - { name: note, label: Note under packages, widget: text }
+          - name: items
+            label: Packages
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: for, label: Best for, widget: string }
+              - { name: featured, label: Highlight, widget: boolean, default: false, required: false }
+              - name: features
+                label: Includes
+                widget: list
+                field: { name: item, label: Item, widget: string }
+              - { name: cta, label: Button text, widget: string }
+      - name: training
+        label: Training programmes
+        file: src/content/training.json
+        format: json
+        fields:
+          - name: items
+            label: Programmes
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: format, label: Format, widget: string }
+              - { name: detail, label: Description, widget: text }
+              - name: outcomes
+                label: You leave with
+                widget: list
+                field: { name: item, label: Outcome, widget: string }
+
+  - name: proof
+    label: Case studies and FAQs
+    icon: verified
+    files:
+      - name: work
+        label: Case studies and client quotes
+        file: src/content/work.json
+        format: json
+        fields:
+          - { name: note, label: Internal note, widget: text, required: false }
+          - name: items
+            label: Case studies
+            hint: 'Only publish with the client’s written permission. The section appears on the home page once there is one item.'
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: election, label: Election, widget: string }
+              - { name: result, label: Result, widget: string, required: false }
+              - { name: summary, label: What we did, widget: text }
+              - { name: quote, label: Client quote, widget: text, required: false }
+              - { name: quoteBy, label: Quote by, widget: string, required: false }
+      - name: faqs
+        label: Frequently asked questions
+        file: src/content/faqs.json
+        format: json
+        fields:
+          - name: items
+            label: Questions
+            widget: list
+            summary: '{{fields.q}}'
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+
+  - name: site
+    label: Site settings
+    icon: settings
+    files:
+      - name: settings
+        label: Company and key numbers
+        file: src/content/settings.json
+        format: json
+        fields:
+          - { name: company, label: Company name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: proposalPromise, label: Proposal promise, widget: string }
+          - name: stats
+            label: Key numbers
+            widget: list
+            summary: '{{fields.k}}'
+            fields:
+              - { name: k, label: Label, widget: string }
+              - { name: v, label: Number, widget: number, value_type: int }
+              - { name: suffix, label: Suffix (e.g. %), widget: string, required: false }
+              - { name: source, label: Source, widget: string }

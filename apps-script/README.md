@@ -5,9 +5,9 @@ definitions the website uses (`src/data/forms.json`), adds one row to the matchi
 emails you (optional) and returns a reference number such as `NL-COH-261213-4F2A`. It can only add rows; it never
 sends sheet data back out.
 
-**14 tabs are created automatically:** Contact · Cohort registrations · Campaign enquiries · Office support ·
-Workshop requests · Media · Careers · Concerns · Partnerships · Help desk · Newsletter · Page feedback ·
-Suggestions · Topic votes. Each has a *Status* column (starts as `New`) you can change to `Replied`, `Closed`, etc.
+**17 tabs are created automatically:** Proposals · Data requests · Training bookings · Contact · Cohort registrations ·
+Campaign enquiries · Office support · Workshop requests · Media · Careers · Concerns · Partnerships · Help desk ·
+Newsletter · Page feedback · Suggestions · Topic votes. Each has a *Status* column (starts as `New`) you can change to `Replied`, `Closed`, etc.
 
 ---
 
@@ -34,13 +34,16 @@ Suggestions · Topic votes. Each has a *Status* column (starts as `New`) you can
 - In the editor, pick **`setup`** in the function dropdown → **Run**.
 - Google asks for permission → choose your Gmail → *Advanced* → *Go to NiTi_LAB forms (unsafe)* → **Allow**.
   ("Unsafe" only means Google has not reviewed your personal script.)
-- Open your sheet: the 14 tabs are there.
+- Open your sheet: the 17 tabs are there.
 - Optional check: run **`testSubmission`**. A test row appears in *Contact* and, if you set `NOTIFY_EMAIL`, you get an email.
 
 **5. Publish it as a web app**
 - **Deploy → New deployment** → ⚙ *Select type* → **Web app**
 - *Execute as*: **Me** · *Who has access*: **Anyone** → **Deploy**
 - Copy the **Web app URL** (ends in `/exec`).
+
+> **Already set up?** Paste the new `Code.gs`, run **`setup`** once (it adds the new Proposals, Data requests and
+> Training bookings tabs), then **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy**.
 
 **6. Connect the website**
 - GitHub → your repo → **Settings → Secrets and variables → Actions → Variables** → **New repository variable**

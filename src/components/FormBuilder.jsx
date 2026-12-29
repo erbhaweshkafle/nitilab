@@ -66,7 +66,7 @@ export default function FormBuilder({ id, initial = {}, compact }) {
         <span className="form-done-mark" aria-hidden="true">✓</span>
         <h3>{status.ref ? `Thank you${status.name ? `, ${status.name}` : ''}. We have received it.` : 'Your email app should now be open.'}</h3>
         {status.ref
-          ? <p>{id === 'concern' ? 'Your report will be reviewed by senior leadership, independently of the team involved.' : 'We reply within five working days.'} Your reference is <b>{status.ref}</b>.</p>
+          ? <p>{id === 'concern' ? 'Your report will be reviewed by senior leadership, independently of the team involved.' : 'We reply within two working days.'} Your reference is <b>{status.ref}</b>.</p>
           : <p>Press send in your email app to reach us. If nothing opened, write to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>}
         <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setV(blank); setStatus(null); started.current = Date.now() }}>Send another</button>
       </div>
@@ -127,7 +127,7 @@ export default function FormBuilder({ id, initial = {}, compact }) {
       {def.botCheck && <div id={`${id}-_bot`} tabIndex={-1}><Turnstile onToken={setToken} resetKey={resetKey} />{err._bot && <p className="msg" style={{ color: 'var(--red)' }}>{err._bot}</p>}</div>}
       <div className="form-actions">
         <button className="btn" type="submit" disabled={sending}>{sending ? <><span className="spinner" aria-hidden="true" /> Sending…</> : <>Send <span className="arrow">→</span></>}</button>
-        <span className="small muted">{id === 'concern' ? 'You can stay anonymous.' : 'We reply within five working days.'}</span>
+        <span className="small muted">{id === 'concern' ? 'You can stay anonymous.' : 'We reply within two working days.'}</span>
       </div>
       <div aria-live="polite">{status?.k === 'error' && <p className="form-status err">{status.m} <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>}</div>
     </form>

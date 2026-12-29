@@ -1,0 +1,8 @@
+{
+  "note": "Every engagement is quoted after a short discovery call. Prices depend on the size of the electorate, the timeline and the services you choose.",
+  "items": [
+    { "name": "Launch", "for": "Ward, campus and association races", "tagline": "Get visible fast", "features": ["Candidate brand kit and profile", "Social pages set up and managed", "Basic voter or member data brief", "One speech and media coaching session", "Content for the campaign window"], "cta": "Ask about Launch" },
+    { "name": "Campaign", "for": "Mayor, chair, provincial and House candidates; national bodies", "tagline": "The full campaign", "featured": true, "features": ["Everything in Launch", "Strategy, message house and war room", "Ward or booth-level data and polling", "Paid ads with expense-ready reports", "Media relations and video production", "Field and volunteer plan"], "cta": "Ask about Campaign" },
+    { "name": "War Room", "for": "Parties, panels and multi-seat campaigns", "tagline": "A dedicated team", "features": ["Everything in Campaign", "Dedicated strategist, data and content team", "Daily tracking polls and social listening", "Crisis desk and rapid response", "Polling-day operations across seats", "Candidate training for the whole slate"], "cta": "Ask about War Room" }
+  ]
+}

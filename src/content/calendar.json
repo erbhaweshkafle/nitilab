@@ -1,0 +1,13 @@
+{
+  "note": "Estimated dates are worked out from term lengths. We update this calendar when dates are announced.",
+  "items": [
+    { "when": "Apr–May 2027", "title": "Local elections 2084", "status": "Expected", "slug": "local-election-2084", "detail": "Date not yet fixed. Terms end 19 May 2027." },
+    { "when": "2027", "title": "Free Student Union (FSU)", "status": "Due", "slug": "free-student-union-election", "detail": "Two-year term since March 2025." },
+    { "when": "Nov–Dec 2027", "title": "Provincial Assembly elections", "status": "Proposed", "slug": "provincial-election-2084", "detail": "Terms end November 2027." },
+    { "when": "Early 2028", "title": "ECAN", "status": "Estimated", "slug": "ecan-election", "detail": "Two-year term since January 2026." },
+    { "when": "2028", "title": "NRNA International Coordination Council", "status": "Estimated", "slug": "nrna-election", "detail": "Global convention last met in March 2026." },
+    { "when": "2029", "title": "FNCCI general assembly", "status": "Estimated", "slug": "fncci-chamber-election", "detail": "First direct presidential election." },
+    { "when": "All year", "title": "Trade unions, bars, chambers and associations", "status": "Rolling", "slug": "trade-union-election", "detail": "Enterprise, unit and district elections." },
+    { "when": "By 2031", "title": "House of Representatives", "status": "Due", "slug": "federal-and-by-elections", "detail": "Five-year term from March 2026." }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "title": "Public speaking for candidates", "format": "3 sessions · 1:1 or small group", "detail": "Structure, voice, body language and stories that land with a crowd. Every session is filmed and reviewed.", "outcomes": ["A 2-minute stump speech you own", "A 30-second introduction for any room", "Confidence without notes"] },
+    { "title": "Debate and town-hall preparation", "format": "2 sessions · mock debate", "detail": "We play your opponents and the audience. You practise answers to the hardest questions before they are asked.", "outcomes": ["Answers to 20 likely questions", "Bridging and rebuttal technique", "A calm, credible presence under pressure"] },
+    { "title": "TV, radio and podcast interviews", "format": "2 sessions · studio practice", "detail": "Short, quotable answers, staying on message and handling hostile interviewers.", "outcomes": ["Three message points you can deliver anywhere", "How to sit, look and sound on camera", "What not to say"] },
+    { "title": "On camera for social media", "format": "1 day · shoot and edit", "detail": "Speaking to a phone camera, live sessions and short-form video that feels natural.", "outcomes": ["A bank of ready-to-post videos", "A routine for daily content", "Live-session confidence"] },
+    { "title": "Manifesto and policy writing", "format": "Workshop · with our research team", "detail": "Turn your ideas into a manifesto that is specific, costed where possible and easy to explain.", "outcomes": ["A manifesto structure", "Five headline promises", "A one-page leaflet version"] },
+    { "title": "Campaign team bootcamp", "format": "1–2 days · for your whole team", "detail": "Roles, daily rhythm, volunteer management, field tools and the Code of Conduct.", "outcomes": ["A team that knows its jobs", "Field and reporting routines", "Compliance basics for every member"] },
+    { "title": "Polling agent training", "format": "Half day · per batch", "detail": "What agents can and cannot do, how to record turnout and how to report problems.", "outcomes": ["Trained agents for every booth", "Turnout and incident forms", "A clear escalation line"] }
+  ]
+}

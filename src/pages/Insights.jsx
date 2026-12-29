@@ -21,7 +21,7 @@ const STANDARDS = [
   ['Sources shown', 'Every publication lists its data sources and methods so readers can check our work.'],
   ['Funding disclosed', 'Each publication states who funded it. Commissioned work is labelled as commissioned.'],
   ['Independent findings', 'Funders and clients do not approve or alter the findings of our public-interest research.'],
-  ['Balanced and nonpartisan', 'We explain issues fairly and do not frame content for or against any party or candidate.'],
+  ['Balanced', 'We explain issues fairly and do not frame content for or against any party or candidate.'],
   ['Reviewed before release', 'Content is checked for accuracy by someone other than its author before publication.'],
   ['Corrections made openly', 'When we get something wrong, we correct it and note the correction.']
 ]
@@ -78,7 +78,7 @@ export default function Insights() {
       <section className="section section--dark" id="newsletter" aria-labelledby="news-title">
         <div className="container split">
           <SectionHead eyebrow="Newsletter" title="Civic sense, in your inbox" id="news-title">
-            A periodic, nonpartisan briefing on new explainers, data stories and research. No campaign messaging, ever. Unsubscribe at any time.
+            A periodic, neutral briefing on new explainers, data stories and research. No campaign messaging, ever. Unsubscribe at any time.
           </SectionHead>
           <form className="newsletter" onSubmit={subscribe} data-reveal>
             <label htmlFor="nl-email">Email address</label>

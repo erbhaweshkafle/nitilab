@@ -103,7 +103,7 @@ function setup() {
 function testSubmission() {
   const res = doPost({ postData: { contents: JSON.stringify({
     form: 'contact', elapsed: 9999, page: '/test',
-    data: { name: 'Test from Apps Script', email: 'test@example.com', topic: 'General enquiry', message: 'Testing the NiTi_LAB form endpoint.', consent: true }
+    data: { name: 'Test from Apps Script', email: 'test@example.com', topic: 'Something else', message: 'Testing the NiTi_LAB form endpoint.', consent: true }
   }) } });
   Logger.log(res.getContent());
 }

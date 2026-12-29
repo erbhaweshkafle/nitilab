@@ -1,6 +1,8 @@
 # NiTi_LAB website (React + Vite)
 
-Independent, nonpartisan research, strategy and capacity-building for democratic participation and effective governance in Nepal.
+Election campaign, media and data company: strategy, social media, paid ads, voter data and speech training for every election in Nepal.
+
+Where this is heading next (admin panel, client portal, MERN v2): see **[ROADMAP.md](ROADMAP.md)**.
 
 ## Run locally
 
@@ -55,7 +57,9 @@ and adds redirects from the old flat URLs (`about.html` → `about/`).
 
 | Path | What it is |
 | --- | --- |
-| `src/pages/` | One file per page |
+| `src/content/*.json` | **Editable content**: election types, calendar, services, packages, training, FAQs, case studies, key numbers. Edit here or in the admin panel |
+| `public/admin/` | The content admin panel (Sveltia CMS) and its `config.yml` |
+| `src/pages/` | One file per page (`Campaigns.jsx` builds one page per election type from `src/content/elections.json`) |
 | `src/components/` | Layout, header/footer, tabs, accordion, charts, search palette, forms |
 | `src/data/elections.json` | 2022 local, 2022 provincial and 2026 federal results (from the Election Commission of Nepal) |
 | `src/lib/images.js` | Unsplash photos and their credits |
@@ -68,9 +72,26 @@ and adds redirects from the old flat URLs (`about.html` → `about/`).
 - **Ctrl K** (or **/**) opens search across pages, services, all 753 local levels and 165 constituencies (also available from the search icon in the header).
 - Photos load from Unsplash, so the venue needs an internet connection.
 
+## Content admin panel (no server needed)
+
+The site's business content lives in `src/content/*.json` and can be edited in a browser at **`/admin/`**
+(for example https://erbhaweshkafle.github.io/nitilab/admin/). It is [Sveltia CMS](https://github.com/sveltia/sveltia-cms),
+a free Git-based CMS: each save is a commit to this repository, and the GitHub Action redeploys the site in about two minutes.
+
+- **On the live site:** create a GitHub *fine-grained personal access token* (GitHub → Settings → Developer settings →
+  Fine-grained tokens → only this repository → *Contents: Read and write*), open `/admin/`, choose **Sign in with Token** and paste it.
+  Treat the token like a password; set an expiry date.
+- **On your laptop:** run `npm run dev`, open http://localhost:5173/admin/ in Chrome or Edge, choose **Work with Local Repository**
+  and pick this folder. Changes are written straight to the files; commit and push as usual.
+- Adding a new election type creates its page at `/campaigns/<web address>/` and adds it to the sitemap automatically.
+- Case studies appear on the home page as soon as one is added. Only publish them with the client's written permission.
+
+`npm run build` also writes `sitemap.xml` and `robots.txt`. After the first deploy, add the site in
+[Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml` so the election pages get indexed.
+
 ## Forms → Google Sheets
 
-Contact, partnership and newsletter forms save to a private Google Sheet through a secure, write-only
+Proposal, data-brief, training, contact, partnership and newsletter forms save to a private Google Sheet through a secure, write-only
 Google Apps Script. Setup takes about 10 minutes: see **[apps-script/README.md](apps-script/README.md)**.
 The endpoint is supplied at build time from the GitHub repository variable `FORM_ENDPOINT` (and optionally
 `TURNSTILE_SITE_KEY`), so it is not written in the source code. Without it, forms fall back to email.

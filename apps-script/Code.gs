@@ -50,9 +50,11 @@ const FORMS = {
         "label": "What is it about?",
         "required": true,
         "options": [
-          "General enquiry",
-          "Civic education or explainers",
-          "Funding or transparency",
+          "Campaign or election services",
+          "Voter data and research",
+          "Speech or media training",
+          "Media and press",
+          "Partnership",
           "Report an error in our content",
           "Something else"
         ]
@@ -765,7 +767,7 @@ const FORMS = {
     ]
   },
   "partner": {
-    "title": "Partnership or research",
+    "title": "Partner with NiTi_LAB",
     "sheet": "Partnerships",
     "notify": true,
     "botCheck": true,
@@ -799,15 +801,15 @@ const FORMS = {
       {
         "name": "topic",
         "type": "select",
-        "label": "Type of partnership",
+        "label": "How would you like to work with us?",
         "required": true,
         "options": [
-          "Fund or sponsor civic education",
-          "Commission research",
-          "Media or content partnership",
-          "Knowledge partnership",
-          "Workshop for my organisation",
-          "Fund cohort bursaries"
+          "Media house or channel partnership",
+          "Advertising, design or production agency",
+          "Survey, research or data partner",
+          "Trainer or specialist (freelance)",
+          "Venue, events or logistics",
+          "Something else"
         ]
       },
       {
@@ -863,7 +865,7 @@ const FORMS = {
         "required": true,
         "options": [
           "This website",
-          "Our content or research",
+          "Our data or results tools",
           "Our services",
           "Our team",
           "Something else"
@@ -908,10 +910,10 @@ const FORMS = {
         "type": "select",
         "label": "I am mainly",
         "options": [
-          "A citizen",
-          "A candidate or would-be candidate",
-          "An elected representative or staff",
-          "An organisation, funder or journalist"
+          "A candidate or campaign team",
+          "A party or panel",
+          "An organisation election",
+          "A voter or journalist"
         ]
       }
     ]
@@ -997,6 +999,354 @@ const FORMS = {
           "Campaign spending rules, explained",
           "What a ward committee can and cannot do"
         ]
+      }
+    ]
+  },
+  "proposal": {
+    "title": "Request a campaign proposal",
+    "sheet": "Proposals",
+    "notify": true,
+    "minMs": 4000,
+    "botCheck": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Full name",
+        "required": true,
+        "max": 120
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "label": "Phone or WhatsApp",
+        "required": true,
+        "max": 40
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "organisation",
+        "type": "text",
+        "label": "Party, panel or organisation",
+        "max": 160
+      },
+      {
+        "name": "role",
+        "type": "radio",
+        "label": "You are",
+        "required": true,
+        "options": [
+          "The candidate",
+          "A party or panel",
+          "An organisation",
+          "On a candidate's team"
+        ]
+      },
+      {
+        "name": "election",
+        "type": "select",
+        "label": "Which election?",
+        "required": true,
+        "options": [
+          "Local elections 2084",
+          "Provincial Assembly elections",
+          "House of Representatives and by-elections",
+          "Party conventions and ticket contests",
+          "NRNA elections",
+          "ICAN and accountancy elections",
+          "Nepal Bar Association elections",
+          "FNCCI and chamber elections",
+          "ECAN and education-sector elections",
+          "Trade union elections",
+          "Free Student Union (FSU) elections",
+          "Associations, cooperatives and sports bodies",
+          "Other"
+        ]
+      },
+      {
+        "name": "post",
+        "type": "text",
+        "label": "Post or seat",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "place",
+        "type": "text",
+        "label": "Where",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "size",
+        "type": "select",
+        "label": "Roughly how many voters?",
+        "required": true,
+        "options": [
+          "Under 1,000",
+          "1,000–10,000",
+          "10,000–50,000",
+          "50,000–200,000",
+          "More than 200,000",
+          "Not sure"
+        ]
+      },
+      {
+        "name": "services",
+        "type": "checkboxes",
+        "label": "What do you need?",
+        "required": true,
+        "options": [
+          "Campaign strategy and war room",
+          "Voter data and analytics",
+          "Media coverage and PR",
+          "Social media management",
+          "Paid digital advertising",
+          "Content and video production",
+          "Surveys and polling",
+          "Speech and media training",
+          "Field operations and volunteers",
+          "Polling-day operations",
+          "Candidate branding and manifesto",
+          "After you win: office communications"
+        ]
+      },
+      {
+        "name": "timeline",
+        "type": "select",
+        "label": "When do you want to start?",
+        "required": true,
+        "options": [
+          "Immediately",
+          "Within a month",
+          "In 1–3 months",
+          "In 3–6 months",
+          "Just exploring"
+        ]
+      },
+      {
+        "name": "budget",
+        "type": "select",
+        "label": "Budget range",
+        "options": [
+          "Under NPR 5 lakh",
+          "NPR 5–20 lakh",
+          "NPR 20–50 lakh",
+          "Over NPR 50 lakh",
+          "Prefer to discuss"
+        ]
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": "Anything else we should know?",
+        "max": 5000
+      },
+      {
+        "name": "consent",
+        "type": "consent",
+        "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are kept confidential and never shared with other clients.",
+        "required": true
+      }
+    ]
+  },
+  "databrief": {
+    "title": "Request a data brief",
+    "sheet": "Data requests",
+    "notify": true,
+    "botCheck": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Full name",
+        "required": true,
+        "max": 120
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "label": "Phone or WhatsApp",
+        "required": true,
+        "max": 40
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "organisation",
+        "type": "text",
+        "label": "Organisation",
+        "max": 160
+      },
+      {
+        "name": "level",
+        "type": "select",
+        "label": "Area or electorate",
+        "required": true,
+        "options": [
+          "Ward",
+          "Municipality or rural municipality",
+          "Provincial constituency",
+          "House constituency",
+          "District",
+          "Province",
+          "National",
+          "Organisation membership"
+        ]
+      },
+      {
+        "name": "area",
+        "type": "text",
+        "label": "Name of the area or organisation",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "data",
+        "type": "checkboxes",
+        "label": "What would you like?",
+        "required": true,
+        "options": [
+          "Past results, margins and swing",
+          "Turnout history",
+          "Voter roll statistics (age, gender)",
+          "Booth-level history",
+          "Member or delegate map",
+          "Social media listening",
+          "A new opinion survey"
+        ]
+      },
+      {
+        "name": "purpose",
+        "type": "radio",
+        "label": "Purpose",
+        "required": true,
+        "options": [
+          "Campaign planning",
+          "Research or media",
+          "Party or organisation planning",
+          "Other"
+        ]
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": "Details",
+        "max": 5000
+      },
+      {
+        "name": "consent",
+        "type": "consent",
+        "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are kept confidential and never shared with other clients.",
+        "required": true
+      }
+    ]
+  },
+  "training": {
+    "title": "Book speech or media training",
+    "sheet": "Training bookings",
+    "notify": true,
+    "botCheck": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Full name",
+        "required": true,
+        "max": 120
+      },
+      {
+        "name": "phone",
+        "type": "tel",
+        "label": "Phone or WhatsApp",
+        "required": true,
+        "max": 40
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "required": true,
+        "max": 160
+      },
+      {
+        "name": "organisation",
+        "type": "text",
+        "label": "Party or organisation",
+        "max": 160
+      },
+      {
+        "name": "who",
+        "type": "radio",
+        "label": "Training for",
+        "required": true,
+        "options": [
+          "Myself",
+          "My campaign team",
+          "My party or organisation"
+        ]
+      },
+      {
+        "name": "programs",
+        "type": "checkboxes",
+        "label": "Programmes",
+        "required": true,
+        "options": [
+          "Public speaking for candidates",
+          "Debate and town-hall preparation",
+          "TV, radio and podcast interviews",
+          "On camera for social media",
+          "Manifesto and policy writing",
+          "Campaign team bootcamp",
+          "Polling agent training"
+        ]
+      },
+      {
+        "name": "format",
+        "type": "select",
+        "label": "Format",
+        "required": true,
+        "options": [
+          "One-to-one",
+          "Small group",
+          "In-house for my organisation",
+          "Online"
+        ]
+      },
+      {
+        "name": "when",
+        "type": "select",
+        "label": "When",
+        "required": true,
+        "options": [
+          "This month",
+          "In 1–3 months",
+          "Before the campaign window",
+          "Not sure yet"
+        ]
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": "Anything else?",
+        "max": 5000
+      },
+      {
+        "name": "consent",
+        "type": "consent",
+        "label": "I agree that NiTi_LAB may use these details to respond to my enquiry. They are kept confidential and never shared with other clients.",
+        "required": true
       }
     ]
   }
@@ -1092,7 +1442,7 @@ function setup() {
 function testSubmission() {
   const res = doPost({ postData: { contents: JSON.stringify({
     form: 'contact', elapsed: 9999, page: '/test',
-    data: { name: 'Test from Apps Script', email: 'test@example.com', topic: 'General enquiry', message: 'Testing the NiTi_LAB form endpoint.', consent: true }
+    data: { name: 'Test from Apps Script', email: 'test@example.com', topic: 'Something else', message: 'Testing the NiTi_LAB form endpoint.', consent: true }
   }) } });
   Logger.log(res.getContent());
 }

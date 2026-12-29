@@ -1,18 +1,122 @@
 [
-  {"path": "/", "title": "NiTi_LAB | From civic sense to effective governance", "description": "Independent, nonpartisan research, strategy and capacity-building for democratic participation and effective governance in Nepal."},
-  {"path": "/about/", "title": "About | NiTi_LAB", "description": "Vision, mission, leadership and roadmap of NiTi_LAB (Niti Lab Nepal)."},
-  {"path": "/services/", "title": "Services | NiTi_LAB", "description": "Civic education, campaign strategy, candidate-preparation cohorts, post-election support and policy research."},
-  {"path": "/who-we-serve/", "title": "Who we serve | NiTi_LAB", "description": "Citizens, candidates, elected representatives, and foundations, media and institutions."},
-  {"path": "/insights/", "title": "Insights | NiTi_LAB", "description": "Research, data stories, explainers and the NiTi_LAB newsletter."},
-  {"path": "/elections/", "title": "Nepal election results explorer | NiTi_LAB", "description": "Interactive, nonpartisan results of Nepal's 2022 local and provincial elections and the 2026 federal election."},
-  {"path": "/election-map/", "title": "Explore by place | NiTi_LAB", "description": "Drill down by province, district and local level to see who was elected in 2022."},
-  {"path": "/nepal-local-election-2027/", "title": "Nepal local election 2027: what to know | NiTi_LAB", "description": "Where the 2027 local election stands, what is elected across 753 local governments and 6,743 wards, and how to prepare."},
-  {"path": "/nepal-local-election-2027-ne/", "title": "स्थानीय तह निर्वाचन २०८४ | NiTi_LAB", "description": "उम्मेदवार र मतदाताले जान्नुपर्ने कुरा।"},
-  {"path": "/local-government-nepal/", "title": "How your local government works | NiTi_LAB", "description": "Wards, municipalities and rural municipalities in Nepal: who is responsible for what."},
-  {"path": "/electoral-system-nepal/", "title": "Nepal's mixed electoral system, explained | NiTi_LAB", "description": "How first-past-the-post and proportional representation work together in Nepal."},
-  {"path": "/ethics/", "title": "Ethics & compliance | NiTi_LAB", "description": "Our public code of conduct: ten commitments, nonpartisan policy and separation of tracks."},
-  {"path": "/partner/", "title": "Partner with us | NiTi_LAB", "description": "Fund civic education, commission research, and build media and knowledge partnerships."},
-  {"path": "/transparency/", "title": "Public reporting | NiTi_LAB", "description": "What we do, who pays for it, and how we report on it."},
-  {"path": "/contact/", "title": "Contact | NiTi_LAB", "description": "Get in touch with NiTi_LAB in Kamalpokhari, Kathmandu."},
-  {"path": "/credits/", "title": "Photo credits | NiTi_LAB", "description": "Photography used on this website, with credits."}
+ {
+  "path": "/",
+  "title": "NiTi_LAB | Free tools and campaigns for Nepal's next leaders",
+  "description": "Find your leader type, check your post against the algorithm, time your speech and find your win number. Free tools from NiTi_LAB, plus campaigns for every election in Nepal."
+ },
+ {
+  "path": "/lab/",
+  "title": "NiTi Lab: free tools for candidates and campaign teams | NiTi_LAB",
+  "description": "Leader type test, social media post checker, speech lab with teleprompter, win number calculator and close-race finder. Free, no sign-up."
+ },
+ {
+  "path": "/lab/candidate-type/",
+  "title": "What kind of leader are you? Free test | NiTi_LAB",
+  "description": "Eight questions. Find out if you are a Builder, Voice, Fixer, Reformer or Strategist, and what you need from a campaign."
+ },
+ {
+  "path": "/lab/post-check/",
+  "title": "Will the algorithm like your post? Free post checker | NiTi_LAB",
+  "description": "Score any Facebook, Instagram, TikTok, YouTube or X post on hook, length, format, hashtags and more, in Nepali or English."
+ },
+ {
+  "path": "/lab/speech/",
+  "title": "Speech lab and free teleprompter | NiTi_LAB",
+  "description": "Time your speech, test it for clarity, connection and proof, then practise on a free teleprompter."
+ },
+ {
+  "path": "/lab/win-number/",
+  "title": "Win number calculator for Nepal's elections | NiTi_LAB",
+  "description": "How many votes you need, people to meet and volunteers required, starting from your area's 2022 result."
+ },
+ {
+  "path": "/services/",
+  "title": "Campaign services: strategy, media, social, ads, data | NiTi_LAB",
+  "description": "Twelve campaign services from voter data and strategy to media, social media management, paid ads, video, polling, training, field and polling day."
+ },
+ {
+  "path": "/campaigns/",
+  "title": "Elections we cover in Nepal | NiTi_LAB",
+  "description": "Local and provincial 2084, House and by-elections, party conventions, NRNA, ICAN, Nepal Bar, FNCCI, ECAN, trade unions, FSU and associations."
+ },
+ {
+  "path": "/data/",
+  "title": "Voter data and election analytics in Nepal | NiTi_LAB",
+  "description": "Free close-race finder and area previews from public results, plus ward, booth and member-level data briefs."
+ },
+ {
+  "path": "/training/",
+  "title": "Speech, debate and media training for candidates | NiTi_LAB",
+  "description": "Public speaking, debate preparation, TV interviews, on-camera social media, manifesto writing and team bootcamps."
+ },
+ {
+  "path": "/who-we-serve/",
+  "title": "Who we work with | NiTi_LAB",
+  "description": "Candidates, parties and panels, organisation election candidates and elected offices."
+ },
+ {
+  "path": "/about/",
+  "title": "About | NiTi_LAB",
+  "description": "NiTi_LAB is a Kathmandu election campaign, media and data company working with any lawful party, candidate or organisation."
+ },
+ {
+  "path": "/elections/",
+  "title": "Nepal election results explorer | NiTi_LAB",
+  "description": "Free, searchable results of Nepal's 2022 local and provincial elections and the 2026 federal election."
+ },
+ {
+  "path": "/election-map/",
+  "title": "Explore by place | NiTi_LAB",
+  "description": "Drill down by province, district and local level to see who was elected in 2022."
+ },
+ {
+  "path": "/nepal-local-election-2027/",
+  "title": "Nepal local election 2027: what to know | NiTi_LAB",
+  "description": "Where the 2027 local election stands, what is elected across 753 local governments and 6,743 wards, and how to prepare."
+ },
+ {
+  "path": "/nepal-local-election-2027-ne/",
+  "title": "स्थानीय तह निर्वाचन २०८४ | NiTi_LAB",
+  "description": "उम्मेदवार र मतदाताले जान्नुपर्ने कुरा।"
+ },
+ {
+  "path": "/local-government-nepal/",
+  "title": "How your local government works | NiTi_LAB",
+  "description": "Wards, municipalities and rural municipalities in Nepal: who is responsible for what."
+ },
+ {
+  "path": "/electoral-system-nepal/",
+  "title": "Nepal's mixed electoral system, explained | NiTi_LAB",
+  "description": "How first-past-the-post and proportional representation work together in Nepal."
+ },
+ {
+  "path": "/insights/",
+  "title": "Insights | NiTi_LAB",
+  "description": "Research, data stories, explainers and the NiTi_LAB newsletter."
+ },
+ {
+  "path": "/ethics/",
+  "title": "Ethics and compliance | NiTi_LAB",
+  "description": "Ten rules for clean campaigns: Election Commission Code of Conduct, no fake accounts, lawful data and one client per race."
+ },
+ {
+  "path": "/transparency/",
+  "title": "Client charter | NiTi_LAB",
+  "description": "Written scope, daily reports, expense-ready ad reports and confidentiality in every engagement."
+ },
+ {
+  "path": "/partner/",
+  "title": "Partner with us | NiTi_LAB",
+  "description": "Media houses, agencies, survey teams, trainers and event partners for Nepal's 2027 campaigns."
+ },
+ {
+  "path": "/contact/",
+  "title": "Get a campaign proposal | NiTi_LAB",
+  "description": "Tell us about your election. Proposals usually within two working days. Kamalpokhari, Kathmandu."
+ },
+ {
+  "path": "/credits/",
+  "title": "Photo credits | NiTi_LAB",
+  "description": "Photography used on this website, with credits."
+ }
 ]

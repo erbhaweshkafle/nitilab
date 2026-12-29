@@ -1,57 +1,95 @@
 import { Link } from 'react-router-dom'
-import { PageHero, SectionHead, Photo, Accordion, CTA, SubNav } from '../components/UI'
-import { Arrow, I } from '../components/Icons'
+import { PageHero, SectionHead, Accordion, CTA, SubNav, Photo } from '../components/UI'
+import { Arrow } from '../components/Icons'
 import { CONTACT } from '../lib/site'
+import { SETTINGS } from '../lib/content'
 
-const MISSION = [
-  ['Build civic sense', 'Produce high-quality, accessible content and research that builds civic sense and informed public discourse.', I.book],
-  ['Professionalise campaigns', 'Provide professional, ethical campaign strategy and execution for candidates contesting local and higher elections.', I.megaphone],
-  ['Prepare candidates', 'Run structured preparation programmes, delivered as cohorts, for aspiring candidates.', I.users],
-  ['Support elected offices', 'Support elected representatives with office systems, communications, constituent engagement and policy research.', I.building],
-  ['Generate independent insight', 'Produce independent policy insights that inform both public debate and legislative work.', I.chart],
-  ['Hold ourselves accountable', 'Publish our ethics code, funding sources and clients so anyone can hold us to our word.', I.shield]
+const WHY = [
+  ['Data first', 'Every plan starts from results, margins and voter numbers for your exact area or electorate, not guesswork.'],
+  ['One team, every channel', 'Strategy, media, social, paid, video, field and training under one roof and one daily report.'],
+  ['Built for every electorate', 'Wards, constituencies, diaspora councils, professional bodies, chambers, unions and campuses.'],
+  ['Clean and confidential', 'One client per race, strict confidentiality and methods that stand up to the Election Commission.']
 ]
 
 const FAQ = [
-  { q: 'What is NiTi_LAB?', a: 'NiTi_LAB (Niti Lab Nepal) is an independent, nonpartisan research, strategy and capacity-building organisation based in Kamalpokhari, Kathmandu. It works on democratic participation and effective governance in Nepal, from civic education to support for elected offices.' },
-  { q: 'Who leads NiTi_LAB?', a: 'Amrita Ban is the Chief Executive Officer. She leads a lean core team that works with a network of specialist freelancers.' },
-  { q: 'Is NiTi_LAB linked to a political party?', a: 'No. NiTi_LAB does not endorse, fund or campaign for any party or candidate. Its professional services are open on equal terms to any lawful candidate, of any party or independent, who accepts its public code of conduct, and it does not advise competing candidates in the same race.' },
-  { q: 'What services does NiTi_LAB offer?', a: 'Four service pillars: civic education and public engagement, election campaign strategy and execution, candidate-preparation cohorts, and post-election support for elected representatives. Independent policy research runs through all four.' },
-  { q: 'Can NiTi_LAB guarantee an election result?', a: 'No. NiTi_LAB helps candidates prepare and campaign professionally and ethically. It never promises or implies that its services can guarantee an election result.' },
-  { q: 'How is NiTi_LAB funded?', a: 'Public-interest work, such as civic education and independent research, is funded by sponsorships, grants, partnerships and paid workshops. Professional services are paid through project fees, programme fees or retainers. Funding sources are disclosed in public reports.' },
-  { q: 'How can I contact NiTi_LAB?', a: `Email ${CONTACT.email} or call ${CONTACT.phone}. NiTi_LAB is based in Kamalpokhari, Kathmandu.` }
+  { q: 'What is NiTi_LAB?', a: `${SETTINGS.company} is a Kathmandu-based election campaign, media and data company. We plan and run campaigns, manage media and social channels, run paid advertising, prepare voter and member data and train candidates for elections of every kind in Nepal.` },
+  { q: 'Who leads NiTi_LAB?', a: 'Amrita Ban is the Chief Executive Officer. She leads a core team of strategists, analysts and content producers, supported by a network of specialists.' },
+  { q: 'Is NiTi_LAB linked to a political party?', a: 'No. We are a private company and work with candidates and organisations from any lawful party, and with independents. We take one client per race.' },
+  { q: 'Which elections do you work on?', a: 'Local, provincial and federal elections and by-elections, party conventions, NRNA, ICAN and ACAN, Nepal Bar, FNCCI and chambers, ECAN and other associations, trade unions and Free Student Union elections.' },
+  { q: 'Can NiTi_LAB guarantee a result?', a: 'No. Voters decide elections. We make your campaign better informed, better organised and better presented.' },
+  { q: 'How can I contact NiTi_LAB?', a: `Email ${CONTACT.email} or call ${CONTACT.phone}. Our office is in Kamalpokhari, Kathmandu.` }
 ]
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About NiTi_LAB" title="A trusted, independent institution for democratic quality" photo="kathmanduAerial" position="center 60%"
-        lede="We exist to close the gaps between the ballot box and good governance: by raising civic literacy, professionalising electoral contests and helping elected representatives govern effectively." />
-      <SubNav items={[{ id: 'vision', label: 'Vision' }, { id: 'mission', label: 'Mission' }, { id: 'name', label: 'Our name' }, { id: 'team', label: 'How we work' }, { id: 'leadership', label: 'Leadership' }, { id: 'roadmap', label: 'Roadmap' }, { id: 'faq', label: 'FAQ' }]} />
+      <PageHero eyebrow="About NiTi_LAB" title="A campaign company built on data" photo="kathmanduAerial" position="center 60%"
+        lede="We help candidates, parties and organisations win elections in Nepal, with research, strategy, media, social, paid ads, voter data and training delivered by one team." />
+      <SubNav items={[{ id: 'who', label: 'Who we are' }, { id: 'why', label: 'Why us' }, { id: 'team', label: 'Team' }, { id: 'leadership', label: 'Leadership' }, { id: 'name', label: 'Our name' }, { id: 'faq', label: 'FAQ' }]} />
 
-      <section className="section" id="vision" aria-labelledby="vision-title">
+      <section className="section" id="who" aria-labelledby="who-title">
         <div className="container split">
           <div>
-            <SectionHead eyebrow="Vision" title="Why we exist" id="vision-title" />
-            <p className="statement" data-reveal>
-              To become a trusted independent institution that strengthens democratic quality by raising civic literacy, professionalising electoral contests and enabling elected representatives to govern effectively.
-            </p>
-            <p data-reveal className="muted">Democracy needs informed citizens, prepared candidates and capable representatives who can translate mandates into policy and delivery. Most political consulting is either purely commercial and short-term, or purely activist and non-professional. We set out to be neither.</p>
+            <SectionHead eyebrow="Who we are" title="Professional campaigns for every electorate" id="who-title" />
+            <p className="statement" data-reveal>Nepal holds hundreds of elections every year, from wards to the House, from NRNA to the Bar. Most are still run on instinct. We bring data, discipline and modern media to all of them.</p>
+            <p className="muted" data-reveal>{SETTINGS.company} is a private company based in Kamalpokhari, Kathmandu. We work for any lawful party, panel, candidate or organisation, one client per race.</p>
           </div>
           <Photo name="durbar" className="photo tall" />
         </div>
       </section>
 
-      <section className="section section--surface" id="mission" aria-labelledby="mission-title">
+      <section className="section section--surface" id="why" aria-labelledby="why-title">
         <div className="container">
-          <SectionHead eyebrow="Mission" title="What we commit to do" id="mission-title" />
-          <div className="grid g3">
-            {MISSION.map(([t, d, ic], k) => (
-              <article className="card" key={t} data-reveal style={{ '--d': `${(k % 3) * 0.07}s` }}>
-                <span className="card-num">{String(k + 1).padStart(2, '0')}</span>
-                <h3>{t}</h3><p style={{ margin: 0 }}>{d}</p>
-              </article>
+          <SectionHead eyebrow="Why clients choose us" title="Four things we do differently" id="why-title" />
+          <div className="grid g4">
+            {WHY.map(([t, d], k) => (
+              <article className="card" key={t}><span className="card-num">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="team" aria-labelledby="team-title">
+        <div className="container">
+          <SectionHead eyebrow="How we are organised" title="A core team, scaled for each campaign" id="team-title">
+            A permanent core owns strategy and quality. For each campaign we add the specialists the race needs.
+          </SectionHead>
+          <div className="grid g2">
+            <div className="card" data-reveal>
+              <span className="tag tag--paid" style={{ alignSelf: 'start' }}>Core team</span>
+              <h3 style={{ marginTop: '1rem' }}>Strategy, data and content</h3>
+              <p>Permanent staff who lead every engagement.</p>
+              <ul className="pill-list">{['Campaign strategy', 'Data and analytics', 'Content and video studio', 'Media relations', 'Social and paid media'].map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div className="card" data-reveal style={{ '--d': '.1s' }}>
+              <span className="tag tag--public" style={{ alignSelf: 'start' }}>Specialist network</span>
+              <h3 style={{ marginTop: '1rem' }}>Vetted experts on confidentiality terms</h3>
+              <p>Brought in per campaign, bound by our rules.</p>
+              <ul className="pill-list">{['Survey field teams', 'Speech and debate coaches', 'Election law advisers', 'Field coordinators across provinces', 'Diaspora country leads'].map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" id="leadership" aria-labelledby="lead-title">
+        <div className="container">
+          <SectionHead eyebrow="Leadership" title="Who leads NiTi_LAB" id="lead-title" />
+          <div className="leader">
+            <aside className="leader-card" data-reveal>
+              <h3>Amrita Ban</h3>
+              <p className="role">Chief Executive Officer</p>
+              <p style={{ color: 'var(--on-dark-muted)', marginTop: '1rem' }}>Kathmandu-based civic leader and campaign strategist. Leads strategy and client relationships, and is accountable for how every campaign is run.</p>
+              <p className="small" style={{ color: 'var(--on-dark-muted)', margin: '1.2rem 0 .2rem' }}>Featured by</p>
+              <div className="media-row">{['Bloomberg', 'DW', 'AFP', 'IANS'].map((m) => <span key={m}>{m}</span>)}</div>
+            </aside>
+            <div className="prose" data-reveal style={{ '--d': '.1s' }}>
+              <p>Amrita Ban (Amy) is a Kathmandu-based civic leader and campaign strategist whose work spans youth participation, political inclusion and community-led advocacy in Nepal. She stood on the frontlines of the youth-led Gen Z movement of September 2025 and has since worked to channel its energy into democratic participation.</p>
+              <p>She co-founded the Nepal Gen-Z Front and led its campaign department, where she directed voter-registration awareness campaigns for young Nepalis, championed out-of-country and inter-district voting rights, and moderated parliamentary dialogues through Nitishala that bring young citizens into conversation with their representatives.</p>
+              <p>In Nepal's 2026 parliamentary election, she directed successful election campaigns for several candidates who went on to win seats in the House of Representatives, and brings that first-hand experience of strategy, voter outreach and campaign operations to every NiTi_LAB client.</p>
+              <p>Her perspective on Nepal's youth and accountable governance has been featured by leading international media, including Bloomberg's <em>Leaders with Francine Lacqua</em>, DW, Bloomberg News, AFP and IANS. She also writes on Gen Z and social change, with contributions to the Development Intelligence Lab's <em>The Intel</em> and to Nepal News.</p>
+              <p>She also serves as Outreach and PR Coordinator for the Shangri-La Lit Fest, whose inaugural edition takes place on 26–27 December 2026 at Hotel Himalaya, Lalitpur, and was one of the core team members of Bookaholics Nepal.</p>
+              <div className="note note--blue">Our team is growing. Profiles of our strategy, data, content and media leads will be published here as appointments are confirmed. <Link to="/contact/?topic=careers">Interested in working with us?</Link></div>
+            </div>
           </div>
         </div>
       </section>
@@ -60,103 +98,24 @@ export default function About() {
         <div className="container split">
           <div>
             <SectionHead eyebrow="Our name" title="Policy seriousness, laboratory method" id="name-title" />
-            <p>Together the two words describe what makes us different: a rigorous research orientation, professional execution, long-term capacity building, and a public civic-education mandate that keeps us accountable.</p>
+            <p>Niti means policy: we take what candidates promise seriously. Lab is our method: test, measure, and do more of what works.</p>
           </div>
           <div className="grid g2">
-            <div className="card card--dark" data-reveal>
-              <p className="word" lang="ne">नीति</p>
-              <h3>Niti · policy</h3>
-              <p style={{ margin: 0 }}>Our commitment to evidence, rigour and public purpose.</p>
-            </div>
-            <div className="card card--dark" data-reveal style={{ '--d': '.1s' }}>
-              <p className="word">Lab</p>
-              <h3>Lab · method</h3>
-              <p style={{ margin: 0 }}>An experimental, solutions-oriented approach: test what works, measure it, share what we learn.</p>
-            </div>
+            <div className="card card--dark" data-reveal><p className="word" lang="ne">नीति</p><h3>Niti · policy</h3><p style={{ margin: 0 }}>Campaigns built on substance voters can check.</p></div>
+            <div className="card card--dark" data-reveal style={{ '--d': '.1s' }}><p className="word">Lab</p><h3>Lab · method</h3><p style={{ margin: 0 }}>Test messages, measure reach, keep what works.</p></div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="team" aria-labelledby="team-title">
-        <div className="container">
-          <SectionHead eyebrow="How we are organised" title="A lean core team, a specialist network" id="team-title">
-            We keep a small permanent team and bring in specialists for each engagement. This keeps costs honest and puts the right expertise on every piece of work.
-          </SectionHead>
-          <div className="grid g2">
-            <div className="card" data-reveal>
-              <span className="tag tag--paid" style={{ alignSelf: 'start' }}>Core team</span>
-              <h3 style={{ marginTop: '1rem' }}>Owns quality, ethics and continuity</h3>
-              <p>Permanent staff across every pillar.</p>
-              <ul className="pill-list">{['Research and policy analysis', 'Communications and civic content', 'Campaign operations', 'Programme and curriculum design'].map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
-            <div className="card" data-reveal style={{ '--d': '.1s' }}>
-              <span className="tag tag--public" style={{ alignSelf: 'start' }}>Specialist network</span>
-              <h3 style={{ marginTop: '1rem' }}>Vetted experts, bound by our code</h3>
-              <p>Freelancers and domain experts under our ethics code and confidentiality terms.</p>
-              <ul className="pill-list">{['Legal and regulatory compliance', 'Data analysis and visualisation', 'Design and video production', 'Field coordination'].map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--surface" id="leadership" aria-labelledby="lead-title">
-        <div className="container">
-          <SectionHead eyebrow="Leadership" title="People accountable for our work" id="lead-title" />
-          <div className="leader">
-            <aside className="leader-card" data-reveal>
-              <h3>Amrita Ban</h3>
-              <p className="role">Chief Executive Officer</p>
-              <p style={{ color: 'var(--on-dark-muted)', marginTop: '1rem' }}>Kathmandu-based civic leader and campaign strategist. Leads strategy, partnerships and programme design, and is accountable for our ethics and compliance framework.</p>
-              <p className="small" style={{ color: 'var(--on-dark-muted)', margin: '1.2rem 0 .2rem' }}>Featured by</p>
-              <div className="media-row">{['Bloomberg', 'DW', 'AFP', 'IANS'].map((m) => <span key={m}>{m}</span>)}</div>
-            </aside>
-            <div className="prose" data-reveal style={{ '--d': '.1s' }}>
-              <p>Amrita Ban (Amy) is a Kathmandu-based civic leader and campaign strategist whose work spans youth participation, political inclusion and community-led advocacy in Nepal. She stood on the frontlines of the youth-led Gen Z movement of September 2025 and has since worked to channel its energy into democratic participation.</p>
-              <p>She co-founded the Nepal Gen-Z Front and led its campaign department, where she directed voter-registration awareness campaigns for young Nepalis, championed out-of-country and inter-district voting rights, and moderated parliamentary dialogues through Nitishala that bring young citizens into conversation with their representatives.</p>
-              <p>In Nepal's 2026 parliamentary election, she directed successful election campaigns for several candidates who went on to win seats in the House of Representatives, bringing first-hand experience of strategy, voter outreach and campaign operations to NiTi_LAB's work.</p>
-              <p>Her perspective on Nepal's youth and accountable governance has been featured by leading international media, including Bloomberg's <em>Leaders with Francine Lacqua</em>, DW, Bloomberg News, AFP and IANS. She also writes on Gen Z and social change, with contributions to the Development Intelligence Lab's <em>The Intel</em> and to Nepal News.</p>
-              <p>She also serves as Outreach and PR Coordinator for the Shangri-La Lit Fest, whose inaugural edition takes place on 26–27 December 2026 at Hotel Himalaya, Lalitpur, and was one of the core team members of Bookaholics Nepal.</p>
-              <div className="note note--blue">Our team is growing. Profiles of our research, communications and programme leads, and of our advisory network, will be published here as appointments are confirmed. <Link to="/contact/?topic=careers">Interested in working with us?</Link></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="roadmap" aria-labelledby="road-title">
-        <div className="container">
-          <SectionHead eyebrow="Roadmap & impact" title="How we plan to grow, and how we'll measure it" id="road-title" />
-          <div className="timeline">
-            {[
-              ['Phase 1 · Year 1', 'Foundation', 0.9, ['Regular civic content: articles, explainers, videos, data visualisations and podcasts', 'Professional campaign services for upcoming local elections', 'A first pilot cohort for people seriously considering standing']],
-              ['Phase 2 · Years 2–3', 'Expansion', 0.55, ['Multi-month cohorts covering policy, communication, campaign management, ethics and constituency work', 'Post-election support packages for newly elected representatives', 'A steady stream of independent policy research']],
-              ['Phase 3', 'Institutionalisation', 0.25, ['Long-term relationships with elected offices for research, communications and operations', 'A knowledge partner for democratic institutions, media and civil society']]
-            ].map(([w, t, p, items], k) => (
-              <div className="phase" key={t} data-reveal style={{ '--d': `${k * 0.1}s` }}>
-                <span className="when">{w}</span><h3>{t}</h3>
-                <div className="bar"><span style={{ '--w': p }} /></div>
-                <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-          <h3 style={{ marginTop: '3.5rem' }} data-reveal>What success looks like</h3>
-          <div className="grid g4" style={{ marginTop: '1rem' }}>
-            {['A higher quality of public discourse on democracy and governance.', 'Serious candidates competing more professionally and more ethically.', 'A shorter learning curve for newly elected representatives.', 'Independent policy knowledge that improves decisions and public understanding.'].map((t, k) => (
-              <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.06}s` }}><p className="card-num">Aim {String(k + 1).padStart(2, '0')}</p><p style={{ margin: 0, color: 'var(--ink)' }}>{t}</p></div>
-            ))}
-          </div>
-          <p className="small muted" style={{ marginTop: '1rem' }}>We will report against these aims in our <Link to="/transparency/">public reports</Link>.</p>
-        </div>
-      </section>
-
-      <section className="section section--surface" id="faq" aria-labelledby="faq-title">
-        <div className="container split" style={{ alignItems: 'start' }}>
+      <section className="section" id="faq" aria-labelledby="faq-title">
+        <div className="container split split--top">
           <SectionHead eyebrow="Questions" title="Common questions about NiTi_LAB" id="faq-title">
             <p>Can't find your answer? <Link to="/contact/">Ask us directly</Link>.</p>
           </SectionHead>
           <Accordion items={FAQ} />
         </div>
       </section>
-      <CTA />
+      <CTA title="Planning a campaign? Let's talk." text="Free discovery call. Proposal within two working days." primary={{ to: '/contact/?topic=proposal', label: 'Get a proposal' }} secondary={{ to: '/services/', label: 'Our services' }} />
     </>
   )
 }

@@ -15,7 +15,7 @@ const initials = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]
    1. Find who represents you
    ───────────────────────────────────────────────────────────── */
 let placeData = null
-function usePlaceData() {
+export function usePlaceData() {
   const [data, setData] = useState(placeData)
   const load = () => {
     if (placeData) { setData(placeData); return }
@@ -26,7 +26,7 @@ function usePlaceData() {
 const QUICK = ['Kathmandu', 'Pokhara', 'Biratnagar', 'Bharatpur', 'Dhangadhi']
 
 /** Accessible autocomplete over all 753 local levels. */
-export function PlaceSearch({ onChoose, variant = 'panel', autoFocus }) {
+export function PlaceSearch({ onChoose, variant = 'panel', autoFocus, label = 'Your municipality or rural municipality' }) {
   const [data, load] = usePlaceData()
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
@@ -56,7 +56,7 @@ export function PlaceSearch({ onChoose, variant = 'panel', autoFocus }) {
   const inputId = `${listId}-input`
   return (
     <div className={`place-search place-search--${variant}`} role="search">
-      <label htmlFor={inputId}>Your municipality or rural municipality</label>
+      <label htmlFor={inputId}>{label}</label>
       <div className="combo">
         <svg className="combo-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         <input id={inputId} type="text" autoComplete="off" autoFocus={autoFocus} placeholder="e.g. Pokhara, Tokha, Dhangadhi"
@@ -299,7 +299,7 @@ function SuggestForm({ kind, placeholder }) {
         <div className="field"><label htmlFor={`sge-${kind}`}>Email for a reply <span className="opt">(optional)</span></label><input id={`sge-${kind}`} type="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} maxLength={160} autoComplete="email" /></div>
       </div>
       {state?.err && <p className="msg" role="alert" style={{ color: 'var(--red)' }}>{state.err}</p>}
-      <div className="form-actions"><button className="btn" type="submit" disabled={state?.sending}>{state?.sending ? 'Sending…' : 'Send'} <span className="arrow">→</span></button><span className="small muted">Nonpartisan questions only. We never share your details.</span></div>
+      <div className="form-actions"><button className="btn" type="submit" disabled={state?.sending}>{state?.sending ? 'Sending…' : 'Send'} <span className="arrow">→</span></button><span className="small muted">We read every question. We never share your details.</span></div>
     </form>
   )
 }

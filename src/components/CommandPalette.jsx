@@ -1,23 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import routes from '../routes.json'
+import { ROUTES as routes } from '../lib/routes'
 
 const SECTIONS = [
-  { label: 'Civic Education & Public Engagement', to: '/services/#civic-education', g: 'Services' },
-  { label: 'Election Campaign Strategy & Execution', to: '/services/#campaigns', g: 'Services' },
-  { label: 'Candidate-Preparation Cohorts', to: '/services/#cohorts', g: 'Services' },
-  { label: 'Post-Election Support', to: '/services/#post-election', g: 'Services' },
-  { label: 'Policy research', to: '/services/#research', g: 'Services' },
+  { label: 'Get a campaign proposal', to: '/contact/?topic=proposal', g: 'Start' },
+  { label: 'Request a data brief', to: '/contact/?topic=databrief', g: 'Start' },
+  { label: 'Book speech or media training', to: '/contact/?topic=training', g: 'Start' },
+  { label: 'Packages: Launch, Campaign, War Room', to: '/services/#packages', g: 'Services' },
   { label: 'What we will not do', to: '/services/#limits', g: 'Services' },
-  { label: 'Ten commitments (code of conduct)', to: '/ethics/#code', g: 'Ethics' },
-  { label: 'Nonpartisan policy', to: '/ethics/#nonpartisan', g: 'Ethics' },
+  { label: 'Close-race finder', to: '/data/#margins', g: 'Data' },
+  { label: 'Free area data preview', to: '/data/#preview', g: 'Data' },
+  { label: 'Election calendar', to: '/campaigns/#cal-title', g: 'Elections' },
+  { label: 'Ten rules for clean campaigns', to: '/ethics/#code', g: 'Ethics' },
   { label: 'Raise a concern', to: '/ethics/#concerns', g: 'Ethics' },
   { label: 'Leadership: Amrita Ban, CEO', to: '/about/#leadership', g: 'About' },
-  { label: 'Roadmap', to: '/about/#roadmap', g: 'About' },
-  { label: 'Federal election 2026 results', to: '/elections/?tab=fed', g: 'Elections' },
-  { label: 'Provincial election 2022 results', to: '/elections/?tab=prov', g: 'Elections' },
-  { label: 'Local election 2022 results', to: '/elections/?tab=local', g: 'Elections' },
-  { label: 'Upcoming elections', to: '/elections/#upcoming', g: 'Elections' },
+  { label: 'Federal election 2026 results', to: '/elections/?tab=fed', g: 'Results' },
+  { label: 'Provincial election 2022 results', to: '/elections/?tab=prov', g: 'Results' },
+  { label: 'Local election 2022 results', to: '/elections/?tab=local', g: 'Results' },
   { label: 'Newsletter sign-up', to: '/insights/#newsletter', g: 'Insights' }
 ]
 

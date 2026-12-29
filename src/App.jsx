@@ -13,6 +13,10 @@ import Contact from './pages/Contact'
 import { LocalElection2027, LocalElection2027Ne } from './pages/LocalElection2027'
 import { LocalGovernment, ElectoralSystem } from './pages/Explainers'
 import Credits from './pages/Credits'
+import { CampaignsHub, CampaignType } from './pages/Campaigns'
+import DataHub from './pages/DataHub'
+import Training from './pages/Training'
+import { LabHub, LabTool } from './pages/Lab'
 
 const Elections = lazy(() => import('./pages/Elections'))
 
@@ -30,6 +34,12 @@ function NotFound() {
   )
 }
 
+/** Safety net: if /admin/ ever reaches the React app, hand over to the real admin page. */
+function AdminRedirect() {
+  if (typeof window !== 'undefined') window.location.replace(`${import.meta.env.BASE_URL}admin/index.html`)
+  return <section className="page-loading" role="status"><span>Opening the admin panel…</span></section>
+}
+
 export default function App() {
   return (
     <Routes>
@@ -38,6 +48,12 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="who-we-serve" element={<WhoWeServe />} />
+          <Route path="campaigns" element={<CampaignsHub />} />
+          <Route path="campaigns/:slug" element={<CampaignType />} />
+          <Route path="lab" element={<LabHub />} />
+          <Route path="lab/:tool" element={<LabTool />} />
+          <Route path="data" element={<DataHub />} />
+          <Route path="training" element={<Training />} />
           <Route path="insights" element={<Insights />} />
           <Route path="elections" element={<Elections />} />
           <Route path="election-map" element={<Elections explore />} />
@@ -50,6 +66,7 @@ export default function App() {
           <Route path="transparency" element={<Transparency />} />
           <Route path="contact" element={<Contact />} />
           <Route path="credits" element={<Credits />} />
+          <Route path="admin/*" element={<AdminRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

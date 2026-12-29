@@ -6,7 +6,18 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dist = 'dist'
-const routes = JSON.parse(readFileSync('src/routes.json', 'utf8'))
+const base = JSON.parse(readFileSync('src/routes.json', 'utf8'))
+// One page per election type, generated from the editable content file
+const elections = JSON.parse(readFileSync('src/content/elections.json', 'utf8')).items
+const routes = [
+  ...base,
+  ...elections.map((e) => ({
+    path: `/campaigns/${e.slug}/`,
+    title: `${e.name}: campaign strategy, data and media | NiTi_LAB`,
+    description: `${e.short} ${e.next}. How NiTi_LAB plans and runs ${e.chip} campaigns.`
+  }))
+]
+const SITE = (process.env.SITE_URL || 'https://erbhaweshkafle.github.io/nitilab').replace(/\/$/, '')
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -26,12 +37,19 @@ writeFileSync(join(dist, '404.html'), shell)
 writeFileSync(join(dist, '.nojekyll'), '')
 
 // Old flat URLs (about.html, services.html, ...) keep working
-for (const r of routes) {
-  if (r.path === '/') continue
+for (const r of base) {
+  if (r.path === '/' || r.path.split('/').filter(Boolean).length > 1) continue
   const slug = r.path.replace(/\//g, '')
   writeFileSync(
     join(dist, `${slug}.html`),
     `<!doctype html><meta charset="utf-8"><title>${esc(r.title)}</title><link rel="canonical" href="./${slug}/"><meta http-equiv="refresh" content="0; url=./${slug}/"><script>location.replace('./${slug}/'+location.search+location.hash)</script><a href="./${slug}/">Continue</a>`
   )
 }
-console.log(`postbuild: wrote ${routes.length} route folders, 404.html and legacy redirects`)
+// Sitemap and robots.txt help search engines find every page (including the election-type pages)
+const today = new Date().toISOString().slice(0, 10)
+writeFileSync(join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  routes.filter((r) => r.path !== '/credits/').map((r) => `  <url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  `\n</urlset>\n`)
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${SITE}/sitemap.xml\n`)
+console.log(`postbuild: wrote ${routes.length} route folders, sitemap.xml, 404.html and legacy redirects`)

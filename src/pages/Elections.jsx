@@ -296,7 +296,7 @@ export default function Elections({ explore }) {
   return (
     <>
       <PageHero eyebrow="Elections · Data" title="Nepal election results, explored"
-        lede="Every result from the 2022 local and provincial elections and the 2026 federal election. Searchable, nonpartisan and sourced to the Election Commission of Nepal.">
+        lede="Every result from the 2022 local and provincial elections and the 2026 federal election. Searchable, neutral and sourced to the Election Commission of Nepal.">
         <div className="btn-row"><a className="btn btn--light" href="#results">See results <Arrow /></a><a className="btn btn--ghost-light" href="#explore">Explore by place</a></div>
         <ShareBar title="Nepal election results, explored · NiTi_LAB" />
       </PageHero>

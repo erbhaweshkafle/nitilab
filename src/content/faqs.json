@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "q": "Do you work with any party?", "a": "Yes. We work with candidates and organisations from any lawful party, and with independents. We take one client per race or post, so we never work for two competing candidates in the same contest." },
+    { "q": "Which elections do you cover?", "a": "Local, provincial and federal elections and by-elections, party conventions and ticket contests, NRNA, ICAN and ACAN, Nepal Bar, FNCCI and chambers, ECAN and sector associations, trade unions, Free Student Union and other member organisations." },
+    { "q": "Where does your voter data come from?", "a": "From public sources such as Election Commission results and voter-roll statistics, our own surveys, and member lists that you are entitled to use for your organisation's election. We work with aggregates wherever possible and follow Nepal's Individual Privacy Act." },
+    { "q": "Can you run a campaign for voters abroad, like NRNA?", "a": "Yes. Diaspora campaigns are digital-first: we plan by country and time zone, run content and ads in each market and support you on convention days in Kathmandu." },
+    { "q": "How much does a campaign cost?", "a": "It depends on the size of the electorate, the timeline and the services you choose. Tell us about your race and we will send a proposal with a clear scope and fee, usually within two working days." },
+    { "q": "How early should we start?", "a": "As early as possible. For local and provincial races, three to six months before polling gives time for data, brand and team building. Organisation elections benefit from starting six months out." },
+    { "q": "Do you guarantee a win?", "a": "No one honestly can. Voters decide elections. We make sure your campaign is better informed, better organised and better presented than it would otherwise be." },
+    { "q": "Do you follow the Election Commission's Code of Conduct?", "a": "Always. That includes reporting online ad spending as election expenses, no fake accounts or false content, respecting the silence period before polling and paying through proper banking channels." }
+  ]
+}

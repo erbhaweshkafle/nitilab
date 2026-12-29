@@ -1,11 +1,11 @@
 export const NAV = [
-  { to: '/about/', label: 'About' },
-  { to: '/services/', label: 'Services' },
-  { to: '/who-we-serve/', label: 'Who we serve' },
-  { to: '/elections/', label: 'Elections' },
+  { to: '/lab/', label: 'Lab', badge: 'Free' },
+  { to: '/data/', label: 'Data' },
+  { to: '/campaigns/', label: 'Elections' },
+  { to: '/elections/', label: 'Results' },
   { to: '/insights/', label: 'Insights' },
-  { to: '/ethics/', label: 'Ethics' },
-  { to: '/partner/', label: 'Partner' }
+  { to: '/services/', label: 'Work with us' },
+  { to: '/about/', label: 'About' }
 ]
 export const CONTACT = {
   email: 'nitilab@nitilabnepal.com',

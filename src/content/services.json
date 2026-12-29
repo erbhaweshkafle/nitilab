@@ -1,0 +1,160 @@
+{
+  "items": [
+    {
+      "id": "strategy",
+      "n": "01",
+      "title": "Campaign strategy and war room",
+      "chip": "Strategy",
+      "short": "One plan for the whole campaign: who you need to win, what you say to them and when.",
+      "deliverables": [
+        "Winning-number and voter-target plan",
+        "Opponent, issue and record research",
+        "Message house and manifesto structure",
+        "Daily war-room rhythm and crisis desk"
+      ]
+    },
+    {
+      "id": "data",
+      "n": "02",
+      "title": "Voter data and analytics",
+      "chip": "Voter data",
+      "short": "Ward, booth and member-level numbers that tell you where your votes are and where they are not.",
+      "deliverables": [
+        "Ward and booth result history with margins and swing",
+        "Turnout and demographic profiles from public rolls",
+        "Member and delegate maps for organisation elections",
+        "Live dashboards for your team"
+      ]
+    },
+    {
+      "id": "media",
+      "n": "03",
+      "title": "Media coverage and PR",
+      "chip": "Media & PR",
+      "short": "Planned coverage on TV, radio, print and online news, and a team ready when a story breaks.",
+      "deliverables": [
+        "Media plan and press kit",
+        "Interviews, talk shows and press conferences",
+        "Daily media monitoring",
+        "Rapid response and crisis statements"
+      ]
+    },
+    {
+      "id": "social",
+      "n": "04",
+      "title": "Social media management",
+      "chip": "Social media",
+      "short": "Your pages run like a newsroom: daily content, fast replies and a voice people trust.",
+      "deliverables": [
+        "Facebook, Instagram, TikTok, YouTube and X set-up",
+        "Content calendar and daily posting",
+        "Comment and inbox management",
+        "Live sessions and social listening"
+      ]
+    },
+    {
+      "id": "paid",
+      "n": "05",
+      "title": "Paid digital advertising",
+      "chip": "Paid ads",
+      "short": "Ads that reach voters inside your boundary only, with every rupee tracked for expense reporting.",
+      "deliverables": [
+        "Meta, YouTube, Google and TikTok campaigns",
+        "Geo-targeting by constituency, municipality or country",
+        "A/B-tested creative",
+        "Spend reports ready for Election Commission expense filing"
+      ]
+    },
+    {
+      "id": "content",
+      "n": "06",
+      "title": "Content and video production",
+      "chip": "Video & design",
+      "short": "Reels, speeches, posters and documentary-style films made in-house, fast.",
+      "deliverables": [
+        "Candidate film and manifesto video",
+        "Short-form reels and explainers",
+        "Posters, banners and print design",
+        "Photography on the campaign trail"
+      ]
+    },
+    {
+      "id": "polling",
+      "n": "07",
+      "title": "Surveys and polling",
+      "chip": "Surveys",
+      "short": "Know what voters think before you spend: opinion polls, focus groups and message tests.",
+      "deliverables": [
+        "Constituency and member surveys",
+        "Focus groups",
+        "Message and slogan testing",
+        "Tracking polls through the campaign"
+      ]
+    },
+    {
+      "id": "training",
+      "n": "08",
+      "title": "Speech and media training",
+      "chip": "Speech training",
+      "short": "Coaching that makes candidates confident on stage, on camera and in debates.",
+      "deliverables": [
+        "Public speaking and speech writing",
+        "TV, radio and podcast interview prep",
+        "Debate and town-hall rehearsal",
+        "Training for spokespeople and team"
+      ]
+    },
+    {
+      "id": "field",
+      "n": "09",
+      "title": "Field operations and volunteers",
+      "chip": "Field team",
+      "short": "Door-to-door plans, volunteer teams and simple tools to track every contact.",
+      "deliverables": [
+        "Canvass maps and scripts",
+        "Volunteer recruitment and training",
+        "Contact tracking app and reports",
+        "Events and rally logistics"
+      ]
+    },
+    {
+      "id": "election-day",
+      "n": "10",
+      "title": "Polling-day operations",
+      "chip": "Polling day",
+      "short": "Agents at every booth, turnout tracking and a results desk you can trust.",
+      "deliverables": [
+        "Polling agent recruitment and training",
+        "Turnout tracking by booth",
+        "Results collection and verification",
+        "Post-count communication"
+      ]
+    },
+    {
+      "id": "brand",
+      "n": "11",
+      "title": "Candidate branding and manifesto",
+      "chip": "Branding",
+      "short": "A clear identity and a promise people remember.",
+      "deliverables": [
+        "Candidate story and positioning",
+        "Visual identity and slogan",
+        "Manifesto writing and design",
+        "Biography, website and profiles"
+      ]
+    },
+    {
+      "id": "office",
+      "n": "12",
+      "title": "After you win: office communications",
+      "chip": "After you win",
+      "short": "Keep the trust you won with systems for communication, grievances and delivery.",
+      "deliverables": [
+        "First 100 days plan",
+        "Office communication and social team",
+        "Grievance handling system",
+        "Annual progress reports"
+      ]
+    }
+  ]
+}

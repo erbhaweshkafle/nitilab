@@ -47,8 +47,8 @@ export function LocalElection2027() {
     <>
       <PageHero eyebrow="Explainer · Nepal local election 2027" crumbs="Insights / Explainer" photo="durbar"
         title="Nepal's 2027 local elections: what candidates and voters should know"
-        lede="Nepal will elect new leaders for all 753 local governments in 2027. This guide sets out where the election stands, what is being elected, and how NiTi_LAB supports candidates and voters on a nonpartisan basis.">
-        <div className="hero-meta"><span className="chip">Updated 12 December 2026</span><span className="chip">Date not yet fixed</span><Link className="chip" to="/nepal-local-election-2027-ne/" lang="ne">नेपालीमा पढ्नुहोस् →</Link></div>
+        lede="Nepal will elect new leaders for all 753 local governments in 2027. This guide sets out where the election stands, what is being elected, and how candidates can prepare.">
+        <div className="hero-meta"><span className="chip">Updated 29 December 2026</span><span className="chip">Date not yet fixed</span><Link className="chip" to="/nepal-local-election-2027-ne/" lang="ne">नेपालीमा पढ्नुहोस् →</Link></div>
         <Countdown />
         <ShareBar title="Nepal's 2027 local elections: what candidates and voters should know" />
       </PageHero>
@@ -57,9 +57,9 @@ export function LocalElection2027() {
           <SectionHead eyebrow="Where things stand" title="When is Nepal's next local election?" id="when-title" />
           <div data-reveal>
             <p className="lede" style={{ color: 'var(--ink)' }}>The terms of the local representatives elected on 13 May 2022 end on 19 May 2027. Local representatives serve five-year terms.</p>
-            <p>As of 12 December 2026, the government has not announced a polling date. The Election Commission has said that a March 2027 deadline is not feasible and has proposed the second week of May 2027, before current terms end. It has asked for at least 120 days between the announcement and polling day.</p>
+            <p>As of 29 December 2026, the government has not announced a polling date. The Election Commission has said that a March 2027 deadline is not feasible and has proposed polling in April or May 2027, before current terms end. On 24 December, the government was reported to be preparing an announcement, with 28 April 2027 under consideration.</p>
             <p>Parties are divided on whether to hold the local and provincial elections on the same day. Some support combined polls, while others say the Constitution and existing laws require separate elections. There is no consensus yet.</p>
-            <p className="small muted">Source: <a href="https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible" target="_blank" rel="noopener noreferrer">The Kathmandu Post, 12 December 2026</a>.</p>
+            <p className="small muted">Sources: <a href="https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible" target="_blank" rel="noopener noreferrer">The Kathmandu Post, 12 December 2026</a>; <a href="https://english.onlinekhabar.com/govt-announce-local-election-date.html" target="_blank" rel="noopener noreferrer">Onlinekhabar, 24 December 2026</a>.</p>
           </div>
         </div>
       </section>
@@ -84,12 +84,12 @@ export function LocalElection2027() {
       <section className="section" aria-labelledby="cand-title">
         <div className="container split" style={{ alignItems: 'start' }}>
           <div>
-            <SectionHead eyebrow="For candidates" title="Preparing to stand for local office" id="cand-title">Open on equal terms to any lawful candidate, of any party or independent, who accepts our public code of conduct.</SectionHead>
+            <SectionHead eyebrow="For candidates" title="Running for local office?" id="cand-title">We run local campaigns for candidates of any lawful party or independents, one client per race.</SectionHead>
             <div className="note note--red">We never promise or imply that our services can guarantee an election result.</div>
-            <div className="btn-row"><Link className="btn" to="/contact/?topic=cohort">Register interest in a cohort <Arrow /></Link><Link className="btn btn--ghost" to="/services/">See all services</Link></div>
+            <div className="btn-row"><Link className="btn" to="/contact/?topic=proposal&election=local-election-2084">Get a campaign proposal <Arrow /></Link><Link className="btn btn--ghost" to="/campaigns/local-election-2084/">How we run local campaigns</Link></div>
           </div>
           <div className="grid" style={{ gap: '1rem' }}>
-            {[['Candidate-preparation cohorts', "Multi-week programmes covering Nepal's electoral system, policy fundamentals, public communication, campaign planning, ethics and constituency mapping."], ['Campaign strategy and execution', 'Full or modular support to compete professionally and within the law, including compliance guidance. We advise only one candidate per race.'], ['Post-election support', 'Support for newly elected representatives in running their offices, communications and policy work.']].map(([t, d], k) => (
+            {[['Ward and booth data', 'Every 2022 result, margin and turnout figure for your ward and municipality, with a plain-language read of the race.'], ['Full campaign', 'Strategy, brand, social media, paid ads, media coverage and a field plan, run by one team within the Code of Conduct.'], ['Speech and media training', 'Coaching for town halls, debates, interviews and speaking to a phone camera.']].map(([t, d], k) => (
               <div className="card" key={t} data-reveal style={{ '--d': `${k * 0.07}s` }}><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>
             ))}
           </div>
@@ -107,8 +107,8 @@ export function LocalElection2027() {
             Your ward and your municipality or rural municipality decide many of the services you use every day. Knowing who is responsible for what helps you choose candidates and hold them to account after the election.
           </SectionHead>
           <div data-reveal>
-            <p>Our nonpartisan civic education explains how local government works and how residents can take part. It never tells you whom to vote for.</p>
-            <div className="btn-row"><Link className="btn btn--light" to="/local-government-nepal/">How local government works <Arrow /></Link><Link className="btn btn--ghost-light" to="/contact/?topic=civic">Ask about a community workshop</Link></div>
+            <p>Our free guides explain how local government works and how residents can take part. They never tell you whom to vote for.</p>
+            <div className="btn-row"><Link className="btn btn--light" to="/local-government-nepal/">How local government works <Arrow /></Link><Link className="btn btn--ghost-light" to="/elections/?tab=local">See 2022 results</Link></div>
           </div>
         </div>
       </section>
@@ -116,15 +116,15 @@ export function LocalElection2027() {
         <div className="container split" style={{ alignItems: 'start' }}>
           <SectionHead eyebrow="Questions" title="Nepal local election 2027: common questions" id="faq-title" />
           <Accordion items={[
-            { q: "When is Nepal's next local election?", a: 'No date has been fixed as of 12 December 2026. Current local terms end on 19 May 2027, and the Election Commission has proposed polling in the second week of May 2027. This page will be updated when the government announces the date.' },
+            { q: "When is Nepal's next local election?", a: 'No date has been fixed as of 29 December 2026. Current local terms end on 19 May 2027. The Election Commission has proposed April or May 2027, and the government is reported to be considering 28 April 2027. This page will be updated when the date is announced.' },
             { q: "What is elected in Nepal's local elections?", a: 'Voters in all 753 local governments elect a mayor and deputy mayor (metropolitan cities, sub-metropolitan cities and municipalities) or a chairperson and vice-chairperson (rural municipalities). Each of the 6,743 wards elects a ward chairperson and four ward members, two of whom must be women, including one Dalit woman.' },
             { q: 'Will the 2027 local and provincial elections be held together?', a: 'That is undecided. Some parties support holding them on the same day, while others say the Constitution and existing laws require separate elections.' },
-            { q: 'Does NiTi_LAB support any party in the 2027 elections?', a: 'No. NiTi_LAB does not endorse, fund or campaign for any party or candidate. Its candidate programmes and campaign services are open on equal terms to any lawful candidate, of any party or independent, who accepts its public code of conduct.' },
-            { q: 'How can a candidate prepare with NiTi_LAB?', a: 'Through candidate-preparation cohorts and campaign strategy support, under a public code of conduct. Register interest on the contact page and choose "Candidate-preparation cohort".' }
+            { q: 'Does NiTi_LAB work for a particular party?', a: 'No. NiTi_LAB is a private campaign company that works for candidates of any lawful party and for independents, one client per race, under its published rules.' },
+            { q: 'How can a candidate work with NiTi_LAB?', a: 'Request a proposal from the contact page. Tell us your municipality and post, and we will send a scope and fee, usually within two working days.' }
           ]} />
         </div>
       </section>
-      <CTA title="Preparing for 2027? Start early, start right." primary={{ to: '/contact/?topic=cohort', label: 'Register interest' }} secondary={{ to: '/elections/', label: 'Explore 2022 results' }} />
+      <CTA title="Standing in 2027? Start now." primary={{ to: '/contact/?topic=proposal&election=local-election-2084', label: 'Get a proposal' }} secondary={{ to: '/data/#preview', label: 'Free data preview' }} />
     </>
   )
 }
@@ -135,7 +135,7 @@ export function LocalElection2027Ne() {
       <PageHero eyebrow="व्याख्या · स्थानीय तह निर्वाचन २०८४" crumbs="Insights / नेपाली" photo="durbar"
         title="स्थानीय तह निर्वाचन २०८४: उम्मेदवार र मतदाताले जान्नुपर्ने कुरा"
         lede="सन् २०२७ मा नेपालका सबै ७५३ स्थानीय तहमा नयाँ नेतृत्व चुनिनेछ। यो जानकारीले निर्वाचन कहाँ पुगेको छ, के-के पदका लागि निर्वाचन हुन्छ, र नीति ल्याबले उम्मेदवार तथा मतदातालाई निष्पक्ष रूपमा कसरी सहयोग गर्छ भन्ने बताउँछ।">
-        <div className="hero-meta"><span className="chip">अद्यावधिक: १२ डिसेम्बर २०२६</span><span className="chip">मिति तोकिएको छैन</span><Link className="chip" to="/nepal-local-election-2027/" lang="en">Read in English →</Link></div>
+        <div className="hero-meta"><span className="chip">अद्यावधिक: २९ डिसेम्बर २०२६</span><span className="chip">मिति तोकिएको छैन</span><Link className="chip" to="/nepal-local-election-2027/" lang="en">Read in English →</Link></div>
         <Countdown ne />
       </PageHero>
       <section className="section" aria-labelledby="ne-when">
@@ -143,9 +143,9 @@ export function LocalElection2027Ne() {
           <SectionHead eyebrow="अहिलेको अवस्था" title="अर्को स्थानीय निर्वाचन कहिले हुन्छ?" id="ne-when" />
           <div data-reveal>
             <p className="lede" style={{ color: 'var(--ink)' }}>१३ मे २०२२ (२०७९ वैशाख ३०) मा निर्वाचित स्थानीय जनप्रतिनिधिहरूको कार्यकाल १९ मे २०२७ मा सकिन्छ। स्थानीय जनप्रतिनिधिको कार्यकाल पाँच वर्षको हुन्छ।</p>
-            <p>१२ डिसेम्बर २०२६ सम्म सरकारले मतदानको मिति घोषणा गरेको छैन। निर्वाचन आयोगले मार्च २०२७ को समयसीमा सम्भव नभएको बताउँदै हालको कार्यकाल सकिनुअघि मे २०२७ को दोस्रो हप्तामा निर्वाचन गर्न प्रस्ताव गरेको छ। आयोगले घोषणा र मतदानबीच कम्तीमा १२० दिन माग गरेको छ।</p>
+            <p>२९ डिसेम्बर २०२६ सम्म सरकारले मतदानको मिति घोषणा गरेको छैन। निर्वाचन आयोगले मार्च २०२७ को समयसीमा सम्भव नभएको बताउँदै हालको कार्यकाल सकिनुअघि अप्रिल वा मे २०२७ मा निर्वाचन गर्न प्रस्ताव गरेको छ। २४ डिसेम्बरमा सरकारले २८ अप्रिल २०२७ लाई सम्भावित मितिका रूपमा विचार गरिरहेको समाचार आएको थियो।</p>
             <p>स्थानीय र प्रदेश निर्वाचन एकै दिन गर्ने विषयमा दलहरू विभाजित छन्। कतिपय दल संयुक्त निर्वाचनको पक्षमा छन् भने अरूले संविधान र प्रचलित कानुनले छुट्टाछुट्टै निर्वाचन माग गर्ने बताउँछन्। अहिलेसम्म सहमति भएको छैन।</p>
-            <p className="small muted">स्रोत: <a href="https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible" target="_blank" rel="noopener noreferrer">द काठमाडौं पोस्ट, १२ डिसेम्बर २०२६</a></p>
+            <p className="small muted">स्रोत: <a href="https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible" target="_blank" rel="noopener noreferrer">द काठमाडौं पोस्ट, १२ डिसेम्बर २०२६</a>; <a href="https://english.onlinekhabar.com/govt-announce-local-election-date.html" target="_blank" rel="noopener noreferrer">अनलाइनखबर, २४ डिसेम्बर २०२६</a></p>
           </div>
         </div>
       </section>
@@ -162,10 +162,10 @@ export function LocalElection2027Ne() {
       </section>
       <section className="section" aria-labelledby="ne-cand">
         <div className="container split" style={{ alignItems: 'start' }}>
-          <SectionHead eyebrow="उम्मेदवारका लागि" title="स्थानीय पदका लागि उम्मेदवारी तयारी" id="ne-cand">हाम्रो सार्वजनिक आचारसंहिता स्वीकार गर्ने जुनसुकै दल वा स्वतन्त्र, कानुनसम्मत उम्मेदवारका लागि समान सर्तमा खुला।</SectionHead>
+          <SectionHead eyebrow="उम्मेदवारका लागि" title="स्थानीय पदका लागि उम्मेदवार हुनुहुन्छ?" id="ne-cand">हामी जुनसुकै कानुनसम्मत दल वा स्वतन्त्र उम्मेदवारका लागि अभियान सञ्चालन गर्छौं। एउटा पदमा एक जना ग्राहक मात्र।</SectionHead>
           <div className="grid" style={{ gap: '1rem' }}>
-            <div className="card" data-reveal><h3>उम्मेदवार तयारी समूह (कोहोर्ट)</h3><p style={{ margin: 0 }}>नेपालको निर्वाचन प्रणाली, नीतिका आधारभूत कुरा, सार्वजनिक सञ्चार, अभियान योजना, नैतिकता र निर्वाचन क्षेत्र विश्लेषण समेटिएका बहुहप्ते कार्यक्रम।</p></div>
-            <div className="card" data-reveal><h3>निर्वाचन अभियान रणनीति र कार्यान्वयन</h3><p style={{ margin: 0 }}>कानुनभित्र रहेर व्यावसायिक प्रतिस्पर्धा गर्न चाहनेका लागि पूर्ण वा आंशिक सहयोग। एउटा निर्वाचन क्षेत्रमा एक जना उम्मेदवारलाई मात्र सल्लाह दिइन्छ।</p></div>
+            <div className="card" data-reveal><h3>वडा र बुथस्तरको तथ्यांक</h3><p style={{ margin: 0 }}>तपाईंको वडा र पालिकाको २०७९ को नतिजा, मतान्तर र मतदानको विश्लेषण।</p></div>
+            <div className="card" data-reveal><h3>पूर्ण अभियान र भाषण तालिम</h3><p style={{ margin: 0 }}>रणनीति, ब्रान्ड, सामाजिक सञ्जाल, विज्ञापन, मिडिया कभरेज, घरदैलो योजना र भाषण तालिम, आचारसंहिताभित्र रहेर।</p></div>
             <div className="note note--red">हाम्रो सेवाले निर्वाचन परिणामको ग्यारेन्टी गर्छ भनेर हामी कहिल्यै दाबी गर्दैनौं।</div>
           </div>
         </div>
@@ -174,8 +174,8 @@ export function LocalElection2027Ne() {
         <div className="container split">
           <SectionHead eyebrow="मतदाताका लागि" title="तपाईंको स्थानीय मतको महत्त्व" id="ne-voter">तपाईंले दैनिक रूपमा प्रयोग गर्ने धेरै सेवाबारे वडा र पालिकाले निर्णय गर्छन्। कसको जिम्मेवारी के हो भन्ने थाहा पाउँदा उम्मेदवार छान्न र निर्वाचनपछि जवाफदेही बनाउन सजिलो हुन्छ।</SectionHead>
           <div data-reveal>
-            <p>हाम्रो निष्पक्ष नागरिक शिक्षाले स्थानीय सरकार कसरी चल्छ र बासिन्दाले कसरी सहभागिता जनाउन सक्छन् भन्ने बुझाउँछ। यसले कसलाई मत दिने भनेर कहिल्यै भन्दैन।</p>
-            <div className="btn-row"><Link className="btn btn--light" to="/contact/?topic=cohort">सम्पर्क गर्नुहोस् <Arrow /></Link></div>
+            <p>हाम्रा निःशुल्क जानकारीमूलक सामग्रीले स्थानीय सरकार कसरी चल्छ र बासिन्दाले कसरी सहभागिता जनाउन सक्छन् भन्ने बुझाउँछन्। तिनले कसलाई मत दिने भनेर कहिल्यै भन्दैनन्।</p>
+            <div className="btn-row"><Link className="btn btn--light" to="/contact/?topic=proposal&election=local-election-2084">अभियान प्रस्ताव माग्नुहोस् <Arrow /></Link></div>
           </div>
         </div>
       </section>

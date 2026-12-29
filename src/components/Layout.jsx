@@ -6,7 +6,7 @@ import { Logo, I } from './Icons'
 import CommandPalette from './CommandPalette'
 import { PageFeedback, NitiSpinner } from './Interactive'
 import { HelpWidget, WelcomePopup } from './Engage'
-import routes from '../routes.json'
+import { ROUTES as routes } from '../lib/routes'
 
 /** iOS-safe scroll lock: pins the page in place while the menu is open and restores the exact position after. */
 function useScrollLock(locked) {
@@ -62,7 +62,7 @@ function Header({ onSearch }) {
         <Link className="brand" to="/" aria-label="NiTi_LAB home">
           <Logo />
           <span className="brand-name">NITILAB</span>
-          <span className="brand-tag">Research · Strategy<br />Capacity building</span>
+          <span className="brand-tag">Campaigns · Data<br />Media · Training</span>
         </Link>
 
         <nav className="nav" aria-label="Main">
@@ -77,7 +77,7 @@ function Header({ onSearch }) {
           <button className="icon-btn" type="button" onClick={() => { setOpen(false); onSearch() }} aria-label="Search the site">
             {I.search}
           </button>
-          <Link className="btn btn--crimson btn--sm header-cta" to="/contact/">Contact</Link>
+          <Link className="btn btn--crimson btn--sm header-cta" to="/contact/?topic=proposal">Get a proposal</Link>
           <button className={`burger ${open ? 'is-open' : ''}`} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
@@ -99,7 +99,7 @@ function Header({ onSearch }) {
           </ul>
         </nav>
         <div className="drawer-foot">
-          <Link className="btn btn--crimson drawer-cta" to="/contact/">Contact us <span className="arrow">→</span></Link>
+          <Link className="btn btn--crimson drawer-cta" to="/contact/?topic=proposal">Get a proposal <span className="arrow">→</span></Link>
           <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>
         </div>
       </div>
@@ -139,26 +139,29 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" to="/"><Logo /><span className="brand-name">NITILAB</span></Link>
-            <p>An independent, nonpartisan research, strategy and capacity-building organisation for democratic participation and effective governance in Nepal.</p>
+            <p>Election campaign, media and data company. Strategy, social media, paid ads, voter data and training for every election in Nepal.</p>
             <div className="social">{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">{s.label}</a>)}</div>
           </div>
           <nav aria-labelledby="f-org">
-            <h2 id="f-org">Organisation</h2>
+            <h2 id="f-org">Company</h2>
             <ul>
-              <li><Link to="/about/">About</Link></li>
               <li><Link to="/services/">Services</Link></li>
-              <li><Link to="/who-we-serve/">Who we serve</Link></li>
-              <li><Link to="/insights/">Insights</Link></li>
-              <li><Link to="/elections/">Election data</Link></li>
+              <li><Link to="/campaigns/">Elections we cover</Link></li>
+              <li><Link to="/data/">Voter data</Link></li>
+              <li><Link to="/training/">Training</Link></li>
+              <li><Link to="/who-we-serve/">Who we work with</Link></li>
+              <li><Link to="/about/">About</Link></li>
             </ul>
           </nav>
           <nav aria-labelledby="f-trust">
-            <h2 id="f-trust">Accountability</h2>
+            <h2 id="f-trust">Resources</h2>
             <ul>
-              <li><Link to="/ethics/">Ethics &amp; compliance</Link></li>
-              <li><Link to="/transparency/">Public reporting</Link></li>
-              <li><Link to="/partner/">Partnerships &amp; funding</Link></li>
-              <li><Link to="/ethics/#concerns">Raise a concern</Link></li>
+              <li><Link to="/elections/">Results explorer</Link></li>
+              <li><Link to="/nepal-local-election-2027/">Local elections 2084 guide</Link></li>
+              <li><Link to="/insights/">Insights</Link></li>
+              <li><Link to="/ethics/">Ethics and compliance</Link></li>
+              <li><Link to="/transparency/">Client charter</Link></li>
+              <li><Link to="/partner/">Partner with us</Link></li>
               <li><Link to="/credits/">Photo credits</Link></li>
             </ul>
           </nav>
@@ -174,7 +177,7 @@ function Footer() {
         </div>
         <div className="footer-legal">
           <p>© {new Date().getFullYear()} NiTi_LAB (Niti Lab Pvt. Ltd.). All rights reserved.</p>
-          <p>NiTi_LAB does not endorse any political party or candidate. <Link to="/ethics/#nonpartisan">Our nonpartisan policy</Link>.</p>
+          <p>We work with any lawful party or independent, one client per race. <Link to="/ethics/">Our rules</Link>.</p>
         </div>
       </div>
     </footer>
