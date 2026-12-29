@@ -38,7 +38,7 @@ export function TopicPage() {
         <div className="container">
           <Link className="topic-back" to="/policy/">← All policy topics</Link>
           <h1 id="topic-title"><span className="topic-bar" aria-hidden="true" />{t.title}</h1>
-          <p className="topic-ne" lang="ne">{t.ne}</p>
+          <p className="topic-ne"><span lang="ne">{t.ne}</span>{t.formal ? <span className="topic-formal"> · Formal term: {t.formal}</span> : null}</p>
         </div>
       </section>
       <article className="section section--tight topic-article">
@@ -93,7 +93,7 @@ export function TopicPage() {
       <section className="section" aria-labelledby="other-topics">
         <div className="container">
           <SectionHead eyebrow="Policy topics" title="Explore another topic" id="other-topics" />
-          <div className="topic-mini">{others.map((o) => <Link key={o.slug} to={`/policy/${o.slug}/`}><Cover color={o.color} ne={o.ne} label={o.title} size="sm" /></Link>)}</div>
+          <div className="topic-mini">{others.map((o) => <Link key={o.slug} to={`/policy/${o.slug}/`} aria-label={o.title}><Cover color={o.color} ne={o.ne} label={o.title} size="sm" /></Link>)}</div>
         </div>
       </section>
     </>

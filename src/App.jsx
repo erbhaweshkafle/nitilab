@@ -21,6 +21,7 @@ import { ArticlesIndex, ArticlePage } from './pages/Articles'
 import Videos from './pages/Videos'
 import { QuizHub, QuizPage } from './pages/Quizzes'
 import Leaders from './pages/Leaders'
+import { AboutPlatform, Standards, Methodology, Corrections } from './pages/Trust'
 
 const Elections = lazy(() => import('./pages/Elections'))
 
@@ -49,7 +50,11 @@ export default function App() {
     <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
+          <Route path="about" element={<AboutPlatform />} />
+          <Route path="standards" element={<Standards />} />
+          <Route path="methodology" element={<Methodology />} />
+          <Route path="corrections" element={<Corrections />} />
+          <Route path="leaders/about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="who-we-serve" element={<WhoWeServe />} />
           <Route path="campaigns" element={<CampaignsHub />} />

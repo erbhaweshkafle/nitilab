@@ -3,9 +3,14 @@ export const NAV = [
   { to: '/insights/', label: 'Articles' },
   { to: '/videos/', label: 'Videos' },
   { to: '/quiz/', label: 'Quizzes' },
-  { to: '/lab/', label: 'Tools' },
-  { to: '/elections/', label: 'Results' },
-  { to: '/about/', label: 'About' }
+  { to: '/lab/', label: 'Civic tools' },
+  { to: '/elections/', label: 'Elections' }
+]
+export const UTILITY = [
+  { to: '/about/', label: 'About us' },
+  { to: '/standards/', label: 'Editorial standards' },
+  { to: '/methodology/', label: 'Sources and methodology' },
+  { to: '/corrections/', label: 'Corrections' }
 ]
 export const CONTACT = {
   email: 'nitilab@nitilabnepal.com',

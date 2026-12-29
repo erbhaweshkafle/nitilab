@@ -4,9 +4,12 @@ date: 2026-12-26
 category: Video
 topic: public-money
 summary: "A short animation shows how the same local budget can be scattered across small projects or planned for real impact. What to look for in your own palika's plan."
-author: NiTi_LAB
-color: "#0f7a4d"
+author: NiTi_LAB Editorial Desk
 video: 0mAyoUV5_ok
+updated: 2026-12-26
+sources:
+  - label: "International IDEA: Same budget, two stories"
+    url: "https://www.idea.int/news/same-budget-two-stories-how-local-governments-nepal-can-invest-and-impact-their-communities"
 ---
 
 Every year your local government decides how to spend its budget. Spread thinly, the money becomes dozens of small, unfinished projects. Planned well, it can change daily life.

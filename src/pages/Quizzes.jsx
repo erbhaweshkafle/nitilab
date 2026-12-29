@@ -11,7 +11,7 @@ export function QuizHub() {
         <div className="container">
           <span className="eyebrow">Quizzes · प्रश्नोत्तर</span>
           <h1 id="quiz-title">How well do you know your democracy?</h1>
-          <p className="lede">Short quizzes with an explanation after every answer. Challenge your family and friends.</p>
+          <p className="lede">Short quizzes with an explanation and the relevant law after every answer, so you learn something even when you get it wrong.</p>
         </div>
       </section>
       <section className="section section--tight" aria-label="All quizzes">
@@ -34,7 +34,7 @@ export function QuizPage() {
         <div className="container">
           <Link className="topic-back" to="/quiz/">← All quizzes</Link>
           <h1 id="qz-title"><span className="topic-bar" aria-hidden="true" />{q.title}</h1>
-          <p className="topic-ne">{q.questions.length} questions · {q.blurb}</p>
+          <p className="topic-ne">{q.level || 'Beginner'} · {q.questions.length} questions · {q.blurb}</p>
         </div>
       </section>
       <section className="section section--tight" aria-label="Quiz">

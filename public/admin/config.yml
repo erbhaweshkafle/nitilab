@@ -31,7 +31,8 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { name: category, label: Category, widget: select, options: [Explainer, Guide, Data story, Video, Opinion, News] }
+      - { name: updated, label: Last updated, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false, hint: 'Change this whenever you update facts in the article.' }
+      - { name: category, label: Type, widget: select, options: [News, Explainer, Analysis, Fact check, Data story, Guide, Video, Opinion], hint: 'News = what happened. Explainer = what it means. Analysis = why it matters. Fact check = is a claim true. Never mix them.' }
       - name: topic
         label: Policy topic
         widget: select
@@ -39,15 +40,31 @@ collections:
         options:
                   - { label: Local government, value: local-government }
                   - { label: Elections and voting, value: elections-and-voting }
-                  - { label: Federalism, value: federalism }
-                  - { label: Public money, value: public-money }
+                  - { label: Federal, provincial and local government, value: federalism }
+                  - { label: Government income and spending, value: public-money }
                   - { label: Transparency, value: transparency }
                   - { label: Social media and democracy, value: social-media-and-democracy }
                   - { label: Youth and participation, value: youth-and-participation }
                   - { label: Inclusion, value: inclusion }
       - { name: summary, label: Summary (one or two sentences), widget: text }
-      - { name: author, label: Author, widget: string, default: NiTi_LAB }
-      - { name: color, label: Cover colour, widget: color, default: '#1d4ed8', required: false }
+      - { name: author, label: Author or desk, widget: string, default: NiTi_LAB Editorial Desk }
+      - name: sources
+        label: Sources (shown at the end of the article)
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: Source name, widget: string, hint: 'e.g. Constitution of Nepal, Article 84' }
+          - { name: url, label: Link to the original document, widget: string, required: false }
+      - { name: disclosure, label: Disclosure (if we have worked for anyone in this story), widget: text, required: false }
+      - name: corrections
+        label: Corrections
+        widget: list
+        required: false
+        summary: '{{fields.date}} · {{fields.note}}'
+        fields:
+          - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+          - { name: note, label: What was wrong and what we changed, widget: text }
       - { name: cover, label: Cover image (optional), widget: image, required: false }
       - { name: video, label: YouTube link or ID (optional), widget: string, required: false, hint: 'Shown at the top of the article. You can also paste a YouTube link on its own line in the body.' }
       - { name: draft, label: Draft (hide from the site), widget: boolean, default: false, required: false }
@@ -70,7 +87,8 @@ collections:
               - { name: slug, label: Web address, widget: string, hint: 'The page lives at /policy/<this>/' }
               - { name: title, label: Title, widget: string }
               - { name: ne, label: Title in Nepali, widget: string }
-              - { name: color, label: Colour, widget: color }
+              - { name: formal, label: Formal term (optional), widget: string, required: false, hint: 'e.g. Federalism, when the title uses plain language' }
+              - { name: color, label: Colour, widget: select, options: [{ label: Blue, value: '#1d4ed8' }, { label: Red, value: '#dc2626' }, { label: Navy, value: '#14243a' }, { label: Green, value: '#188568' }] }
               - { name: summary, label: Summary, widget: text }
               - name: facts
                 label: Key facts
@@ -128,8 +146,8 @@ collections:
                 options:
                   - { label: Local government, value: local-government }
                   - { label: Elections and voting, value: elections-and-voting }
-                  - { label: Federalism, value: federalism }
-                  - { label: Public money, value: public-money }
+                  - { label: Federal, provincial and local government, value: federalism }
+                  - { label: Government income and spending, value: public-money }
                   - { label: Transparency, value: transparency }
                   - { label: Social media and democracy, value: social-media-and-democracy }
                   - { label: Youth and participation, value: youth-and-participation }
@@ -148,7 +166,8 @@ collections:
               - { name: slug, label: Web address, widget: string, hint: 'The quiz lives at /quiz/<this>/' }
               - { name: title, label: Title, widget: string }
               - { name: blurb, label: One line, widget: string }
-              - { name: color, label: Colour, widget: color }
+              - { name: level, label: Difficulty, widget: select, options: [Beginner, Intermediate, Advanced], default: Beginner }
+              - { name: color, label: Colour, widget: select, options: [{ label: Blue, value: '#1d4ed8' }, { label: Red, value: '#dc2626' }, { label: Navy, value: '#14243a' }, { label: Green, value: '#188568' }] }
               - name: topic
                 label: Policy topic
                 widget: select
@@ -156,8 +175,8 @@ collections:
                 options:
                   - { label: Local government, value: local-government }
                   - { label: Elections and voting, value: elections-and-voting }
-                  - { label: Federalism, value: federalism }
-                  - { label: Public money, value: public-money }
+                  - { label: Federal, provincial and local government, value: federalism }
+                  - { label: Government income and spending, value: public-money }
                   - { label: Transparency, value: transparency }
                   - { label: Social media and democracy, value: social-media-and-democracy }
                   - { label: Youth and participation, value: youth-and-participation }
@@ -174,6 +193,7 @@ collections:
                     field: { name: option, label: Option, widget: string }
                   - { name: a, label: Number of the correct option (0 = first, 1 = second…), widget: number, value_type: int, min: 0, max: 5 }
                   - { name: e, label: Explanation shown after answering, widget: text }
+                  - { name: r, label: Law or source reference (optional), widget: string, required: false, hint: 'e.g. Constitution of Nepal, Article 86' }
 
   - name: elections
     label: For leaders · Elections we cover
@@ -383,3 +403,66 @@ collections:
               - { name: v, label: Number, widget: number, value_type: int }
               - { name: suffix, label: Suffix (e.g. %), widget: string, required: false }
               - { name: source, label: Source, widget: string }
+          - name: social
+            label: Social media
+            widget: object
+            fields:
+              - { name: facebook, label: Facebook page link, widget: string }
+              - { name: instagram, label: Instagram profile link, widget: string }
+              - { name: instagramHandle, label: Instagram username (without @), widget: string }
+              - { name: instagramFeed, label: Instagram automatic feed URL (Behold JSON feed), widget: string, required: false, hint: 'Optional. Create a free JSON feed at behold.so, paste its feed URL here, and the latest 6 posts appear automatically.' }
+              - name: instagramPosts
+                label: Instagram posts to show (used when there is no automatic feed)
+                widget: list
+                required: false
+                max: 6
+                summary: '{{fields.url}}'
+                fields:
+                  - { name: url, label: Post link, widget: string }
+                  - { name: image, label: Image (optional; without it the official embed is used), widget: image, required: false }
+                  - { name: caption, label: Short description (for screen readers), widget: string, required: false }
+              - name: facebookPosts
+                label: Facebook posts to pin (optional; otherwise the page's latest posts show automatically)
+                widget: list
+                required: false
+                max: 6
+                summary: '{{fields.url}}'
+                fields:
+                  - { name: url, label: Post link, widget: string }
+              - { name: youtube, label: YouTube channel link, widget: string }
+              - { name: youtubeChannelId, label: YouTube channel ID (starts with UC), widget: string, hint: 'Used to play the latest uploads, newest first.' }
+              - { name: linkedin, label: LinkedIn page link, widget: string }
+      - name: corrections
+        label: Corrections log (pages other than articles)
+        file: src/content/corrections.json
+        format: json
+        fields:
+          - name: items
+            label: Corrections
+            widget: list
+            required: false
+            summary: '{{fields.date}} · {{fields.page}}'
+            fields:
+              - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { name: page, label: Page or dataset, widget: string }
+              - { name: link, label: Link on this site (e.g. /policy/federalism/), widget: string, required: false }
+              - { name: note, label: What was wrong and what we changed, widget: text }
+      - name: datasets
+        label: Datasets (methodology page)
+        file: src/content/datasets.json
+        format: json
+        fields:
+          - name: items
+            label: Datasets
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: id, label: ID (do not change), widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: election, label: Election, widget: string }
+              - { name: coverage, label: Coverage, widget: text }
+              - { name: source, label: Primary source, widget: string }
+              - { name: url, label: Source link, widget: string }
+              - { name: fields, label: Fields, widget: text }
+              - { name: gaps, label: Known gaps, widget: text }
+              - { name: compiled, label: Dataset compiled, widget: string }

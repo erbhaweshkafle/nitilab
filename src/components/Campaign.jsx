@@ -4,6 +4,7 @@ import { ELECTIONS, SERVICES, PACKAGES, CALENDAR, WORK, campaignPath, proposalLi
 import { Arrow } from './Icons'
 import { PartyChip, Seg } from './UI'
 import { PlaceSearch, usePlaceData, NitiSpinner } from './Interactive'
+import { SourceBox } from './Editorial'
 import { party } from '../lib/parties'
 import { fmt } from '../lib/hooks'
 
@@ -222,16 +223,17 @@ export function WorkShowcase() {
    ───────────────────────────────────────────────────────────── */
 const pct = (m, t) => (t ? (m / t) * 100 : null)
 
-export function MarginFinder({ limit = 10 }) {
+export function MarginFinder({ limit = 10, showSource = true }) {
   const [data, load] = usePlaceData()
   useEffect(() => { load() }, [])
   const [set, setSet] = useState('fed')
   const [prov, setProv] = useState('All')
+  const [open, setOpen] = useState(null)
   const rows = useMemo(() => {
     if (!data) return []
     const base = set === 'fed'
-      ? data.fed2026.rows.map((r) => ({ id: r.c, name: r.c, where: `${r.d}, ${r.r}`, r: r.r, p: r.p, who: r.w, m: r.m, t: r.t }))
-      : data.local2022.rows.map((r) => ({ id: r.l + r.d, name: r.l, where: `${r.k}, ${r.d}`, r: r.r, p: r.c.p, who: r.c.n, m: r.c.m, t: r.c.t }))
+      ? data.fed2026.rows.map((r) => ({ id: r.c, name: r.c, where: `${r.d}, ${r.r}`, r: r.r, p: r.p, who: r.w, m: r.m, t: r.t, v: r.v, ru: r.ru, post: 'House of Representatives seat (first past the post)', el: 'House of Representatives election, March 2026', to: '/elections/' }))
+      : data.local2022.rows.map((r) => ({ id: r.l + r.d, name: r.l, where: `${r.k}, ${r.d}`, r: r.r, p: r.c.p, who: r.c.n, m: r.c.m, t: r.c.t, v: r.c.v, post: r.k.includes('Rural') ? 'Chair of the rural municipality' : 'Mayor', el: 'Local elections, May 2022', to: `/elections/?tab=local&q=${encodeURIComponent(r.l)}` }))
     return base.filter((r) => r.t > 0 && r.m != null).map((r) => ({ ...r, pc: pct(r.m, r.t) }))
   }, [data, set])
   const provinces = useMemo(() => ['All', ...Array.from(new Set(rows.map((r) => r.r))).sort()], [rows])
@@ -249,15 +251,30 @@ export function MarginFinder({ limit = 10 }) {
       <p className="margins-sum"><b>{fmt(close)}</b> of {fmt(shown.length)} {set === 'fed' ? 'constituencies' : 'local governments'}{prov !== 'All' ? ` in ${prov}` : ''} were decided by less than 5% of the vote.</p>
       <ol className="margin-list">
         {shown.slice(0, limit).map((r, i) => (
-          <li key={r.id}>
-            <span className="mrank">{i + 1}</span>
-            <div className="mname"><b>{r.name}</b><span>{r.where}</span></div>
-            <div className="mwho"><PartyChip code={r.p} label={party(r.p).short} /><span>{r.who}</span></div>
-            <div className="mbar"><span>{fmt(r.m)} votes</span><i style={{ '--w': `${Math.max(3, 100 - r.pc * 10)}%` }} /><b>{r.pc.toFixed(2)}%</b></div>
+          <li key={r.id} className={open === r.id ? 'is-open' : ''}>
+            <button type="button" className="mrow" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)}>
+              <span className="mrank">{i + 1}</span>
+              <span className="mname"><b>{r.name}</b><span>{r.where}</span></span>
+              <span className="mwho"><PartyChip code={r.p} label={party(r.p).short} /><span>{r.who}</span></span>
+              <span className="mbar"><span>{fmt(r.m)} votes</span><i style={{ '--w': `${Math.max(3, 100 - r.pc * 10)}%` }} /><b>{r.pc.toFixed(2)}%</b></span>
+              <span className="mchev" aria-hidden="true">▾</span>
+            </button>
+            {open === r.id && (
+              <dl className="mdetail">
+                <div><dt>Election</dt><dd>{r.el}</dd></div>
+                <div><dt>Post</dt><dd>{r.post}</dd></div>
+                <div><dt>Winner</dt><dd>{r.who} ({party(r.p).name || party(r.p).short}){r.v ? `: ${fmt(r.v)} votes, ${((r.v / r.t) * 100).toFixed(1)}%` : ''}</dd></div>
+                <div><dt>Runner-up</dt><dd>{r.ru ? `${r.ru.n} (${party(r.ru.p) === party('__none') ? r.ru.pl || 'Other' : party(r.ru.p).name})${r.v ? `: ${fmt(r.v - r.m)} votes` : ''}` : r.v ? `${fmt(r.v - r.m)} votes (name not in our dataset)` : 'Not available'}</dd></div>
+                <div><dt>Margin</dt><dd>{fmt(r.m)} votes, {r.pc.toFixed(2)}% of votes cast for the post</dd></div>
+                <div><dt>Votes cast for the post</dt><dd>{fmt(r.t)}</dd></div>
+                <div><dt>Invalid and blank votes</dt><dd>Not available in our dataset</dd></div>
+                <div><dt>Source</dt><dd><a href="https://election.gov.np/" target="_blank" rel="noopener noreferrer">Election Commission of Nepal</a> · <Link to={r.to}>Open in the results explorer</Link></dd></div>
+              </dl>
+            )}
           </li>
         ))}
       </ol>
-      <p className="small muted" style={{ margin: 0 }}>Margin between the winner and the runner-up, as a share of votes cast for that post. Source: Election Commission of Nepal results.</p>
+      {showSource && <ResultsSourceBox />}
     </div>
   )
 }
@@ -310,5 +327,13 @@ export function DataBriefBuilder() {
         </div>
       )}
     </div>
+  )
+}
+
+function ResultsSourceBox() {
+  return (
+    <SourceBox compact source="Election Commission of Nepal, official results" url="https://election.gov.np/"
+      covers="House of Representatives, March 2026 (165 first-past-the-post seats); local elections, May 2022 (mayors and chairs)" compiled="December 2026"
+      method="Margin is the winner's votes minus the runner-up's, as a share of all votes cast for that seat or post. Tap any row to see the numbers behind it." />
   )
 }

@@ -4,8 +4,15 @@ date: 2026-12-29
 category: Explainer
 topic: local-government
 summary: "Local terms end on 19 May 2027, but the government has not fixed a polling date yet. Here is where things stand."
-author: NiTi_LAB
-color: "#182638"
+author: NiTi_LAB Editorial Desk
+updated: 2026-12-29
+sources:
+  - label: "Kathmandu Post: Nepal has two major elections next year (22 November 2026)"
+    url: "https://kathmandupost.com/politics/2026/11/22/nepal-has-two-major-elections-next-year-search-on-for-ways-to-hold-them-together"
+  - label: "Election Commission of Nepal"
+    url: "https://election.gov.np/"
+  - label: "Springer: Local government in Nepal (country chapter)"
+    url: "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"
 ---
 
 Nepal's next local elections will choose leaders for all **753 local governments and 6,743 wards**. Here is what we know as of 29 December 2026.

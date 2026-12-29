@@ -4,8 +4,13 @@ date: 2026-12-27
 category: Guide
 topic: transparency
 summary: "Good candidates answer with a place, a number and a date. Use these questions at the door, at a town hall or in the comments."
-author: NiTi_LAB
-color: "#7c3aed"
+author: NiTi_LAB Editorial Desk
+updated: 2026-12-27
+sources:
+  - label: "Springer: Local government in Nepal (country chapter)"
+    url: "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"
+  - label: "National Information Commission (Right to Information)"
+    url: "https://nic.gov.np/"
 ---
 
 Campaign promises are easy. Specific answers are not. These questions help you tell the difference.

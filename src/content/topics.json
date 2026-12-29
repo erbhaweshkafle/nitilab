@@ -2,27 +2,63 @@
   "items": [
     {
       "slug": "local-government",
-      "title": "Local government",
+      "title": "Your local government",
       "ne": "स्थानीय सरकार",
       "color": "#1d4ed8",
       "summary": "Your ward and your palika decide on drinking water, local roads, basic schools and health posts. Here is how they work and how to have a say.",
       "facts": [
-        { "k": "Local governments", "v": "753" },
-        { "k": "Wards", "v": "6,743" },
-        { "k": "People elected per ward", "v": "5" },
-        { "k": "Term", "v": "5 years" }
+        {
+          "k": "Local governments",
+          "v": "753"
+        },
+        {
+          "k": "Wards",
+          "v": "6,743"
+        },
+        {
+          "k": "People elected per ward",
+          "v": "5"
+        },
+        {
+          "k": "Term",
+          "v": "5 years"
+        }
       ],
       "sections": [
-        { "h": "What local governments are", "p": "Nepal has 753 local governments: 6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities and 460 rural municipalities. Each is split into wards, 6,743 in total. Every ward elects a ward chair and four members, and each local government elects a head (mayor or chair) and a deputy." },
-        { "h": "What they decide", "p": "The Constitution gives local governments their own list of responsibilities. It includes basic and secondary education, basic health and sanitation, local roads, drinking water, agriculture, local markets and disaster management. That is why the ward office matters so much in daily life: many of the services you use are planned and paid for there." },
-        { "h": "How to have a say", "p": "Ward offices hold settlement-level planning meetings before the annual budget, and local assemblies pass the budget each year. You can attend public hearings, ask for the approved budget and plan, request information under the Right to Information Act, and raise complaints with your ward office." }
+        {
+          "h": "What local governments are",
+          "p": "Nepal has 753 local governments: 6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities and 460 rural municipalities. Each is split into wards, 6,743 in total. Every ward elects a ward chair and four members, and each local government elects a head (mayor or chair) and a deputy."
+        },
+        {
+          "h": "What they decide",
+          "p": "The Constitution gives local governments their own list of responsibilities. It includes basic and secondary education, basic health and sanitation, local roads, drinking water, agriculture, local markets and disaster management. That is why the ward office matters so much in daily life: many of the services you use are planned and paid for there."
+        },
+        {
+          "h": "How to have a say",
+          "p": "Ward offices hold settlement-level planning meetings before the annual budget, and local assemblies pass the budget each year. You can attend public hearings, ask for the approved budget and plan, request information under the Right to Information Act, and raise complaints with your ward office."
+        }
       ],
-      "questions": ["Which three projects in our ward get the most money this year?", "When is the next public hearing, and where are its minutes published?", "How long should a recommendation letter from the ward office take?"],
+      "questions": [
+        "Which three projects in our ward get the most money this year?",
+        "When is the next public hearing, and where are its minutes published?",
+        "How long should a recommendation letter from the ward office take?"
+      ],
       "sources": [
-        { "label": "Constitution of Nepal (2015), Schedule 8: powers of local level", "url": "https://lawcommission.gov.np/" },
-        { "label": "Springer: Local government in Nepal (country chapter)", "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12" }
+        {
+          "label": "Constitution of Nepal (2015), Schedule 8: powers of local level",
+          "url": "https://lawcommission.gov.np/"
+        },
+        {
+          "label": "Springer: Local government in Nepal (country chapter)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"
+        }
       ],
-      "related": { "guide": "/local-government-nepal/", "quiz": "local-government", "tool": "/lab/report-card/" }
+      "related": {
+        "guide": "/local-government-nepal/",
+        "quiz": "local-government",
+        "tool": "/lab/report-card/"
+      },
+      "formal": "Local government"
     },
     {
       "slug": "elections-and-voting",
@@ -31,156 +67,368 @@
       "color": "#dc2626",
       "summary": "Who can vote, how to check your name on the voter roll, and how a vote becomes a seat under Nepal's mixed system.",
       "facts": [
-        { "k": "Registered voters (2026)", "v": "18,903,689" },
-        { "k": "Voting age", "v": "18" },
-        { "k": "House seats", "v": "275" },
-        { "k": "Directly elected House seats", "v": "165" }
+        {
+          "k": "Registered voters (2026)",
+          "v": "18,903,689"
+        },
+        {
+          "k": "Voting age",
+          "v": "18"
+        },
+        {
+          "k": "House seats",
+          "v": "275"
+        },
+        {
+          "k": "Directly elected House seats",
+          "v": "165"
+        }
       ],
       "sections": [
-        { "h": "Who can vote", "p": "Any Nepali citizen aged 18 or over whose name is on the voter roll can vote. You register with the Election Commission, including a biometric step at your election office. Before each election the Commission publishes the roll, and you can search it online to confirm your name and polling station." },
-        { "h": "How a vote becomes a seat", "p": "For the House of Representatives you cast two ballots. One elects a candidate in your constituency by first-past-the-post (165 seats). The other is for a party, and the 110 proportional seats are shared according to each party's national vote. Provincial assemblies use the same mixed system. Local elections are first-past-the-post only." },
-        { "h": "Rules that protect your vote", "p": "During the election period the Election Commission's Code of Conduct applies. It bans false or divisive content and fake accounts, counts online ad spending as election expense, and sets a silence period before polling day when campaigning, including on social media, must stop." }
+        {
+          "h": "Who can vote",
+          "p": "Any Nepali citizen aged 18 or over whose name is on the voter roll can vote. You register with the Election Commission, including a biometric step at your election office. Before each election the Commission publishes the roll, and you can search it online to confirm your name and polling station."
+        },
+        {
+          "h": "How a vote becomes a seat",
+          "p": "For the House of Representatives you cast two ballots. One elects a candidate in your constituency by first-past-the-post (165 seats). The other is for a party, and the 110 proportional seats are shared according to each party's national vote. Provincial assemblies use the same mixed system. Local elections are first-past-the-post only."
+        },
+        {
+          "h": "Rules that protect your vote",
+          "p": "During the election period the Election Commission's Code of Conduct applies. It bans false or divisive content and fake accounts, counts online ad spending as election expense, and sets a silence period before polling day when campaigning, including on social media, must stop."
+        }
       ],
-      "questions": ["Is my name on the voter roll, and where is my polling station?", "Which posts will I vote for on polling day?", "Where can I report a breach of the Code of Conduct?"],
+      "questions": [
+        "Is my name on the voter roll, and where is my polling station?",
+        "Which posts will I vote for on polling day?",
+        "Where can I report a breach of the Code of Conduct?"
+      ],
       "sources": [
-        { "label": "IFES Election Snapshot: Nepal 2026 general elections", "url": "https://www.ifes.org/tools-resources/election-snapshots/elections-nepal-2026-general-elections" },
-        { "label": "Election Commission of Nepal", "url": "https://election.gov.np/" },
-        { "label": "Onlinekhabar: New regulation in the Election Code of Conduct", "url": "https://english.onlinekhabar.com/new-regulation-incorporated-into-the-election-code-of-conduct.html" }
+        {
+          "label": "IFES Election Snapshot: Nepal 2026 general elections",
+          "url": "https://www.ifes.org/tools-resources/election-snapshots/elections-nepal-2026-general-elections"
+        },
+        {
+          "label": "Election Commission of Nepal",
+          "url": "https://election.gov.np/"
+        },
+        {
+          "label": "Onlinekhabar: New regulation in the Election Code of Conduct",
+          "url": "https://english.onlinekhabar.com/new-regulation-incorporated-into-the-election-code-of-conduct.html"
+        }
       ],
-      "related": { "guide": "/electoral-system-nepal/", "quiz": "elections", "tool": "/lab/vote-count/" }
+      "related": {
+        "guide": "/electoral-system-nepal/",
+        "quiz": "elections",
+        "tool": "/lab/vote-count/"
+      }
     },
     {
       "slug": "federalism",
-      "title": "Federalism",
+      "title": "Federal, provincial and local government",
       "ne": "सङ्घीयता",
-      "color": "#182638",
+      "color": "#14243a",
       "summary": "Since 2015 Nepal has three levels of government: federal, provincial and local. Who does what, and why it matters for services.",
       "facts": [
-        { "k": "Levels of government", "v": "3" },
-        { "k": "Provinces", "v": "7" },
-        { "k": "Provincial assembly members", "v": "550" },
-        { "k": "Constitution adopted", "v": "2015" }
+        {
+          "k": "Levels of government",
+          "v": "3"
+        },
+        {
+          "k": "Provinces",
+          "v": "7"
+        },
+        {
+          "k": "Provincial assembly members",
+          "v": "550"
+        },
+        {
+          "k": "Constitution adopted",
+          "v": "2015"
+        }
       ],
       "sections": [
-        { "h": "Three levels, each elected", "p": "The 2015 Constitution made Nepal a federal democratic republic with three levels of government. The federal parliament has a House of Representatives (275 members) and a National Assembly (59 members). Each of the seven provinces has its own assembly and government, and there are 753 local governments." },
-        { "h": "Who does what", "p": "The Constitution lists the powers of each level in separate schedules, plus shared (concurrent) powers. Defence, foreign affairs and the currency are federal. Provinces have their own list, including provincial police and provincial-level development. Local governments handle many everyday services, from basic schools to drinking water." },
-        { "h": "Money follows responsibility", "p": "Provinces and local governments raise some revenue themselves and receive grants from the federal government: equalisation, conditional, special and matching grants. How well that money is planned and spent is one of the biggest tests of federalism." }
+        {
+          "h": "Three levels, each elected",
+          "p": "The 2015 Constitution made Nepal a federal democratic republic with three levels of government. The federal parliament has a House of Representatives (275 members) and a National Assembly (59 members). Each of the seven provinces has its own assembly and government, and there are 753 local governments."
+        },
+        {
+          "h": "Who does what",
+          "p": "The Constitution lists the powers of each level in separate schedules, plus shared (concurrent) powers. Defence, foreign affairs and the currency are federal. Provinces have their own list, including provincial police and provincial-level development. Local governments handle many everyday services, from basic schools to drinking water."
+        },
+        {
+          "h": "Money follows responsibility",
+          "p": "Provinces and local governments raise some revenue themselves and receive grants from the federal government: equalisation, conditional, special and matching grants. How well that money is planned and spent is one of the biggest tests of federalism."
+        }
       ],
-      "questions": ["Which level of government is responsible for this problem?", "How much did our local government receive in grants this year?", "What has our province delivered in its current term?"],
+      "questions": [
+        "Which level of government is responsible for this problem?",
+        "How much did our local government receive in grants this year?",
+        "What has our province delivered in its current term?"
+      ],
       "sources": [
-        { "label": "Springer: Local government in Nepal (country chapter)", "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12" },
-        { "label": "Kathmandu Post: Nepal has two major elections next year", "url": "https://kathmandupost.com/politics/2026/11/22/nepal-has-two-major-elections-next-year-search-on-for-ways-to-hold-them-together" }
+        {
+          "label": "Springer: Local government in Nepal (country chapter)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"
+        },
+        {
+          "label": "Kathmandu Post: Nepal has two major elections next year",
+          "url": "https://kathmandupost.com/politics/2026/11/22/nepal-has-two-major-elections-next-year-search-on-for-ways-to-hold-them-together"
+        }
       ],
-      "related": { "guide": "/local-government-nepal/", "quiz": "constitution", "tool": "/?tool=find#tools" }
+      "related": {
+        "guide": "/local-government-nepal/",
+        "quiz": "constitution",
+        "tool": "/?tool=find#tools"
+      },
+      "formal": "Federalism"
     },
     {
       "slug": "public-money",
-      "title": "Budgets and public money",
+      "title": "Government income and spending",
       "ne": "बजेट र सार्वजनिक खर्च",
-      "color": "#0f7a4d",
+      "color": "#188568",
       "summary": "How budgets are made at every level, when they are presented, and what citizens can check.",
       "facts": [
-        { "k": "Fiscal year starts", "v": "Shrawan 1 (mid-July)" },
-        { "k": "Federal budget presented", "v": "Jestha 15" },
-        { "k": "Types of federal grant", "v": "4" }
+        {
+          "k": "Fiscal year starts",
+          "v": "Shrawan 1 (mid-July)"
+        },
+        {
+          "k": "Federal budget presented",
+          "v": "Jestha 15"
+        },
+        {
+          "k": "Types of federal grant",
+          "v": "4"
+        }
       ],
       "sections": [
-        { "h": "The budget calendar", "p": "Nepal's fiscal year starts on Shrawan 1, in mid-July. The Constitution requires the federal budget to be presented on Jestha 15 each year. Provincial and local governments prepare their own budgets, which must be passed by their assemblies before the new fiscal year begins." },
-        { "h": "Where the money comes from", "p": "Local governments raise some revenue themselves, such as local taxes and fees, and receive federal and provincial grants. The four federal grant types are fiscal equalisation, conditional, special and matching grants." },
-        { "h": "What you can check", "p": "Approved budgets and plans are public documents. Ask your ward office or municipality for them, look for the projects listed for your ward, and compare promises with what is actually built. Public hearings and social audits are the moments to ask questions in person." }
+        {
+          "h": "The budget calendar",
+          "p": "Nepal's fiscal year starts on Shrawan 1, in mid-July. The Constitution requires the federal budget to be presented on Jestha 15 each year. Provincial and local governments prepare their own budgets, which must be passed by their assemblies before the new fiscal year begins."
+        },
+        {
+          "h": "Where the money comes from",
+          "p": "Local governments raise some revenue themselves, such as local taxes and fees, and receive federal and provincial grants. The four federal grant types are fiscal equalisation, conditional, special and matching grants."
+        },
+        {
+          "h": "What you can check",
+          "p": "Approved budgets and plans are public documents. Ask your ward office or municipality for them, look for the projects listed for your ward, and compare promises with what is actually built. Public hearings and social audits are the moments to ask questions in person."
+        }
       ],
-      "questions": ["How much of this year's budget is allocated to our ward, and for what?", "Which projects from last year were not completed, and why?", "Where are contract amounts and contractors published?"],
+      "questions": [
+        "How much of this year's budget is allocated to our ward, and for what?",
+        "Which projects from last year were not completed, and why?",
+        "Where are contract amounts and contractors published?"
+      ],
       "sources": [
-        { "label": "Springer: Local government in Nepal (grant types)", "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12" },
-        { "label": "International IDEA: Same budget, two stories", "url": "https://www.idea.int/news/same-budget-two-stories-how-local-governments-nepal-can-invest-and-impact-their-communities" }
+        {
+          "label": "Springer: Local government in Nepal (grant types)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"
+        },
+        {
+          "label": "International IDEA: Same budget, two stories",
+          "url": "https://www.idea.int/news/same-budget-two-stories-how-local-governments-nepal-can-invest-and-impact-their-communities"
+        }
       ],
-      "related": { "quiz": "public-money", "tool": "/lab/ward-needs/" }
+      "related": {
+        "quiz": "public-money",
+        "tool": "/lab/ward-needs/"
+      },
+      "formal": "Public finance and budgets"
     },
     {
       "slug": "transparency",
       "title": "Transparency and accountability",
       "ne": "पारदर्शिता र जवाफदेहिता",
-      "color": "#7c3aed",
+      "color": "#14243a",
       "summary": "Your right to information, where to report wrongdoing, and how to hold elected leaders to account between elections.",
       "facts": [
-        { "k": "Right to Information Act", "v": "2007 (2064 BS)" },
-        { "k": "Government grievance hotline", "v": "Hello Sarkar, 1111" }
+        {
+          "k": "Right to Information Act",
+          "v": "2007 (2064 BS)"
+        },
+        {
+          "k": "Government grievance hotline",
+          "v": "Hello Sarkar, 1111"
+        }
       ],
       "sections": [
-        { "h": "Your right to information", "p": "The Right to Information Act gives every Nepali citizen the right to ask public bodies for information they hold. You submit a request to the body's information officer, who must respond within the time set by the Act. If you are refused, you can appeal to the head of the office and then to the National Information Commission." },
-        { "h": "Where to raise problems", "p": "Start with the office responsible, such as your ward office. The government's Hello Sarkar service takes grievances by phone on 1111 and online. Suspected corruption by public officials can be reported to the Commission for the Investigation of Abuse of Authority (CIAA), a constitutional body." },
-        { "h": "Accountability between elections", "p": "Elections happen every five years, but accountability is continuous: public hearings, social audits, published decisions and local media all matter. Keeping a simple record of what was promised and what was delivered is one of the most powerful things a citizen group can do." }
+        {
+          "h": "Your right to information",
+          "p": "The Right to Information Act gives every Nepali citizen the right to ask public bodies for information they hold. You submit a request to the body's information officer, who must respond within the time set by the Act. If you are refused, you can appeal to the head of the office and then to the National Information Commission."
+        },
+        {
+          "h": "Where to raise problems",
+          "p": "Start with the office responsible, such as your ward office. The government's Hello Sarkar service takes grievances by phone on 1111 and online. Suspected corruption by public officials can be reported to the Commission for the Investigation of Abuse of Authority (CIAA), a constitutional body."
+        },
+        {
+          "h": "Accountability between elections",
+          "p": "Elections happen every five years, but accountability is continuous: public hearings, social audits, published decisions and local media all matter. Keeping a simple record of what was promised and what was delivered is one of the most powerful things a citizen group can do."
+        }
       ],
-      "questions": ["Will you publish every decision of the ward committee online?", "How can residents see contracts and payments for local projects?", "What happened to the last complaint our tole raised?"],
+      "questions": [
+        "Will you publish every decision of the ward committee online?",
+        "How can residents see contracts and payments for local projects?",
+        "What happened to the last complaint our tole raised?"
+      ],
       "sources": [
-        { "label": "National Information Commission, Nepal", "url": "https://nic.gov.np/" },
-        { "label": "Commission for the Investigation of Abuse of Authority", "url": "https://ciaa.gov.np/" }
+        {
+          "label": "National Information Commission, Nepal",
+          "url": "https://nic.gov.np/"
+        },
+        {
+          "label": "Commission for the Investigation of Abuse of Authority",
+          "url": "https://ciaa.gov.np/"
+        }
       ],
-      "related": { "tool": "/lab/report-card/", "quiz": "constitution" }
+      "related": {
+        "tool": "/lab/report-card/",
+        "quiz": "constitution"
+      }
     },
     {
       "slug": "social-media-and-democracy",
       "title": "Social media and democracy",
       "ne": "सामाजिक सञ्जाल र लोकतन्त्र",
-      "color": "#0e7490",
+      "color": "#1d4ed8",
       "summary": "How algorithms decide what you see, how misinformation spreads, and simple habits to check before you share.",
       "facts": [
-        { "k": "Voters aged 18–40 (2026)", "v": "About 52%" },
-        { "k": "Silence period before polling", "v": "48 hours" }
+        {
+          "k": "Voters aged 18–40 (2026)",
+          "v": "About 52%"
+        },
+        {
+          "k": "Silence period before polling",
+          "v": "48 hours"
+        }
       ],
       "sections": [
-        { "h": "Why your feed looks the way it does", "p": "Platforms rank posts using signals such as how quickly people react, comment and share, how long they watch, and whether they keep scrolling. Content that triggers strong emotion often travels furthest, which is why outrage and rumours can spread faster than careful information." },
-        { "h": "Misinformation during elections", "p": "The Election Commission's Code of Conduct bans false, misleading or divisive content and fake accounts, including content made with artificial intelligence, and counts online ad spending as election expense. Platforms also label paid political ads in their ad libraries." },
-        { "h": "Five checks before you share", "p": "Who posted it first? Is there a date and a source? Does a trusted news outlet report the same thing? Is the image or video from a different place or year? Would you still share it if it criticised the side you support? If in doubt, don't share." }
+        {
+          "h": "Why your feed looks the way it does",
+          "p": "Platforms rank posts using signals such as how quickly people react, comment and share, how long they watch, and whether they keep scrolling. Content that triggers strong emotion often travels furthest, which is why outrage and rumours can spread faster than careful information."
+        },
+        {
+          "h": "Misinformation during elections",
+          "p": "The Election Commission's Code of Conduct bans false, misleading or divisive content and fake accounts, including content made with artificial intelligence, and counts online ad spending as election expense. Platforms also label paid political ads in their ad libraries."
+        },
+        {
+          "h": "Five checks before you share",
+          "p": "Who posted it first? Is there a date and a source? Does a trusted news outlet report the same thing? Is the image or video from a different place or year? Would you still share it if it criticised the side you support? If in doubt, don't share."
+        }
       ],
-      "questions": ["Will you commit to no fake accounts or paid troll pages in your campaign?", "Where can voters see how much you spend on online ads?", "How will you correct false claims made by your own supporters?"],
+      "questions": [
+        "Will you commit to no fake accounts or paid troll pages in your campaign?",
+        "Where can voters see how much you spend on online ads?",
+        "How will you correct false claims made by your own supporters?"
+      ],
       "sources": [
-        { "label": "Ekantipur: Election Code of Conduct monitoring of social media", "url": "https://ekantipur.com/politics/2026/02/16/en/election-code-of-conduct-monitoring-false-information-propaganda-and-hate-speech-posted-on-social-media-38-27.html" },
-        { "label": "Kathmandu Post: Social media and election campaigns", "url": "https://kathmandupost.com/columns/2026/02/25/social-media-and-election-campaigns" }
+        {
+          "label": "Ekantipur: Election Code of Conduct monitoring of social media",
+          "url": "https://ekantipur.com/politics/2026/02/16/en/election-code-of-conduct-monitoring-false-information-propaganda-and-hate-speech-posted-on-social-media-38-27.html"
+        },
+        {
+          "label": "Kathmandu Post: Social media and election campaigns",
+          "url": "https://kathmandupost.com/columns/2026/02/25/social-media-and-election-campaigns"
+        }
       ],
-      "related": { "tool": "/lab/post-check/", "quiz": "media" }
+      "related": {
+        "tool": "/lab/post-check/",
+        "quiz": "media"
+      }
     },
     {
       "slug": "youth-and-participation",
       "title": "Youth and participation",
       "ne": "युवा र सहभागिता",
-      "color": "#c2410c",
+      "color": "#188568",
       "summary": "Young Nepalis are now the majority of voters. Ways to take part beyond voting, from ward meetings to campus unions.",
       "facts": [
-        { "k": "Voters aged 18–40 (2026)", "v": "About 52%" },
-        { "k": "New voters since 2022", "v": "915,119" }
+        {
+          "k": "Voters aged 18–40 (2026)",
+          "v": "About 52%"
+        },
+        {
+          "k": "New voters since 2022",
+          "v": "915,119"
+        }
       ],
       "sections": [
-        { "h": "A younger electorate", "p": "Around 52 percent of the voters registered for the March 2026 election were aged between 18 and 40, and the roll grew by more than 900,000 since 2022. After the youth-led protests of September 2025, young voters have become a central force in Nepali politics." },
-        { "h": "Ways to take part", "p": "Register to vote as soon as you turn 18. Attend your ward's planning meetings and public hearings. Join or start a user group, a campus union or a local volunteer network. Ask candidates specific questions and follow up after the election." },
-        { "h": "Standing yourself", "p": "Many leaders start in student unions, user committees or community organisations. Before standing, learn how your local government works, listen to your community and understand the Code of Conduct." }
+        {
+          "h": "A younger electorate",
+          "p": "Around 52 percent of the voters registered for the March 2026 election were aged between 18 and 40, and the roll grew by more than 900,000 since 2022. After the youth-led protests of September 2025, young voters have become a central force in Nepali politics."
+        },
+        {
+          "h": "Ways to take part",
+          "p": "Register to vote as soon as you turn 18. Attend your ward's planning meetings and public hearings. Join or start a user group, a campus union or a local volunteer network. Ask candidates specific questions and follow up after the election."
+        },
+        {
+          "h": "Standing yourself",
+          "p": "Many leaders start in student unions, user committees or community organisations. Before standing, learn how your local government works, listen to your community and understand the Code of Conduct."
+        }
       ],
-      "questions": ["Will young people get a seat in your planning meetings?", "What will make young people in this ward want to stay?", "How will you involve first-time voters after the election?"],
+      "questions": [
+        "Will young people get a seat in your planning meetings?",
+        "What will make young people in this ward want to stay?",
+        "How will you involve first-time voters after the election?"
+      ],
       "sources": [
-        { "label": "Kathmandu Post: Voter turnout reaches 18 percent by noon (5 Mar 2026)", "url": "https://kathmandupost.com/national/2026/03/05/voter-turnout-reaches-18-percent-by-noon" }
+        {
+          "label": "Kathmandu Post: Voter turnout reaches 18 percent by noon (5 Mar 2026)",
+          "url": "https://kathmandupost.com/national/2026/03/05/voter-turnout-reaches-18-percent-by-noon"
+        }
       ],
-      "related": { "tool": "/lab/candidate-type/", "quiz": "elections" }
+      "related": {
+        "tool": "/lab/candidate-type/",
+        "quiz": "elections"
+      }
     },
     {
       "slug": "inclusion",
       "title": "Women and inclusion",
       "ne": "महिला र समावेशिता",
-      "color": "#be185d",
+      "color": "#dc2626",
       "summary": "How Nepal's rules guarantee representation for women and Dalit women, and what inclusion looks like in practice.",
       "facts": [
-        { "k": "Women among ward members", "v": "2 of 4" },
-        { "k": "Women in federal parliament (minimum)", "v": "One third" }
+        {
+          "k": "Women among ward members",
+          "v": "2 of 4"
+        },
+        {
+          "k": "Women in federal parliament (minimum)",
+          "v": "One third"
+        }
       ],
       "sections": [
-        { "h": "What the rules require", "p": "In every ward, two of the four ward members must be women, and one of them must be a Dalit woman. The Constitution requires at least one third of the members of the federal parliament to be women, and the proportional lists help include women, Dalit, Madhesi, Indigenous and other groups." },
-        { "h": "From seats to influence", "p": "Representation on paper is only a start. Inclusion means having a real voice in budgets and decisions, being able to attend meetings safely, and seeing services that work for everyone." },
-        { "h": "What citizens can ask", "p": "Ask how many women and members of marginalised groups sit in decision-making meetings, how the budget responds to their needs, and how complaints about safety and discrimination are handled." }
+        {
+          "h": "What the rules require",
+          "p": "In every ward, two of the four ward members must be women, and one of them must be a Dalit woman. The Constitution requires at least one third of the members of the federal parliament to be women, and the proportional lists help include women, Dalit, Madhesi, Indigenous and other groups."
+        },
+        {
+          "h": "From seats to influence",
+          "p": "Representation on paper is only a start. Inclusion means having a real voice in budgets and decisions, being able to attend meetings safely, and seeing services that work for everyone."
+        },
+        {
+          "h": "What citizens can ask",
+          "p": "Ask how many women and members of marginalised groups sit in decision-making meetings, how the budget responds to their needs, and how complaints about safety and discrimination are handled."
+        }
       ],
-      "questions": ["How will women, Dalit and marginalised families be part of decisions?", "What will you do to make our streets safer for women and girls?", "How much of the budget goes to targeted programmes, and with what results?"],
+      "questions": [
+        "How will women, Dalit and marginalised families be part of decisions?",
+        "What will you do to make our streets safer for women and girls?",
+        "How much of the budget goes to targeted programmes, and with what results?"
+      ],
       "sources": [
-        { "label": "Constitution of Nepal (2015)", "url": "https://lawcommission.gov.np/" }
+        {
+          "label": "Constitution of Nepal (2015)",
+          "url": "https://lawcommission.gov.np/"
+        }
       ],
-      "related": { "guide": "/nepal-local-election-2027/", "quiz": "local-government" }
+      "related": {
+        "guide": "/nepal-local-election-2027/",
+        "quiz": "local-government"
+      }
     }
   ]
 }

@@ -3,9 +3,37 @@
   "tagline": "Campaigns · Data · Media",
   "proposalPromise": "Proposal within two working days",
   "stats": [
-    { "k": "Registered voters (2026)", "v": 18903689, "source": "Election Commission of Nepal" },
-    { "k": "Voters aged 18–40", "v": 52, "suffix": "%", "source": "Election Commission of Nepal, via Kathmandu Post" },
-    { "k": "Local governments voting in 2027", "v": 753, "source": "Constitution of Nepal" },
-    { "k": "Polling locations (2026)", "v": 10967, "source": "Election Commission of Nepal" }
-  ]
+    {
+      "k": "Registered voters (2026)",
+      "v": 18903689,
+      "source": "Election Commission of Nepal"
+    },
+    {
+      "k": "Voters aged 18–40",
+      "v": 52,
+      "suffix": "%",
+      "source": "Election Commission of Nepal, via Kathmandu Post"
+    },
+    {
+      "k": "Local governments voting in 2027",
+      "v": 753,
+      "source": "Constitution of Nepal"
+    },
+    {
+      "k": "Polling locations (2026)",
+      "v": 10967,
+      "source": "Election Commission of Nepal"
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/nitilabnepal/",
+    "instagramHandle": "nitilabnepal",
+    "instagramFeed": "",
+    "instagramPosts": [],
+    "facebook": "https://www.facebook.com/nitilabnepal/",
+    "facebookPosts": [],
+    "youtube": "https://www.youtube.com/@nitilabnepal",
+    "youtubeChannelId": "UCExVqpYIcCwpbbsRXOYAWgw",
+    "linkedin": "https://www.linkedin.com/company/nitilab-nepal"
+  }
 }

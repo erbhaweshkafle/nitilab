@@ -181,7 +181,7 @@ export function HeroFind() {
       <span className="eyebrow">For citizens</span>
       <h2>Who represents you?</h2>
       <p>Find your mayor or chair, deputy and members of parliament in seconds.</p>
-      <PlaceSearch variant="hero" onChoose={(r) => nav(`/?place=${encodeURIComponent(r.l)}#find`)} />
+      <PlaceSearch variant="hero" onChoose={(r) => nav(`/?place=${encodeURIComponent(r.l)}#tools`)} />
       <p className="hero-find-foot">753 local governments · 2022 and 2026 results · Source: Election Commission of Nepal</p>
     </div>
   )
@@ -426,6 +426,7 @@ export function Quiz({ data = QUIZ, storeKey = 'nl_quiz_best', shareTo = '#tools
         <span className="quiz-badge">Question {i + 1}<span>/{data.length}</span></span>
         <Dots />
       </div>
+      <div className="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={data.length} aria-valuenow={answers.filter((a) => a != null).length}><i style={{ width: `${(answers.filter((a) => a != null).length / data.length) * 100}%` }} /></div>
       <h3 id="quiz-q" key={i} className="quiz-q">{cur.q}</h3>
       <div className="quiz-opts" role="group" aria-labelledby="quiz-q">
         {cur.o.map((o, k) => {
@@ -442,6 +443,7 @@ export function Quiz({ data = QUIZ, storeKey = 'nl_quiz_best', shareTo = '#tools
         {picked != null ? (
           <div className={`quiz-explain ${picked === cur.a ? 'is-right' : 'is-wrong'}`} role="status">
             <p><b>{picked === cur.a ? 'Correct.' : 'Not quite.'}</b> {cur.e}</p>
+            {cur.r && <p className="quiz-ref"><span>Reference</span> {cur.r}</p>}
             <button className="btn btn--sm" type="button" onClick={next}>{i + 1 === data.length ? 'See my score' : 'Next question'} <span className="arrow">→</span></button>
           </div>
         ) : <p className="small muted quiz-hint">Choose an answer. Tip: press A–D on your keyboard.</p>}

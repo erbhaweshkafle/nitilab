@@ -4,8 +4,13 @@ date: 2026-12-28
 category: Guide
 topic: elections-and-voting
 summary: "Three steps to make sure you can vote in the 2084 local elections: check the roll, register or update, and find your polling station."
-author: NiTi_LAB
-color: "#1d4ed8"
+author: NiTi_LAB Editorial Desk
+updated: 2026-12-28
+sources:
+  - label: "Election Commission of Nepal"
+    url: "https://election.gov.np/"
+  - label: "Election Commission: online voter registration"
+    url: "https://applyvr.election.gov.np/"
 ---
 
 You can only vote if your name is on the voter roll (मतदाता नामावली). With local elections expected in 2027, now is the time to check.

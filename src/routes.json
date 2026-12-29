@@ -106,8 +106,28 @@
  },
  {
   "path": "/about/",
-  "title": "About | NiTi_LAB",
-  "description": "NiTi_LAB is a Kathmandu election campaign, media and data company working with any lawful party, candidate or organisation."
+  "title": "About NiTi_LAB | Policy, explained for every Nepali",
+  "description": "NiTi_LAB explains how Nepal is governed: our mission, who we are, how we are funded and how we stay independent."
+ },
+ {
+  "path": "/standards/",
+  "title": "Editorial standards and independence | NiTi_LAB",
+  "description": "How NiTi_LAB researches, checks, labels and corrects what it publishes, and the rules that keep our paid work separate from our journalism."
+ },
+ {
+  "path": "/methodology/",
+  "title": "Sources and methodology | NiTi_LAB",
+  "description": "The datasets behind NiTi_LAB's charts and tools: sources, coverage, calculations, known gaps and CSV downloads."
+ },
+ {
+  "path": "/corrections/",
+  "title": "Corrections | NiTi_LAB",
+  "description": "Every correction NiTi_LAB has made, with the date and what changed, and how to report an error."
+ },
+ {
+  "path": "/leaders/about/",
+  "title": "About our professional team | NiTi_LAB for leaders",
+  "description": "NiTi_LAB's campaign, media, training and data team for candidates, parties and organisations."
  },
  {
   "path": "/nepal-local-election-2027/",

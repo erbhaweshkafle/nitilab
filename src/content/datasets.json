@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "local2022",
+      "title": "Local elections 2022: heads and deputy heads of local government",
+      "coverage": "Mayor or chair, and deputy mayor or vice-chair, for Nepal's 753 municipalities and rural municipalities",
+      "source": "Election Commission of Nepal, official results",
+      "url": "https://election.gov.np/",
+      "election": "Local level elections, 13 May 2022",
+      "compiled": "December 2026",
+      "fields": "Local level, type, district, province, winner, party, winner's votes, margin over the runner-up, votes cast for the post",
+      "gaps": "A few local levels have incomplete results in our data. They are left out of rankings and shown as not available, never as zero. Invalid and blank votes are not yet included."
+    },
+    {
+      "id": "fed2026",
+      "title": "House of Representatives 2026: first-past-the-post seats",
+      "coverage": "All 165 constituencies",
+      "source": "Election Commission of Nepal, official results",
+      "url": "https://election.gov.np/",
+      "election": "House of Representatives election, March 2026",
+      "compiled": "December 2026",
+      "fields": "Constituency, district, province, winner, party, winner's votes, runner-up and party, margin, votes cast for the seat",
+      "gaps": "Turnout, invalid votes and votes for third-placed candidates are not yet included."
+    },
+    {
+      "id": "prov2022",
+      "title": "Provincial assembly elections 2022: seats by party",
+      "coverage": "Seats won by each party in the seven provincial assemblies, first-past-the-post and proportional",
+      "source": "Election Commission of Nepal, official results",
+      "url": "https://election.gov.np/",
+      "election": "Provincial assembly elections, 20 November 2022",
+      "compiled": "December 2026",
+      "fields": "Party, province, FPTP seats, PR seats, PR votes",
+      "gaps": "Party totals only. Constituency-level results are not yet included."
+    }
+  ]
+}

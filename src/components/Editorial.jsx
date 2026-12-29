@@ -1,18 +1,18 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Arrow } from './Icons'
-import { fmtDate, renderMarkdown, topicBySlug } from '../lib/editorial'
+import { fmtDate, renderMarkdown, topicBySlug, typeSlug } from '../lib/editorial'
 import { submitForm, FORM_ENDPOINT } from '../lib/submit'
 import { CONTACT } from '../lib/site'
 import { copyText } from '../lib/toast'
 
-/* Generated cover art: brand colour, grid paper and the logo-block motif. No stock photos needed. */
+/* Typographic cover: navy paper, the topic's name in Devanagari, a thin topic-colour rule.
+   Colour carries meaning (topic and article type), not decoration. */
 export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size = 'md' }) {
   if (image) return <div className={`cover cover--${size} cover--img`}><img src={image} alt="" loading="lazy" />{video && <span className="cover-play" aria-hidden="true" />}</div>
   return (
     <div className={`cover cover--${size}`} style={{ '--c': color }} aria-hidden="true">
-      <span className="cover-blocks"><i /><i /><i /></span>
-      {kicker && <span className="cover-kicker">{kicker}</span>}
+      {kicker && <span className={`cover-kicker type type--${typeSlug(kicker)}`}>{kicker}</span>}
       {ne && <span className="cover-ne" lang="ne">{ne}</span>}
       {label && <span className="cover-label">{label}</span>}
       {video && <span className="cover-play" />}
@@ -20,20 +20,61 @@ export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size
   )
 }
 
+export function TypeLabel({ type }) {
+  return <span className={`type type--${typeSlug(type)}`}>{type}</span>
+}
+
 export function PostCard({ post, variant = 'card' }) {
   const t = topicBySlug(post.topic)
   return (
     <article className={`pcard pcard--${variant}`}>
       <Link to={`/insights/${post.slug}/`} className="pcard-cover" tabIndex={-1} aria-hidden="true">
-        <Cover color={post.color} kicker={post.category} label={variant === 'feature' ? null : t?.title} image={post.cover} video={!!post.video} size={variant === 'feature' ? 'lg' : 'md'} />
+        <Cover color={t?.color} kicker={post.category} ne={t?.ne} label={variant === 'feature' ? null : t?.title} image={post.cover} video={!!post.video} size={variant === 'feature' ? 'lg' : 'md'} />
       </Link>
       <div className="pcard-body">
-        <span className="pcard-meta">{post.category}{t ? ` · ${t.title}` : ''}</span>
+        <span className="pcard-meta"><TypeLabel type={post.category} />{t ? <span className="pcard-topic">{t.title}</span> : null}</span>
         <h3><Link to={`/insights/${post.slug}/`}>{post.title}</Link></h3>
         {variant !== 'compact' && <p>{post.summary}</p>}
-        <span className="pcard-date">{fmtDate(post.date)} · {post.minutes} min {post.video ? 'watch' : 'read'}</span>
+        <span className="pcard-date"><time dateTime={post.date}>{fmtDate(post.date)}</time> · {post.minutes} min {post.video ? 'watch' : 'read'} · {post.author}</span>
       </div>
     </article>
+  )
+}
+
+/* Reusable "where does this come from" box: every figure gets a source, a date and a method. */
+export function SourceBox({ title = 'Source and method', source, url, covers, published, compiled, checked, method, children, compact = false }) {
+  return (
+    <aside className={`sourcebox ${compact ? 'sourcebox--compact' : ''}`} aria-label={title}>
+      <div className="sourcebox-head"><span className="verified" aria-hidden="true">✓</span><b>{title}</b></div>
+      {children}
+      <dl>
+        {source && <div><dt>Primary source</dt><dd>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{source}</a> : source}</dd></div>}
+        {covers && <div><dt>Covers</dt><dd>{covers}</dd></div>}
+        {published && <div><dt>Published</dt><dd>{published}</dd></div>}
+        {compiled && <div><dt>Dataset compiled</dt><dd>{compiled}</dd></div>}
+        {checked && <div><dt>Last checked</dt><dd>{checked}</dd></div>}
+        {method && <div className="sourcebox-method"><dt>Method</dt><dd>{method} <Link to="/methodology/">How we work with data</Link></dd></div>}
+      </dl>
+      <p className="sourcebox-foot"><Link to="/contact/?topic=correction">Report an error</Link><Link to="/corrections/">Corrections log</Link></p>
+    </aside>
+  )
+}
+
+/* Numbered source list at the end of an article */
+export function SourceList({ sources }) {
+  if (!sources?.length) return null
+  return (
+    <section className="source-list" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ol>
+        {sources.map((x, i) => (
+          <li key={i}>{x.url
+            ? (x.url.startsWith('/') ? <Link to={x.url}>{x.label}</Link> : <a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a>)
+            : x.label}</li>
+        ))}
+      </ol>
+      <p className="small muted">We link to the original document wherever one exists. See our <Link to="/standards/">editorial standards</Link>.</p>
+    </section>
   )
 }
 
@@ -42,7 +83,7 @@ export function TopicRow({ topic }) {
   return (
     <article className="trow">
       <Link to={`/policy/${topic.slug}/`} className="trow-cover" tabIndex={-1} aria-hidden="true">
-        <Cover color={topic.color} ne={topic.ne} label={topic.title} size="md" />
+        <Cover color={topic.color} ne={topic.ne} label={topic.formal || topic.title} size="md" />
       </Link>
       <div className="trow-body">
         <h3><Link to={`/policy/${topic.slug}/`}>{topic.title}</Link></h3>
@@ -58,6 +99,7 @@ export function TopicTile({ topic }) {
     <Link to={`/policy/${topic.slug}/`} className="ttile" style={{ '--c': topic.color }}>
       <span className="ttile-ne" lang="ne">{topic.ne}</span>
       <b>{topic.title}</b>
+      <span className="ttile-sum">{topic.summary.split('. ')[0].replace(/\.$/, '')}.</span>
       <span className="ttile-go" aria-hidden="true">→</span>
     </Link>
   )
@@ -95,7 +137,7 @@ export function QuizCard({ quiz }) {
   try { best = localStorage.getItem(`nl_quiz_${quiz.slug}`) } catch { /* private mode */ }
   return (
     <Link to={`/quiz/${quiz.slug}/`} className="qcard" style={{ '--c': quiz.color }}>
-      <span className="qcard-n">{quiz.questions.length} questions</span>
+      <span className="qcard-n">{quiz.level || 'Beginner'} · {quiz.questions.length} questions</span>
       <b>{quiz.title}</b>
       <span className="qcard-blurb">{quiz.blurb}</span>
       <span className="qcard-foot">{best ? `Your best: ${best}/${quiz.questions.length}` : 'Take the quiz'} →</span>
@@ -154,7 +196,7 @@ export function NewsletterBand({ id = 'newsletter' }) {
         <div>
           <span className="eyebrow">The NiTi Weekly</span>
           <h2 id={`${id}-title`}>One email a week. Policy, explained.</h2>
-          <p>New explainers, data stories and the week’s decisions that affect you. Neutral, short and free. Unsubscribe any time.</p>
+          <p>Every week: the three public decisions that affect you most, explained in five minutes, with links to the original documents. Neutral and free. Unsubscribe any time.</p>
         </div>
         <form onSubmit={subscribe} noValidate>
           <label className="visually-hidden" htmlFor={`${id}-email`}>Email address</label>

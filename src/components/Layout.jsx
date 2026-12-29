@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef, Suspense, Component } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { NAV, CONTACT, SOCIAL } from '../lib/site'
+import { NAV, UTILITY, CONTACT } from '../lib/site'
+import { SocialIcons } from './Social'
 import { useRevealAll } from '../lib/hooks'
 import { Logo, I } from './Icons'
 import CommandPalette from './CommandPalette'
@@ -57,12 +58,22 @@ function Header({ onSearch }) {
 
   const solid = scrolled || open
   return (
+    <>
+    <div className="utility">
+      <div className="container utility-inner">
+        <p><b>Nepal's civic knowledge platform</b><span> · Independent · Evidence-based · For everyone</span></p>
+        <nav aria-label="About NiTi_LAB">
+          {UTILITY.map((u) => <Link key={u.to} to={u.to}>{u.label}</Link>)}
+          <SocialIcons />
+        </nav>
+      </div>
+    </div>
     <header className={`site-header ${solid ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Link className="brand" to="/" aria-label="NiTi_LAB home">
           <Logo />
           <span className="brand-name">NITILAB</span>
-          <span className="brand-tag">Niti · Data<br />Algorithm</span>
+          <span className="brand-tag">Policy, explained<br /><span lang="ne">नीति, सजिलो भाषामा</span></span>
         </Link>
 
         <nav className="nav" aria-label="Main">
@@ -98,13 +109,16 @@ function Header({ onSearch }) {
             ))}
           </ul>
         </nav>
+        <ul className="drawer-utility">{UTILITY.map((u) => <li key={u.to}><Link to={u.to}>{u.label}</Link></li>)}</ul>
         <div className="drawer-foot">
+          <SocialIcons />
           <Link className="btn btn--crimson drawer-cta" to="/leaders/">For leaders <span className="arrow">→</span></Link>
           <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>
         </div>
       </div>
       <div className={`drawer-scrim ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
     </header>
+    </>
   )
 }
 
@@ -136,11 +150,14 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-statement">
+          <p><b>Independent. Evidence-based. For everyone.</b> NiTi_LAB explains how Nepal is governed, links every fact to its source and corrects its mistakes in public.</p>
+          <SocialIcons />
+        </div>
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" to="/"><Logo /><span className="brand-name">NITILAB</span></Link>
-            <p>Policy, explained for every Nepali. Plain-language explainers, open election data, videos, quizzes and civic tools. Our professional work with leaders keeps it free.</p>
-            <div className="social">{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">{s.label}</a>)}</div>
+            <p>Policy, explained for every Nepali: explainers, guides, open election data, videos, quizzes and civic tools. Free to read and share.</p>
           </div>
           <nav aria-labelledby="f-org">
             <h2 id="f-org">Explore</h2>
@@ -155,24 +172,25 @@ function Footer() {
             </ul>
           </nav>
           <nav aria-labelledby="f-trust">
-            <h2 id="f-trust">For leaders</h2>
+            <h2 id="f-trust">Trust and transparency</h2>
+            <ul>
+              <li><Link to="/about/">About us</Link></li>
+              <li><Link to="/standards/">Editorial standards</Link></li>
+              <li><Link to="/standards/#independence">Independence and funding</Link></li>
+              <li><Link to="/methodology/">Sources and methodology</Link></li>
+              <li><Link to="/corrections/">Corrections</Link></li>
+              <li><Link to="/contact/?topic=correction">Report an error</Link></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-leaders">
+            <h2 id="f-leaders">For leaders</h2>
             <ul>
               <li><Link to="/leaders/">Overview</Link></li>
               <li><Link to="/services/">Services and packages</Link></li>
               <li><Link to="/campaigns/">Elections we cover</Link></li>
               <li><Link to="/training/">Speech and media training</Link></li>
-              <li><Link to="/data/">Voter data</Link></li>
-              <li><Link to="/contact/?topic=proposal">Get a proposal</Link></li>
-            </ul>
-          </nav>
-          <nav aria-labelledby="f-about">
-            <h2 id="f-about">NiTi_LAB</h2>
-            <ul>
-              <li><Link to="/about/">About us</Link></li>
-              <li><Link to="/ethics/">Ethics and compliance</Link></li>
-              <li><Link to="/partner/">Partner with us</Link></li>
-              <li><Link to="/contact/">Contact</Link></li>
-              <li><Link to="/credits/">Photo credits</Link></li>
+              <li><Link to="/ethics/">Campaign ethics</Link></li>
+              <li><Link to="/leaders/about/">About our professional team</Link></li>
             </ul>
           </nav>
           <div>
@@ -186,8 +204,8 @@ function Footer() {
           </div>
         </div>
         <div className="footer-legal">
-          <p>© {new Date().getFullYear()} NiTi_LAB (Niti Lab Pvt. Ltd.). All rights reserved.</p>
-          <p>We work with any lawful party or independent, one client per race. <Link to="/ethics/">Our rules</Link>.</p>
+          <p>© {new Date().getFullYear()} NiTi_LAB is published by Niti Lab Pvt. Ltd., Kathmandu. <Link to="/credits/">Photo credits</Link>.</p>
+          <p>Our paid work for leaders funds this platform and never decides what we publish. <Link to="/standards/#independence">Our independence rules</Link>.</p>
         </div>
       </div>
     </footer>
