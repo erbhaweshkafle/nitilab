@@ -1,0 +1,8 @@
+{
+  "note": "Add YouTube videos by their ID (the part after watch?v= or youtu.be/). Credit the channel that made them.",
+  "items": [
+    { "id": "8bkuTdW1W1M", "title": "Glasses in Charge: an animation on Nepali local governments", "by": "International IDEA", "date": "2021-01-25", "topic": "local-government", "summary": "A short animation about how palikas plan, and why residents should think about the whole palika, not only their own ward." },
+    { "id": "NSTw1VzLebw", "title": "Hom Bahadur's Dream", "by": "International IDEA", "date": "2022-05-12", "topic": "local-government", "summary": "A palika chair dreams about the consequences of a rushed decision. Why good local decisions need a formal, inclusive, evidence-based process." },
+    { "id": "0mAyoUV5_ok", "title": "Same Budget, Two Stories", "by": "International IDEA", "date": "", "topic": "public-money", "summary": "One annual budget, two very different ways to spend it. An animation on local planning and budgeting." }
+  ]
+}

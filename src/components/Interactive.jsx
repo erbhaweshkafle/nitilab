@@ -365,19 +365,20 @@ const QUIZ = [
   { q: 'When do the terms of local representatives elected in 2022 end?', o: ['March 2026', 'May 2027', 'November 2027', '2031'], a: 1, e: 'On 19 May 2027, five years after the 13 May 2022 election.' }
 ]
 
-export function Quiz() {
+export function Quiz({ data = QUIZ, storeKey = 'nl_quiz_best', shareTo = '#tools', more = { to: '/local-government-nepal/', label: 'Read the explainer' }, name = 'the NiTi_LAB civic quiz' }) {
   const [i, setI] = useState(0)
   const [answers, setAnswers] = useState([])
   const picked = answers[i]
-  const score = answers.filter((a, k) => a === QUIZ[k].a).length
-  const done = i >= QUIZ.length
-  const cur = QUIZ[i]
+  const score = answers.filter((a, k) => a === data[k].a).length
+  const done = i >= data.length
+  const cur = data[i]
   const answer = (k) => { if (picked != null || done) return; const n = [...answers]; n[i] = k; setAnswers(n) }
   const next = () => setI(i + 1)
   const restart = () => { setI(0); setAnswers([]) }
+  useEffect(() => { setI(0); setAnswers([]) }, [data])
   useEffect(() => {
     if (!done) return
-    try { const b = Number(localStorage.getItem('nl_quiz_best') || 0); if (score > b) localStorage.setItem('nl_quiz_best', String(score)) } catch {}
+    try { const b = Number(localStorage.getItem(storeKey) || 0); if (score > b) localStorage.setItem(storeKey, String(score)) } catch {}
   }, [done])
   // Keyboard: A–D or 1–4 to answer, Enter for next
   useEffect(() => {
@@ -393,12 +394,12 @@ export function Quiz() {
   })
   const Dots = () => (
     <ol className="quiz-dots" aria-label="Progress">
-      {QUIZ.map((q, k) => <li key={k} className={answers[k] == null ? (k === i ? 'cur' : '') : answers[k] === q.a ? 'ok' : 'no'} aria-label={`Question ${k + 1}${answers[k] == null ? '' : answers[k] === q.a ? ', correct' : ', incorrect'}`} />)}
+      {data.map((q, k) => <li key={k} className={answers[k] == null ? (k === i ? 'cur' : '') : answers[k] === q.a ? 'ok' : 'no'} aria-label={`Question ${k + 1}${answers[k] == null ? '' : answers[k] === q.a ? ', correct' : ', incorrect'}`} />)}
     </ol>
   )
   if (done) {
-    const pct = score / QUIZ.length
-    const msg = score === QUIZ.length ? 'Excellent. You know your system well.' : score >= 4 ? 'Good result. A couple of details to brush up on.' : 'A good start. Our explainers cover every answer.'
+    const pct = score / data.length
+    const msg = score === data.length ? 'Excellent. You know your system well.' : score >= 4 ? 'Good result. A couple of details to brush up on.' : 'A good start. Our explainers cover every answer.'
     const C = 2 * Math.PI * 52
     return (
       <div className="quiz quiz-end" id="quiz" role="status">
@@ -408,13 +409,13 @@ export function Quiz() {
             <circle cx="60" cy="60" r="52" className="track" />
             <circle cx="60" cy="60" r="52" className="fill" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - pct) }} />
           </svg>
-          <div className="score-text"><b>{score}</b><span>out of {QUIZ.length}</span></div>
+          <div className="score-text"><b>{score}</b><span>out of {data.length}</span></div>
         </div>
         <h3>{msg}</h3>
         <div className="quiz-actions">
           <button className="btn" type="button" onClick={restart}>Try again</button>
-          <button className="btn btn--ghost" type="button" onClick={() => copyText(`I scored ${score}/${QUIZ.length} on the NiTi_LAB civic quiz. Try it: ${window.location.origin}${import.meta.env.BASE_URL}#tools`, 'Result copied, paste it anywhere')}>Share my score</button>
-          <Link className="btn btn--ghost" to="/local-government-nepal/">Read the explainer</Link>
+          <button className="btn btn--ghost" type="button" onClick={() => copyText(`I scored ${score}/${data.length} on ${name}. Try it: ${window.location.origin}${import.meta.env.BASE_URL}${shareTo.replace(/^\//, '')}`, 'Result copied, paste it anywhere')}>Share my score</button>
+          {more && <Link className="btn btn--ghost" to={more.to}>{more.label}</Link>}
         </div>
       </div>
     )
@@ -422,7 +423,7 @@ export function Quiz() {
   return (
     <div className="quiz" id="quiz">
       <div className="quiz-head">
-        <span className="quiz-badge">Question {i + 1}<span>/{QUIZ.length}</span></span>
+        <span className="quiz-badge">Question {i + 1}<span>/{data.length}</span></span>
         <Dots />
       </div>
       <h3 id="quiz-q" key={i} className="quiz-q">{cur.q}</h3>
@@ -441,7 +442,7 @@ export function Quiz() {
         {picked != null ? (
           <div className={`quiz-explain ${picked === cur.a ? 'is-right' : 'is-wrong'}`} role="status">
             <p><b>{picked === cur.a ? 'Correct.' : 'Not quite.'}</b> {cur.e}</p>
-            <button className="btn btn--sm" type="button" onClick={next}>{i + 1 === QUIZ.length ? 'See my score' : 'Next question'} <span className="arrow">→</span></button>
+            <button className="btn btn--sm" type="button" onClick={next}>{i + 1 === data.length ? 'See my score' : 'Next question'} <span className="arrow">→</span></button>
           </div>
         ) : <p className="small muted quiz-hint">Choose an answer. Tip: press A–D on your keyboard.</p>}
       </div>

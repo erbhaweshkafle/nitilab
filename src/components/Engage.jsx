@@ -171,10 +171,10 @@ export function HelpWidget() {
    Welcome popup: after 10 s or 3 sections, whichever first. Two steps.
    ───────────────────────────────────────────────────────────── */
 const PATHS = {
-  candidate: { label: 'I am contesting an election', who: 'A candidate or campaign team', title: 'Plan your campaign', links: [['What kind of leader are you? (2-min test)', '/lab/candidate-type/'], ['Your win number', '/lab/win-number/'], ['Check a post against the algorithm', '/lab/post-check/']] },
-  party: { label: 'I represent a party or panel', who: 'A party or panel', title: 'Run many races as one', links: [['Packages, including War Room', '/services/#packages'], ['Close-race finder', '/data/#margins'], ['Talk to us', '/contact/?topic=proposal&role=A%20party%20or%20panel']] },
-  org: { label: 'I am running in an organisation election', who: 'An organisation election', title: 'NRNA, ICAN, Bar, FNCCI and more', links: [['Elections we cover', '/campaigns/'], ['Speech lab and teleprompter', '/lab/speech/'], ['Get a proposal', '/contact/?topic=proposal&role=An%20organisation']] },
-  voter: { label: 'I am a voter or journalist', who: 'A voter or journalist', title: 'Free tools for you', links: [['Who represents you?', '/#find'], ['Election results explorer', '/elections/'], ['Election calendar', '/campaigns/#cal-title']] }
+  voter: { label: 'I want to understand how Nepal is governed', who: 'A voter or journalist', title: 'Start with these', links: [['Policy topics, explained', '/policy/'], ['Who represents you?', '/?tool=find#tools'], ['Take a 2-minute quiz', '/quiz/']] },
+  ward: { label: 'I want my ward or palika to do better', who: 'A voter or journalist', title: 'Hold your leaders to account', links: [['What does your ward need?', '/lab/ward-needs/'], ['Rate your local government', '/lab/report-card/'], ['Ten questions to ask candidates', '/insights/questions-to-ask-ward-candidates/']] },
+  candidate: { label: 'I am thinking of standing for office', who: 'A candidate or campaign team', title: 'Prepare properly', links: [['What kind of leader are you?', '/lab/candidate-type/'], ['Your win number', '/lab/win-number/'], ['For leaders', '/leaders/']] },
+  org: { label: 'I represent a party, panel or organisation', who: 'An organisation election', title: 'Work with us', links: [['For leaders and organisations', '/leaders/'], ['Elections we cover', '/campaigns/'], ['Get a proposal', '/contact/?topic=proposal']] }
 }
 export function WelcomePopup() {
   const { pathname } = useLocation()
@@ -189,7 +189,7 @@ export function WelcomePopup() {
 
   useEffect(() => {
     if (Number(store.get('nl_welcome_until') || 0) > Date.now()) return
-    if (/^\/(contact|credits)\//.test(pathname)) return
+    if (/^\/(contact|credits|quiz|lab)\//.test(pathname)) return
     let shown = false
     let lastTouch = 0
     const touched = () => { lastTouch = Date.now() }

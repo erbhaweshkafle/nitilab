@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "slug": "local-government",
+      "title": "How well do you know your local government?",
+      "blurb": "Wards, palikas and who sits on them.",
+      "color": "#1d4ed8",
+      "topic": "local-government",
+      "questions": [
+        { "q": "How many local governments does Nepal have?", "o": ["77", "165", "753", "6,743"], "a": 2, "e": "753: 6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities and 460 rural municipalities." },
+        { "q": "How many people does each ward elect?", "o": ["1", "3", "5", "7"], "a": 2, "e": "Five: a ward chair and four ward members." },
+        { "q": "Of the four ward members, how many must be women?", "o": ["None", "One", "Two, including one Dalit woman", "All four"], "a": 2, "e": "Two of the four ward members must be women, and one of them must be a Dalit woman." },
+        { "q": "Who leads a rural municipality?", "o": ["A mayor", "A chair", "A chief district officer", "A ward secretary"], "a": 1, "e": "Rural municipalities elect a chair and vice-chair. Cities and municipalities elect a mayor and deputy mayor." },
+        { "q": "How long is a local government term?", "o": ["3 years", "4 years", "5 years", "6 years"], "a": 2, "e": "Five years from the date of election." },
+        { "q": "When do the terms of local representatives elected in 2022 end?", "o": ["March 2026", "May 2027", "November 2027", "2031"], "a": 1, "e": "On 19 May 2027, five years after the 13 May 2022 election." }
+      ]
+    },
+    {
+      "slug": "elections",
+      "title": "Elections and voting: test yourself",
+      "blurb": "From the voter roll to the ballot paper.",
+      "color": "#dc2626",
+      "topic": "elections-and-voting",
+      "questions": [
+        { "q": "What is the minimum voting age in Nepal?", "o": ["16", "18", "20", "21"], "a": 1, "e": "18. You also need to be registered on the voter roll." },
+        { "q": "How many seats does the House of Representatives have?", "o": ["165", "275", "330", "550"], "a": 1, "e": "275: 165 elected first-past-the-post and 110 by proportional representation." },
+        { "q": "How many ballots do you cast in a House of Representatives election?", "o": ["One", "Two", "Three", "It depends on your district"], "a": 1, "e": "Two: one for a candidate in your constituency and one for a party." },
+        { "q": "What share of the proportional vote does a party need to win PR seats in the House?", "o": ["1%", "3%", "5%", "10%"], "a": 1, "e": "At least 3% of the valid proportional vote." },
+        { "q": "About how many voters were registered for the March 2026 election?", "o": ["12.2 million", "15.4 million", "18.9 million", "22.1 million"], "a": 2, "e": "18,903,689 registered voters, according to the Election Commission." },
+        { "q": "How long is the silence period before polling day?", "o": ["12 hours", "24 hours", "48 hours", "One week"], "a": 2, "e": "48 hours. All campaigning, including on social media, must stop." }
+      ]
+    },
+    {
+      "slug": "constitution",
+      "title": "Constitution and federalism basics",
+      "blurb": "Three levels of government, seven provinces.",
+      "color": "#182638",
+      "topic": "federalism",
+      "questions": [
+        { "q": "In which year was Nepal's current Constitution adopted?", "o": ["2006", "2008", "2015", "2017"], "a": 2, "e": "The Constitution was promulgated on 20 September 2015 (Asoj 3, 2072)." },
+        { "q": "How many provinces does Nepal have?", "o": ["5", "7", "9", "14"], "a": 1, "e": "Seven provinces, each with its own assembly and government." },
+        { "q": "How many levels of government does the Constitution create?", "o": ["One", "Two", "Three", "Four"], "a": 2, "e": "Three: federal, provincial and local." },
+        { "q": "How many members does the National Assembly have?", "o": ["33", "59", "110", "275"], "a": 1, "e": "59 members: 56 elected and 3 nominated." },
+        { "q": "How many members sit in Nepal's seven provincial assemblies in total?", "o": ["275", "330", "550", "753"], "a": 2, "e": "550 members across the seven provinces." },
+        { "q": "Which body investigates abuse of authority and corruption by public officials?", "o": ["The Election Commission", "The CIAA", "The National Planning Commission", "The Public Service Commission"], "a": 1, "e": "The Commission for the Investigation of Abuse of Authority (CIAA), a constitutional body." }
+      ]
+    },
+    {
+      "slug": "public-money",
+      "title": "Budgets and public money",
+      "blurb": "When budgets are made and what you can check.",
+      "color": "#0f7a4d",
+      "topic": "public-money",
+      "questions": [
+        { "q": "When does Nepal's fiscal year start?", "o": ["Baisakh 1", "Shrawan 1", "Magh 1", "1 January"], "a": 1, "e": "Shrawan 1, in mid-July." },
+        { "q": "On which day must the federal budget be presented?", "o": ["Baisakh 1", "Jestha 15", "Asar 30", "Shrawan 1"], "a": 1, "e": "The Constitution sets Jestha 15 for presenting the federal budget." },
+        { "q": "Which of these is NOT one of the four federal grant types to provinces and local governments?", "o": ["Fiscal equalisation", "Conditional", "Matching", "Performance bonus"], "a": 3, "e": "The four types are fiscal equalisation, conditional, special and matching grants." },
+        { "q": "Who passes a local government's annual budget?", "o": ["The chief district officer", "The local assembly", "The ward chair alone", "The province"], "a": 1, "e": "The local (municipal or rural municipal) assembly passes the budget." },
+        { "q": "Which law lets citizens request information held by public bodies?", "o": ["The Right to Information Act", "The Privacy Act", "The Local Government Operation Act", "The Election Commission Act"], "a": 0, "e": "The Right to Information Act, 2007 (2064 BS)." },
+        { "q": "What is the government's grievance hotline number?", "o": ["100", "102", "1111", "1155"], "a": 2, "e": "Hello Sarkar takes grievances on 1111." }
+      ]
+    },
+    {
+      "slug": "media",
+      "title": "Spot the misinformation",
+      "blurb": "How feeds work and what to check before you share.",
+      "color": "#0e7490",
+      "topic": "social-media-and-democracy",
+      "questions": [
+        { "q": "A shocking video is going viral with no date or source. What is the best first step?", "o": ["Share it so people are warned", "Check who posted it first and when", "Comment that it is fake", "Report the person who shared it"], "a": 1, "e": "Find the original source and date first. Many viral clips are old or from another place." },
+        { "q": "Which kind of post do feeds tend to spread fastest?", "o": ["Long, careful posts", "Posts that trigger strong emotion", "Posts with many links", "Posts with no images"], "a": 1, "e": "Strong emotional reactions mean fast comments and shares, which ranking systems reward." },
+        { "q": "During an election in Nepal, how is money spent on online ads treated?", "o": ["It is not regulated", "It counts as election expense", "It is banned completely", "Only parties may spend it"], "a": 1, "e": "The Code of Conduct counts online ad spending as election expense that must be reported." },
+        { "q": "Which of these does the Election Code of Conduct ban?", "o": ["Explaining your manifesto online", "Fake accounts to influence voters", "Live videos", "Answering voters' questions"], "a": 1, "e": "It bans fake accounts and false, misleading or divisive content, including content made with AI." },
+        { "q": "A photo looks real but you are unsure. What helps most?", "o": ["Zooming in", "A reverse image search", "Asking in the comments", "Checking how many likes it has"], "a": 1, "e": "A reverse image search can show where and when a photo first appeared." },
+        { "q": "You find out you shared something false. What should you do?", "o": ["Nothing, it will be forgotten", "Delete it and post a correction", "Edit it quietly", "Block people who point it out"], "a": 1, "e": "Delete it and post a short correction. It stops the spread and builds trust." }
+      ]
+    }
+  ]
+}

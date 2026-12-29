@@ -17,8 +17,166 @@ media_folder: public/uploads
 public_folder: /uploads
 
 collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    icon: article
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} · {{date}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { name: category, label: Category, widget: select, options: [Explainer, Guide, Data story, Video, Opinion, News] }
+      - name: topic
+        label: Policy topic
+        widget: select
+        required: false
+        options:
+                  - { label: Local government, value: local-government }
+                  - { label: Elections and voting, value: elections-and-voting }
+                  - { label: Federalism, value: federalism }
+                  - { label: Public money, value: public-money }
+                  - { label: Transparency, value: transparency }
+                  - { label: Social media and democracy, value: social-media-and-democracy }
+                  - { label: Youth and participation, value: youth-and-participation }
+                  - { label: Inclusion, value: inclusion }
+      - { name: summary, label: Summary (one or two sentences), widget: text }
+      - { name: author, label: Author, widget: string, default: NiTi_LAB }
+      - { name: color, label: Cover colour, widget: color, default: '#1d4ed8', required: false }
+      - { name: cover, label: Cover image (optional), widget: image, required: false }
+      - { name: video, label: YouTube link or ID (optional), widget: string, required: false, hint: 'Shown at the top of the article. You can also paste a YouTube link on its own line in the body.' }
+      - { name: draft, label: Draft (hide from the site), widget: boolean, default: false, required: false }
+      - { name: body, label: Article, widget: markdown, hint: 'Use ## for section headings. Paste a YouTube link on its own line to embed the video.' }
+
+  - name: civic
+    label: Policy, videos and quizzes
+    icon: school
+    files:
+      - name: topics
+        label: Policy topics
+        file: src/content/topics.json
+        format: json
+        fields:
+          - name: items
+            label: Topics
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: slug, label: Web address, widget: string, hint: 'The page lives at /policy/<this>/' }
+              - { name: title, label: Title, widget: string }
+              - { name: ne, label: Title in Nepali, widget: string }
+              - { name: color, label: Colour, widget: color }
+              - { name: summary, label: Summary, widget: text }
+              - name: facts
+                label: Key facts
+                widget: list
+                summary: '{{fields.k}}: {{fields.v}}'
+                fields:
+                  - { name: k, label: Label, widget: string }
+                  - { name: v, label: Value, widget: string }
+              - name: sections
+                label: Sections
+                widget: list
+                summary: '{{fields.h}}'
+                fields:
+                  - { name: h, label: Heading, widget: string }
+                  - { name: p, label: Text, widget: text }
+              - name: questions
+                label: Questions to ask your leaders
+                widget: list
+                field: { name: q, label: Question, widget: string }
+              - name: sources
+                label: Sources
+                widget: list
+                required: false
+                summary: '{{fields.label}}'
+                fields:
+                  - { name: label, label: Title, widget: string }
+                  - { name: url, label: Link, widget: string }
+              - name: related
+                label: Related
+                widget: object
+                required: false
+                fields:
+                  - { name: guide, label: Guide page link, widget: string, required: false }
+                  - { name: quiz, label: Quiz web address, widget: string, required: false }
+                  - { name: tool, label: Tool link, widget: string, required: false }
+      - name: videos
+        label: Videos
+        file: src/content/videos.json
+        format: json
+        fields:
+          - { name: note, label: Note, widget: text, required: false }
+          - name: items
+            label: Videos
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: id, label: YouTube video ID, widget: string, hint: 'The 11 characters after watch?v= or youtu.be/' }
+              - { name: title, label: Title, widget: string }
+              - { name: by, label: Made by, widget: string }
+              - { name: date, label: Date, widget: string, required: false }
+              - name: topic
+                label: Policy topic
+                widget: select
+                required: false
+                options:
+                  - { label: Local government, value: local-government }
+                  - { label: Elections and voting, value: elections-and-voting }
+                  - { label: Federalism, value: federalism }
+                  - { label: Public money, value: public-money }
+                  - { label: Transparency, value: transparency }
+                  - { label: Social media and democracy, value: social-media-and-democracy }
+                  - { label: Youth and participation, value: youth-and-participation }
+                  - { label: Inclusion, value: inclusion }
+              - { name: summary, label: Summary, widget: text }
+      - name: quizzes
+        label: Quizzes
+        file: src/content/quizzes.json
+        format: json
+        fields:
+          - name: items
+            label: Quizzes
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: slug, label: Web address, widget: string, hint: 'The quiz lives at /quiz/<this>/' }
+              - { name: title, label: Title, widget: string }
+              - { name: blurb, label: One line, widget: string }
+              - { name: color, label: Colour, widget: color }
+              - name: topic
+                label: Policy topic
+                widget: select
+                required: false
+                options:
+                  - { label: Local government, value: local-government }
+                  - { label: Elections and voting, value: elections-and-voting }
+                  - { label: Federalism, value: federalism }
+                  - { label: Public money, value: public-money }
+                  - { label: Transparency, value: transparency }
+                  - { label: Social media and democracy, value: social-media-and-democracy }
+                  - { label: Youth and participation, value: youth-and-participation }
+                  - { label: Inclusion, value: inclusion }
+              - name: questions
+                label: Questions
+                widget: list
+                summary: '{{fields.q}}'
+                fields:
+                  - { name: q, label: Question, widget: string }
+                  - name: o
+                    label: Answer options (four)
+                    widget: list
+                    field: { name: option, label: Option, widget: string }
+                  - { name: a, label: Number of the correct option (0 = first, 1 = second…), widget: number, value_type: int, min: 0, max: 5 }
+                  - { name: e, label: Explanation shown after answering, widget: text }
+
   - name: elections
-    label: Elections we cover
+    label: For leaders · Elections we cover
     icon: how_to_vote
     files:
       - name: elections

@@ -2,15 +2,28 @@
 //   dist/about/index.html, dist/services/index.html, ... (one per route, with its own <title>)
 //   dist/404.html        (SPA fallback for any unknown URL)
 //   dist/about.html ...  (redirects from the old flat URLs)
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dist = 'dist'
 const base = JSON.parse(readFileSync('src/routes.json', 'utf8'))
 // One page per election type, generated from the editable content file
 const elections = JSON.parse(readFileSync('src/content/elections.json', 'utf8')).items
+// Articles (Markdown with front matter), policy topics and quizzes each get their own page too
+const fm = (raw) => {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/); const d = {}
+  if (m) m[1].split(/\r?\n/).forEach((l) => { const i = l.indexOf(':'); if (i > 0 && !/^\s/.test(l)) d[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^["']|["']$/g, '') })
+  return d
+}
+const postDir = 'src/content/posts'
+const posts = existsSync(postDir) ? readdirSync(postDir).filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...fm(readFileSync(join(postDir, f), 'utf8')) })).filter((p) => p.draft !== 'true') : []
+const topics = JSON.parse(readFileSync('src/content/topics.json', 'utf8')).items
+const quizzes = JSON.parse(readFileSync('src/content/quizzes.json', 'utf8')).items
 const routes = [
   ...base,
+  ...topics.map((t) => ({ path: `/policy/${t.slug}/`, title: `${t.title}, explained | NiTi_LAB`, description: t.summary })),
+  ...posts.map((p) => ({ path: `/insights/${p.slug}/`, title: `${p.title || p.slug} | NiTi_LAB`, description: p.summary || '' })),
+  ...quizzes.map((q) => ({ path: `/quiz/${q.slug}/`, title: `Quiz: ${q.title} | NiTi_LAB`, description: q.blurb })),
   ...elections.map((e) => ({
     path: `/campaigns/${e.slug}/`,
     title: `${e.name}: campaign strategy, data and media | NiTi_LAB`,

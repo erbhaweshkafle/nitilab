@@ -1,6 +1,6 @@
 # NiTi_LAB website (React + Vite)
 
-Election campaign, media and data company: strategy, social media, paid ads, voter data and speech training for every election in Nepal.
+A citizen-first public platform: policy explained for every Nepali, with articles, videos, quizzes, open election data and civic tools. A separate *For leaders* section (`/leaders/`) presents NiTi_LAB's paid campaign work.
 
 Where this is heading next (admin panel, client portal, MERN v2): see **[ROADMAP.md](ROADMAP.md)**.
 
@@ -57,6 +57,8 @@ and adds redirects from the old flat URLs (`about.html` → `about/`).
 
 | Path | What it is |
 | --- | --- |
+| `src/content/posts/*.md` | **Articles** (Markdown with a short header). Paste a YouTube link on its own line to embed a video |
+| `src/content/topics.json`, `videos.json`, `quizzes.json` | Policy topics, YouTube videos and quizzes |
 | `src/content/*.json` | **Editable content**: election types, calendar, services, packages, training, FAQs, case studies, key numbers. Edit here or in the admin panel |
 | `public/admin/` | The content admin panel (Sveltia CMS) and its `config.yml` |
 | `src/pages/` | One file per page (`Campaigns.jsx` builds one page per election type from `src/content/elections.json`) |
@@ -83,6 +85,8 @@ a free Git-based CMS: each save is a commit to this repository, and the GitHub A
   Treat the token like a password; set an expiry date.
 - **On your laptop:** run `npm run dev`, open http://localhost:5173/admin/ in Chrome or Edge, choose **Work with Local Repository**
   and pick this folder. Changes are written straight to the files; commit and push as usual.
+- Writing a new article (Articles → New) publishes it at `/insights/<file-name>/`, adds it to the home page and the sitemap.
+- Adding a policy topic or quiz creates its page at `/policy/<web address>/` or `/quiz/<web address>/`.
 - Adding a new election type creates its page at `/campaigns/<web address>/` and adds it to the sitemap automatically.
 - Case studies appear on the home page as soon as one is added. Only publish them with the client's written permission.
 

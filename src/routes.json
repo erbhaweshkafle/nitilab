@@ -1,8 +1,28 @@
 [
  {
   "path": "/",
-  "title": "NiTi_LAB | Better leaders start with better questions",
-  "description": "Free civic tools for every Nepali: who represents you, what your ward needs and the questions to ask candidates, how close your last election was, and report cards for local government."
+  "title": "NiTi_LAB | Policy, explained for every Nepali",
+  "description": "Plain-language policy explainers, open election data, videos, quizzes and civic tools for every Nepali. Know your leaders and hold them to account."
+ },
+ {
+  "path": "/policy/",
+  "title": "Policy topics, explained for every Nepali | NiTi_LAB",
+  "description": "Local government, elections, federalism, budgets, transparency, social media, youth and inclusion, explained in plain language with sources."
+ },
+ {
+  "path": "/insights/",
+  "title": "Articles: explainers, guides and data stories | NiTi_LAB",
+  "description": "Plain-language explainers, guides and data stories on Nepal's local government, elections, budgets and democracy."
+ },
+ {
+  "path": "/videos/",
+  "title": "Videos on how Nepal is governed | NiTi_LAB",
+  "description": "Short explainers and animations on local government, budgets and elections."
+ },
+ {
+  "path": "/quiz/",
+  "title": "Civic quizzes: how well do you know your democracy? | NiTi_LAB",
+  "description": "Short quizzes on local government, elections, the constitution, budgets and misinformation, with explanations."
  },
  {
   "path": "/lab/",
@@ -23,6 +43,21 @@
   "path": "/lab/report-card/",
   "title": "Rate your local government: citizen report card | NiTi_LAB",
   "description": "Rate your ward office on water, roads, health, schools, service and honesty. Download and share your report card."
+ },
+ {
+  "path": "/elections/",
+  "title": "Nepal election results explorer | NiTi_LAB",
+  "description": "Free, searchable results of Nepal's 2022 local and provincial elections and the 2026 federal election."
+ },
+ {
+  "path": "/election-map/",
+  "title": "Explore by place | NiTi_LAB",
+  "description": "Drill down by province, district and local level to see who was elected in 2022."
+ },
+ {
+  "path": "/leaders/",
+  "title": "For leaders and organisations | NiTi_LAB",
+  "description": "We prepare, present and manage candidates, parties and organisation panels for every election in Nepal."
  },
  {
   "path": "/lab/candidate-type/",
@@ -75,16 +110,6 @@
   "description": "NiTi_LAB is a Kathmandu election campaign, media and data company working with any lawful party, candidate or organisation."
  },
  {
-  "path": "/elections/",
-  "title": "Nepal election results explorer | NiTi_LAB",
-  "description": "Free, searchable results of Nepal's 2022 local and provincial elections and the 2026 federal election."
- },
- {
-  "path": "/election-map/",
-  "title": "Explore by place | NiTi_LAB",
-  "description": "Drill down by province, district and local level to see who was elected in 2022."
- },
- {
   "path": "/nepal-local-election-2027/",
   "title": "Nepal local election 2027: what to know | NiTi_LAB",
   "description": "Where the 2027 local election stands, what is elected across 753 local governments and 6,743 wards, and how to prepare."
@@ -103,11 +128,6 @@
   "path": "/electoral-system-nepal/",
   "title": "Nepal's mixed electoral system, explained | NiTi_LAB",
   "description": "How first-past-the-post and proportional representation work together in Nepal."
- },
- {
-  "path": "/insights/",
-  "title": "Insights | NiTi_LAB",
-  "description": "Research, data stories, explainers and the NiTi_LAB newsletter."
  },
  {
   "path": "/ethics/",

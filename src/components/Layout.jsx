@@ -77,7 +77,7 @@ function Header({ onSearch }) {
           <button className="icon-btn" type="button" onClick={() => { setOpen(false); onSearch() }} aria-label="Search the site">
             {I.search}
           </button>
-          <Link className="btn btn--crimson btn--sm header-cta" to="/lab/ward-needs/">Have your say</Link>
+          <Link className="btn btn--sm header-cta header-cta--leaders" to="/leaders/">For leaders</Link>
           <button className={`burger ${open ? 'is-open' : ''}`} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
@@ -99,7 +99,7 @@ function Header({ onSearch }) {
           </ul>
         </nav>
         <div className="drawer-foot">
-          <Link className="btn btn--crimson drawer-cta" to="/lab/">Free tools <span className="arrow">→</span></Link>
+          <Link className="btn btn--crimson drawer-cta" to="/leaders/">For leaders <span className="arrow">→</span></Link>
           <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>
         </div>
       </div>
@@ -139,29 +139,39 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" to="/"><Logo /><span className="brand-name">NITILAB</span></Link>
-            <p>Policy, data and the algorithm, made public. Free civic tools for every Nepali, and professional campaign work for leaders and organisations.</p>
+            <p>Policy, explained for every Nepali. Plain-language explainers, open election data, videos, quizzes and civic tools. Our professional work with leaders keeps it free.</p>
             <div className="social">{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">{s.label}</a>)}</div>
           </div>
           <nav aria-labelledby="f-org">
-            <h2 id="f-org">Company</h2>
+            <h2 id="f-org">Explore</h2>
             <ul>
-              <li><Link to="/services/">Services</Link></li>
-              <li><Link to="/campaigns/">Elections we cover</Link></li>
-              <li><Link to="/data/">Voter data</Link></li>
-              <li><Link to="/training/">Training</Link></li>
-              <li><Link to="/who-we-serve/">Who we work with</Link></li>
-              <li><Link to="/about/">About</Link></li>
+              <li><Link to="/policy/">Policy topics</Link></li>
+              <li><Link to="/insights/">Articles</Link></li>
+              <li><Link to="/videos/">Videos</Link></li>
+              <li><Link to="/quiz/">Quizzes</Link></li>
+              <li><Link to="/lab/">Civic tools</Link></li>
+              <li><Link to="/elections/">Election results</Link></li>
+              <li><Link to="/insights/#newsletter">Newsletter</Link></li>
             </ul>
           </nav>
           <nav aria-labelledby="f-trust">
-            <h2 id="f-trust">Resources</h2>
+            <h2 id="f-trust">For leaders</h2>
             <ul>
-              <li><Link to="/elections/">Results explorer</Link></li>
-              <li><Link to="/nepal-local-election-2027/">Local elections 2084 guide</Link></li>
-              <li><Link to="/insights/">Insights</Link></li>
+              <li><Link to="/leaders/">Overview</Link></li>
+              <li><Link to="/services/">Services and packages</Link></li>
+              <li><Link to="/campaigns/">Elections we cover</Link></li>
+              <li><Link to="/training/">Speech and media training</Link></li>
+              <li><Link to="/data/">Voter data</Link></li>
+              <li><Link to="/contact/?topic=proposal">Get a proposal</Link></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-about">
+            <h2 id="f-about">NiTi_LAB</h2>
+            <ul>
+              <li><Link to="/about/">About us</Link></li>
               <li><Link to="/ethics/">Ethics and compliance</Link></li>
-              <li><Link to="/transparency/">Client charter</Link></li>
               <li><Link to="/partner/">Partner with us</Link></li>
+              <li><Link to="/contact/">Contact</Link></li>
               <li><Link to="/credits/">Photo credits</Link></li>
             </ul>
           </nav>
@@ -225,6 +235,7 @@ export default function Layout() {
     else if (!typing && e.key === '/') { e.preventDefault(); setCmd(true) }
   }, [])
   useEffect(() => { window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey) }, [onKey])
+  useEffect(() => { const open = () => setCmd(true); window.addEventListener('nl:search', open); return () => window.removeEventListener('nl:search', open) }, [])
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>

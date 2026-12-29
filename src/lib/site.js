@@ -1,10 +1,10 @@
 export const NAV = [
-  { to: '/lab/', label: 'Lab', badge: 'Free' },
-  { to: '/data/', label: 'Data' },
-  { to: '/campaigns/', label: 'Elections' },
+  { to: '/policy/', label: 'Policy' },
+  { to: '/insights/', label: 'Articles' },
+  { to: '/videos/', label: 'Videos' },
+  { to: '/quiz/', label: 'Quizzes' },
+  { to: '/lab/', label: 'Tools' },
   { to: '/elections/', label: 'Results' },
-  { to: '/insights/', label: 'Insights' },
-  { to: '/services/', label: 'Work with us' },
   { to: '/about/', label: 'About' }
 ]
 export const CONTACT = {

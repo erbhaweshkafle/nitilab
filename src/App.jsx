@@ -5,7 +5,6 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import WhoWeServe from './pages/WhoWeServe'
-import Insights from './pages/Insights'
 import Ethics from './pages/Ethics'
 import Partner from './pages/Partner'
 import Transparency from './pages/Transparency'
@@ -17,6 +16,11 @@ import { CampaignsHub, CampaignType } from './pages/Campaigns'
 import DataHub from './pages/DataHub'
 import Training from './pages/Training'
 import { LabHub, LabTool } from './pages/Lab'
+import { PolicyHub, TopicPage } from './pages/Policy'
+import { ArticlesIndex, ArticlePage } from './pages/Articles'
+import Videos from './pages/Videos'
+import { QuizHub, QuizPage } from './pages/Quizzes'
+import Leaders from './pages/Leaders'
 
 const Elections = lazy(() => import('./pages/Elections'))
 
@@ -54,7 +58,14 @@ export default function App() {
           <Route path="lab/:tool" element={<LabTool />} />
           <Route path="data" element={<DataHub />} />
           <Route path="training" element={<Training />} />
-          <Route path="insights" element={<Insights />} />
+          <Route path="insights" element={<ArticlesIndex />} />
+          <Route path="insights/:slug" element={<ArticlePage />} />
+          <Route path="policy" element={<PolicyHub />} />
+          <Route path="policy/:slug" element={<TopicPage />} />
+          <Route path="videos" element={<Videos />} />
+          <Route path="quiz" element={<QuizHub />} />
+          <Route path="quiz/:slug" element={<QuizPage />} />
+          <Route path="leaders" element={<Leaders />} />
           <Route path="elections" element={<Elections />} />
           <Route path="election-map" element={<Elections explore />} />
           <Route path="nepal-local-election-2027" element={<LocalElection2027 />} />
