@@ -1,19 +1,48 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { SectionHead, Tabs, CTA, Accordion } from '../components/UI'
+import { SectionHead, Tabs, CTA } from '../components/UI'
 import { FindRep, Quiz, Readiness } from '../components/Interactive'
 import { ElectionTicker, ElectionCalendar, WorkShowcase, MarginFinder } from '../components/Campaign'
-import { CandidateType, ToolTiles } from '../components/Lab'
+import { CandidateType, ToolTiles, TOOLS } from '../components/Lab'
+import { WardNeeds, CIVIC_TOOLS } from '../components/Civic'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
-import { FAQS, SETTINGS } from '../lib/content'
+import { SETTINGS } from '../lib/content'
 
 const PILLARS = [
-  { k: 'Niti', ne: 'नीति', title: 'Promises people believe', text: 'Specific, costed, ward-by-ward plans. We turn “development” into three things voters can picture.', stat: '01', to: '/lab/candidate-type/', cta: 'Find your leader type' },
-  { k: 'Data', ne: 'तथ्यांक', title: 'Votes you can count', text: 'Results, margins and turnout down to ward and booth. You know your win number before you print a poster.', stat: '02', to: '/lab/win-number/', cta: 'Get your win number' },
-  { k: 'Algorithm', ne: 'एल्गोरिदम', title: 'Posts that travel', text: 'Hooks, formats, timing and paid targeting inside your boundary. Content engineered for reach, within the Code of Conduct.', stat: '03', to: '/lab/post-check/', cta: 'Check a post' }
+  { k: 'Niti', ne: 'नीति', title: 'Policy you can picture', text: 'We explain what governments decide and turn vague promises into specific questions citizens can ask.', stat: '01', to: '/lab/ward-needs/', cta: 'Build your questions' },
+  { k: 'Data', ne: 'तथ्यांक', title: 'Numbers anyone can check', text: 'Every result, margin and seat from 2022 and 2026, free and searchable, with sources.', stat: '02', to: '/elections/', cta: 'Explore the results' },
+  { k: 'Algorithm', ne: 'एल्गोरिदम', title: 'How opinion spreads online', text: 'What social media rewards, and how leaders, activists and citizens can be heard without fakes or falsehoods.', stat: '03', to: '/lab/post-check/', cta: 'Check a post' }
 ]
+
+const LOCAL = [
+  ['Drinking water', 'Whether the tap runs, and which tole gets it first'],
+  ['Local roads', 'Which road is built, and who checks the contractor'],
+  ['Schools', 'Basic and secondary education in your area'],
+  ['Health posts', 'Basic health services close to home'],
+  ['Farming and markets', 'Support for farmers and local markets'],
+  ['Disasters', 'Preparing for floods and landslides, and the relief after']
+]
+
+const READS = [
+  ['Guide', 'How your local government works', 'Wards, municipalities and rural municipalities: who is responsible for what, and how to take part.', '/local-government-nepal/'],
+  ['Guide', "Nepal's 2027 local elections: what to know", 'Where the election date stands, what is elected across 753 local governments, and how to prepare.', '/nepal-local-election-2027/'],
+  ['Guide', 'How your vote becomes a seat', 'How first-past-the-post and proportional representation work together, with 2026 as a worked example.', '/electoral-system-nepal/']
+]
+
+function HeroTools() {
+  const [who, setWho] = useState('voter')
+  return (
+    <div className="hero-test">
+      <div className="who-toggle" role="tablist" aria-label="Who are you?">
+        <button type="button" role="tab" aria-selected={who === 'voter'} onClick={() => setWho('voter')}>I am a citizen</button>
+        <button type="button" role="tab" aria-selected={who === 'lead'} onClick={() => setWho('lead')}>I want to lead</button>
+      </div>
+      <div key={who}>{who === 'voter' ? <WardNeeds compact /> : <CandidateType compact />}</div>
+    </div>
+  )
+}
 
 const PPM = [
   { k: 'Prepare', t: 'We prepare you', items: ['Leader-type and readiness review', 'Data brief for your ward, seat or electorate', 'Manifesto, policy briefings and debate drills', 'Opponent and issue research'] },
@@ -52,21 +81,18 @@ export default function Home() {
         <div className="container">
           <div className="hero-grid">
             <div className="hero-copy">
-              <span className="eyebrow">NiTi Lab · policy, data and the algorithm</span>
-              <h1 id="hero-title"><span className="line">Test yourself</span> <span className="line">before voters</span> <span className="accent line">do.</span></h1>
-              <p className="lede">Free tools to find your leader type, check your posts against the algorithm, time your speech and work out your win number. When you are ready, we prepare you, present you and manage your campaign.</p>
+              <span className="eyebrow">NiTi_LAB · नीति ल्याब · for every Nepali</span>
+              <h1 id="hero-title"><span className="line">Better leaders</span> <span className="line">start with</span> <span className="accent line">better questions.</span></h1>
+              <p className="lede">Know who represents you, decide what your ward needs and ask every candidate the right questions. Free tools and plain-language guides on policy, data and how opinion spreads online.</p>
               <div className="btn-row">
-                <Link className="btn btn--crimson" to="/lab/">Open the Lab <Arrow /></Link>
-                <Link className="btn btn--ghost" to="/services/">Work with us</Link>
+                <Link className="btn btn--crimson" to="/lab/ward-needs/">What does my ward need? <Arrow /></Link>
+                <Link className="btn btn--ghost" to="/?tool=find#tools">Who represents me?</Link>
               </div>
               <div className="hero-chips">
-                <Link to="/lab/post-check/">Post check</Link><Link to="/lab/speech/">Teleprompter</Link><Link to="/lab/win-number/">Win number</Link><Link to="/data/#margins">Close races</Link>
+                <Link to="/lab/vote-count/">Did my vote count?</Link><Link to="/lab/report-card/">Rate my local government</Link><Link to="/?tool=quiz#tools">Civic quiz</Link><Link to="/elections/">Results</Link>
               </div>
             </div>
-            <div className="hero-test">
-              <span className="hero-test-tag">Start here · 2 min</span>
-              <CandidateType compact />
-            </div>
+            <HeroTools />
           </div>
         </div>
       </section>
@@ -74,20 +100,49 @@ export default function Home() {
       <div className="countbar" role="note">
         <div className="container">
           <span className="countbar-live" aria-hidden="true" />
-          <b>{days} days</b> until local terms end (19 May 2027) · <b>753</b> local governments · <b>18.9M</b> registered voters
-          <Link to="/campaigns/local-election-2084/">Local elections 2084 <Arrow /></Link>
+          <b>{days} days</b> until local terms end (19 May 2027) · <b>753</b> local governments · <b>6,743</b> wards · <b>18.9M</b> voters
+          <Link to="/nepal-local-election-2027/">What to know about 2084 <Arrow /></Link>
         </div>
       </div>
 
-      <section className="section" aria-labelledby="lab-title">
+      <section className="section" aria-labelledby="why-title">
+        <div className="container split split--top">
+          <div>
+            <SectionHead eyebrow="Why leaders matter" title="Your ward decides more than you think" id="why-title" />
+            <p className="statement">Niti means policy. Policy decides whether the tap runs on Saturday, whether the health post has medicine and whether the road survives the monsoon. And policy is made by the people we elect.</p>
+            <p className="muted">Every ward elects five people. In 2022 Nepal filled 35,097 local posts. Choosing them well, and holding them to account, is the most practical thing a citizen can do.</p>
+            <div className="btn-row"><Link className="btn" to="/local-government-nepal/">Who decides what <Arrow /></Link></div>
+          </div>
+          <div className="local-grid">
+            {LOCAL.map(([t, d], i) => (
+              <div className="local-item" key={t} style={{ '--d': `${i * 50}ms` }}><span>{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></div>
+            ))}
+            <p className="small muted local-note">Some of the responsibilities the Constitution gives to local governments.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="civic-title">
         <div className="container">
           <div className="head-row">
-            <SectionHead eyebrow="The Lab" title="Pick a tool. They are all free." id="lab-title">
-              No sign-up. Nothing you type leaves your device.
+            <SectionHead eyebrow="For every citizen" title="Know your leaders. Ask better." id="civic-title">
+              Free, anonymous, in your browser. Share the results with your family and your tole.
             </SectionHead>
             <Link className="btn btn--ghost" to="/lab/">All tools <Arrow /></Link>
           </div>
-          <ToolTiles />
+          <ToolTiles items={CIVIC_TOOLS} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="data-title">
+        <div className="container">
+          <div className="head-row">
+            <SectionHead eyebrow="Every vote counts" title="Some seats were won by five votes" id="data-title">
+              Every seat from the last elections, sorted by winning margin.
+            </SectionHead>
+            <Link className="btn btn--ghost" to="/lab/vote-count/">How close was my area? <Arrow /></Link>
+          </div>
+          <MarginFinder limit={6} />
         </div>
       </section>
 
@@ -95,8 +150,8 @@ export default function Home() {
 
       <section className="section section--dark" aria-labelledby="pillars-title">
         <div className="container">
-          <SectionHead eyebrow="What we are about" title="Three things win elections now" id="pillars-title">
-            A clear policy, the right numbers and content the algorithm wants to show. We do all three.
+          <SectionHead eyebrow="What NiTi_LAB is about" title="Policy, data and the algorithm, made public" id="pillars-title">
+            Three forces shape who leads Nepal. We explain all three, openly, so citizens are not left guessing.
           </SectionHead>
           <div className="pillars3">
             {PILLARS.map((p) => (
@@ -113,71 +168,71 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="data-title">
+      <VoterTools />
+
+      <section className="section section--surface" aria-labelledby="lead-title">
         <div className="container">
           <div className="head-row">
-            <SectionHead eyebrow="This week in data" title="Some seats were won by five votes" id="data-title">
-              Every seat, sorted by winning margin. This is why every door, post and polling agent counts.
+            <SectionHead eyebrow="Thinking of leading?" title="Good leaders prepare. Start here." id="lead-title">
+              Free tools for anyone who wants to serve: in a ward, a party, a union or a campus.
             </SectionHead>
-            <Link className="btn btn--ghost" to="/data/">Open the data hub <Arrow /></Link>
+            <Link className="btn btn--ghost" to="/lab/">All tools <Arrow /></Link>
           </div>
-          <MarginFinder limit={6} />
+          <ToolTiles items={TOOLS.slice(0, 4)} />
         </div>
       </section>
 
-      <section className="section section--surface" id="work-with-us" aria-labelledby="ppm-title">
+      <section className="section" aria-labelledby="reads-title">
         <div className="container">
-          <SectionHead eyebrow="Work with us" title="We prepare you. We present you. We manage you." id="ppm-title" center>
-            For candidates, parties and organisation panels, in every kind of election in Nepal.
-          </SectionHead>
-          <div className="ppm3">
-            {PPM.map((p, i) => (
-              <article className="ppm3-card" key={p.k}>
-                <span className="ppm3-n">0{i + 1}</span>
-                <span className="ppm3-k">{p.k}</span>
-                <h3>{p.t}</h3>
-                <ul className="checklist">{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          <div className="head-row">
+            <SectionHead eyebrow="Read" title="Plain-language guides" id="reads-title">Free to read and share, with sources.</SectionHead>
+            <Link className="btn btn--ghost" to="/insights/">All insights <Arrow /></Link>
+          </div>
+          <div className="grid g3">
+            {READS.map(([tag, t, d, to]) => (
+              <article className="card post" key={to}>
+                <span className="post-type">{tag}</span>
+                <h3><Link to={to} className="stretched">{t}</Link></h3>
+                <p>{d}</p>
+                <div className="foot"><span className="text-link">Read <Arrow /></span></div>
               </article>
             ))}
           </div>
-          <div className="btn-row" style={{ justifyContent: 'center', marginTop: '2rem' }}>
-            <Link className="btn btn--crimson" to="/contact/?topic=proposal">Get a proposal <Arrow /></Link>
-            <Link className="btn btn--ghost" to="/services/#packages">Packages</Link>
-            <Link className="btn btn--ghost" to="/training/">Speech training</Link>
-          </div>
-          <p className="small muted" style={{ textAlign: 'center', marginTop: '1rem' }}>{SETTINGS.proposalPromise} · Any lawful party or independent · One client per race</p>
         </div>
       </section>
 
-      <WorkShowcase />
-
-      <section className="section" aria-labelledby="cal-title">
+      <section className="section section--surface" aria-labelledby="cal-title">
         <div className="container split split--top">
           <div>
-            <SectionHead eyebrow="Election calendar" title="What is coming, and when to start" id="cal-title">
-              <p>From local elections to NRNA, the Bar, FNCCI and campus unions.</p>
+            <SectionHead eyebrow="Election calendar" title="What is coming next" id="cal-title">
+              <p>From local elections to campus unions and professional bodies.</p>
             </SectionHead>
-            <div className="btn-row"><Link className="btn" to="/campaigns/">Every election we cover <Arrow /></Link></div>
+            <div className="btn-row"><Link className="btn" to="/campaigns/">All elections <Arrow /></Link></div>
           </div>
           <ElectionCalendar />
         </div>
       </section>
 
       <ElectionTicker />
+      <WorkShowcase />
 
-      <VoterTools />
-
-      <section className="section section--surface" aria-labelledby="faq-title">
-        <div className="container split split--top">
-          <SectionHead eyebrow="Questions" title="What people ask us first" id="faq-title">
-            <p>Can't find your answer? <Link to="/contact/">Ask us directly</Link>.</p>
-          </SectionHead>
-          <Accordion items={FAQS} />
+      <section className="section work-band" id="work-with-us" aria-labelledby="ppm-title">
+        <div className="container split">
+          <div>
+            <SectionHead eyebrow="For candidates and organisations" title="We prepare, present and manage leaders" id="ppm-title">
+              <p>Our tools are free. Our professional work pays for them: strategy, data, media, social and training for candidates, parties and organisation panels, any lawful party, one client per race.</p>
+            </SectionHead>
+            <div className="btn-row"><Link className="btn" to="/services/">How we work <Arrow /></Link><Link className="btn btn--ghost" to="/contact/?topic=proposal">Get a proposal</Link></div>
+          </div>
+          <div className="ppm-mini">
+            {PPM.map((p, i) => <div key={p.k}><span>0{i + 1}</span><b>{p.k}</b><p>{p.items.slice(0, 2).join(' · ')}</p></div>)}
+          </div>
         </div>
+        <p className="container small muted" style={{ marginTop: '1.5rem' }}>{SETTINGS.proposalPromise} · <Link to="/ethics/">Our rules for clean campaigns</Link></p>
       </section>
 
-      <CTA title="Ready for the real thing?" text="Tell us about your race. Free discovery call, proposal within two working days."
-        primary={{ to: '/contact/?topic=proposal', label: 'Get a proposal' }} secondary={{ to: '/lab/', label: 'Back to the Lab' }} />
+      <CTA title="Ask better. Vote better." text="Make your ward’s list of questions in one minute and share it with your tole."
+        primary={{ to: '/lab/ward-needs/', label: 'What does my ward need?' }} secondary={{ to: '/lab/', label: 'All free tools' }} />
     </>
   )
 }

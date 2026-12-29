@@ -1349,6 +1349,150 @@ const FORMS = {
         "required": true
       }
     ]
+  },
+  "pulse": {
+    "title": "Citizen pulse",
+    "sheet": "Citizen pulse",
+    "minMs": 1500,
+    "fields": [
+      {
+        "name": "kind",
+        "type": "select",
+        "label": "Type",
+        "required": true,
+        "options": [
+          "Ward priorities",
+          "Report card"
+        ]
+      },
+      {
+        "name": "district",
+        "type": "select",
+        "label": "District",
+        "options": [
+          "Achham",
+          "Arghakhanchi",
+          "Baglung",
+          "Baitadi",
+          "Bajhang",
+          "Bajura",
+          "Banke",
+          "Bara",
+          "Bardiya",
+          "Bhaktapur",
+          "Bhojpur",
+          "Chitwan",
+          "Dadeldhura",
+          "Dailekh",
+          "Dang",
+          "Darchula",
+          "Dhading",
+          "Dhankuta",
+          "Dhanusha",
+          "Dolakha",
+          "Dolpa",
+          "Doti",
+          "Eastern Rukum",
+          "Gorkha",
+          "Gulmi",
+          "Humla",
+          "Ilam",
+          "Jajarkot",
+          "Jhapa",
+          "Jumla",
+          "Kailali",
+          "Kalikot",
+          "Kanchanpur",
+          "Kapilvastu",
+          "Kaski",
+          "Kathmandu",
+          "Kavrepalanchok",
+          "Khotang",
+          "Lalitpur",
+          "Lamjung",
+          "Mahottari",
+          "Makwanpur",
+          "Manang",
+          "Morang",
+          "Mugu",
+          "Mustang",
+          "Myagdi",
+          "Nawalpur",
+          "Nuwakot",
+          "Okhaldhunga",
+          "Palpa",
+          "Panchthar",
+          "Parasi",
+          "Parbat",
+          "Parsa",
+          "Pyuthan",
+          "Ramechhap",
+          "Rasuwa",
+          "Rautahat",
+          "Rolpa",
+          "Rupandehi",
+          "Salyan",
+          "Sankhuwasabha",
+          "Saptari",
+          "Sarlahi",
+          "Sindhuli",
+          "Sindhupalchok",
+          "Siraha",
+          "Solukhumbu",
+          "Sunsari",
+          "Surkhet",
+          "Syangja",
+          "Tanahun",
+          "Taplejung",
+          "Tehrathum",
+          "Udayapur",
+          "Western Rukum"
+        ]
+      },
+      {
+        "name": "place",
+        "type": "text",
+        "label": "Local government",
+        "max": 160
+      },
+      {
+        "name": "issues",
+        "type": "checkboxes",
+        "label": "Top issues",
+        "options": [
+          "Drinking water",
+          "Local roads",
+          "Jobs and income",
+          "Health post",
+          "Schools",
+          "Honesty and transparency",
+          "Youth and migration",
+          "Women and inclusion",
+          "Farming and markets",
+          "Waste and sanitation",
+          "Floods and landslides",
+          "Ward office service"
+        ]
+      },
+      {
+        "name": "trait",
+        "type": "select",
+        "label": "Most important in a leader",
+        "options": [
+          "Honest, even when it costs them",
+          "Gets things built",
+          "Easy to reach when I need them",
+          "Speaks up for people like me",
+          "Plans carefully with facts"
+        ]
+      },
+      {
+        "name": "ratings",
+        "type": "text",
+        "label": "Ratings",
+        "max": 400
+      }
+    ]
   }
 };
 

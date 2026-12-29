@@ -62,7 +62,7 @@ function Header({ onSearch }) {
         <Link className="brand" to="/" aria-label="NiTi_LAB home">
           <Logo />
           <span className="brand-name">NITILAB</span>
-          <span className="brand-tag">Campaigns · Data<br />Media · Training</span>
+          <span className="brand-tag">Niti · Data<br />Algorithm</span>
         </Link>
 
         <nav className="nav" aria-label="Main">
@@ -77,7 +77,7 @@ function Header({ onSearch }) {
           <button className="icon-btn" type="button" onClick={() => { setOpen(false); onSearch() }} aria-label="Search the site">
             {I.search}
           </button>
-          <Link className="btn btn--crimson btn--sm header-cta" to="/contact/?topic=proposal">Get a proposal</Link>
+          <Link className="btn btn--crimson btn--sm header-cta" to="/lab/ward-needs/">Have your say</Link>
           <button className={`burger ${open ? 'is-open' : ''}`} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             <span /><span /><span />
           </button>
@@ -99,7 +99,7 @@ function Header({ onSearch }) {
           </ul>
         </nav>
         <div className="drawer-foot">
-          <Link className="btn btn--crimson drawer-cta" to="/contact/?topic=proposal">Get a proposal <span className="arrow">→</span></Link>
+          <Link className="btn btn--crimson drawer-cta" to="/lab/">Free tools <span className="arrow">→</span></Link>
           <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>
         </div>
       </div>
@@ -139,7 +139,7 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" to="/"><Logo /><span className="brand-name">NITILAB</span></Link>
-            <p>Election campaign, media and data company. Strategy, social media, paid ads, voter data and training for every election in Nepal.</p>
+            <p>Policy, data and the algorithm, made public. Free civic tools for every Nepali, and professional campaign work for leaders and organisations.</p>
             <div className="social">{SOCIAL.map((s) => <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">{s.label}</a>)}</div>
           </div>
           <nav aria-labelledby="f-org">

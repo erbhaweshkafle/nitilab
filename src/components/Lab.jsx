@@ -350,11 +350,24 @@ const SAMPLE_SPEECH = 'Friends, I grew up on this street. I know what it means t
 
 function Teleprompter({ text, wpm, onClose }) {
   const box = useRef(null)
-  const [play, setPlay] = useState(true)
+  const pos = useRef(0)
+  const [count, setCount] = useState(3)
+  const [play, setPlay] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [mirror, setMirror] = useState(false)
+  // 3-2-1 countdown, then it scrolls by itself
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); if (e.key === ' ') { e.preventDefault(); setPlay((p) => !p) } }
+    if (count <= 0) { setPlay(true); return }
+    const t = setTimeout(() => setCount((c) => c - 1), 800)
+    return () => clearTimeout(t)
+  }, [count])
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setCount(0); setPlay((p) => !p) }
+      if (e.key === 'ArrowUp') setSpeed((s) => Math.min(2.5, +(s + 0.1).toFixed(1)))
+      if (e.key === 'ArrowDown') setSpeed((s) => Math.max(0.3, +(s - 0.1).toFixed(1)))
+    }
     window.addEventListener('keydown', onKey)
     document.documentElement.classList.add('menu-open')
     return () => { window.removeEventListener('keydown', onKey); document.documentElement.classList.remove('menu-open') }
@@ -362,34 +375,42 @@ function Teleprompter({ text, wpm, onClose }) {
   useEffect(() => {
     let raf, last = performance.now()
     const el = box.current
+    if (el) pos.current = el.scrollTop
     const words = text.split(/\s+/).filter(Boolean).length || 1
     const tick = (t) => {
-      const dt = (t - last) / 1000; last = t
+      const dt = Math.min(0.1, (t - last) / 1000); last = t
       if (play && el) {
         const total = el.scrollHeight - el.clientHeight
-        const secs = (words / wpm) * 60
-        el.scrollTop += (total / secs) * dt * speed
+        const pxPerSec = Math.max(25, total / ((words / wpm) * 60))
+        // Keep a fractional position ourselves: browsers round scrollTop, so tiny steps would never move
+        if (Math.abs(el.scrollTop - pos.current) > 2) pos.current = el.scrollTop
+        pos.current = Math.min(total, pos.current + pxPerSec * dt * speed)
+        el.scrollTop = Math.round(pos.current)
+        if (pos.current >= total) setPlay(false)
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [play, speed, wpm, text])
+  const restart = () => { if (box.current) box.current.scrollTop = 0; pos.current = 0; setPlay(false); setCount(3) }
   return (
     <div className="prompter" role="dialog" aria-modal="true" aria-label="Teleprompter">
       <div className="prompter-bar">
-        <button type="button" onClick={() => setPlay(!play)}>{play ? 'Pause' : 'Play'}</button>
-        <button type="button" onClick={() => setSpeed((s) => Math.max(0.5, +(s - 0.1).toFixed(1)))} aria-label="Slower">−</button>
+        <button type="button" className="prompter-play" onClick={() => { setCount(0); setPlay(!play) }}>{play ? 'Pause' : 'Play'}</button>
+        <button type="button" onClick={() => setSpeed((s) => Math.max(0.3, +(s - 0.1).toFixed(1)))} aria-label="Slower">−</button>
         <span>{speed.toFixed(1)}×</span>
-        <button type="button" onClick={() => setSpeed((s) => Math.min(2, +(s + 0.1).toFixed(1)))} aria-label="Faster">+</button>
+        <button type="button" onClick={() => setSpeed((s) => Math.min(2.5, +(s + 0.1).toFixed(1)))} aria-label="Faster">+</button>
         <button type="button" onClick={() => setMirror(!mirror)} aria-pressed={mirror}>Mirror</button>
-        <button type="button" onClick={() => { box.current.scrollTop = 0 }}>Restart</button>
+        <button type="button" onClick={restart}>Restart</button>
         <button type="button" className="prompter-x" onClick={onClose}>Close ✕</button>
       </div>
-      <div className="prompter-text" ref={box} style={mirror ? { transform: 'scaleX(-1)' } : undefined}>
-        <div className="prompter-pad" />{text.split('\n').map((p, i) => <p key={i}>{p}</p>)}<div className="prompter-pad" />
+      <div className="prompter-text" ref={box} onClick={() => { setCount(0); setPlay((p) => !p) }} style={mirror ? { transform: 'scaleX(-1)' } : undefined}>
+        <div className="prompter-pad" />{text.split('\n').filter((p) => p.trim()).map((p, i) => <p key={i}>{p}</p>)}<div className="prompter-pad" />
       </div>
       <div className="prompter-line" aria-hidden="true" />
+      {count > 0 && <div className="prompter-count" aria-live="assertive">{count}</div>}
+      {!play && count === 0 && <div className="prompter-hint">Paused · tap the text or press Space to continue</div>}
     </div>
   )
 }
@@ -537,14 +558,14 @@ export function WinNumber() {
    Tool catalogue (Lab hub, home page, menus)
    ═════════════════════════════════════════════════════════════ */
 export const TOOLS = [
-  { slug: 'candidate-type', to: '/lab/candidate-type/', kicker: 'Niti', title: 'What kind of leader are you?', blurb: '8 questions. Your type, your blind spots and what you need from a campaign.', meta: '2 min', tone: 'blue', art: 'type' },
+  { slug: 'candidate-type', to: '/lab/candidate-type/', kicker: 'Leaders', title: 'What kind of leader are you?', blurb: '8 questions. Your type, your blind spots and what you need to grow.', meta: '2 min', tone: 'blue', art: 'type' },
   { slug: 'post-check', to: '/lab/post-check/', kicker: 'Algorithm', title: 'Will the algorithm like your post?', blurb: 'Paste a post. Get a reach score and fixes for Facebook, Instagram, TikTok, YouTube and X.', meta: 'Instant', tone: 'red', art: 'post' },
-  { slug: 'speech', to: '/lab/speech/', kicker: 'Present', title: 'Speech lab and teleprompter', blurb: 'Time it, test it for clarity and connection, then read it from a free teleprompter.', meta: 'Free', tone: 'ink', art: 'speech' },
+  { slug: 'speech', to: '/lab/speech/', kicker: 'Speaking', title: 'Speech lab and teleprompter', blurb: 'Time it, test it for clarity and connection, then read it from a free teleprompter.', meta: 'Free', tone: 'ink', art: 'speech' },
   { slug: 'win-number', to: '/lab/win-number/', kicker: 'Data', title: 'What is your win number?', blurb: 'How many votes you need, how many people to meet, and how many volunteers.', meta: '1 min', tone: 'white', art: 'win' },
   { slug: 'close-races', to: '/data/#margins', kicker: 'Data', title: 'Where are the close races?', blurb: 'Every seat sorted by winning margin. Some were decided by five votes.', meta: 'Live data', tone: 'surface', art: 'bars' },
-  { slug: 'area', to: '/data/#preview', kicker: 'Data', title: 'What happened in your area?', blurb: 'Pick any of 753 local governments for its result and margin.', meta: '753 places', tone: 'surface', art: 'map' },
-  { slug: 'find', to: '/?tool=find#tools', kicker: 'Voters', title: 'Who represents you?', blurb: 'Your mayor, deputy and members of parliament in seconds.', meta: 'Search', tone: 'surface', art: 'find' },
-  { slug: 'quiz', to: '/?tool=quiz#tools', kicker: 'Voters', title: 'Civic quiz', blurb: 'Six questions on how your local government works.', meta: '2 min', tone: 'surface', art: 'quiz' }
+  { slug: 'quiz', to: '/?tool=quiz#tools', kicker: 'Learn', title: 'Civic quiz', blurb: 'Six questions on how your local government works.', meta: '2 min', tone: 'surface', art: 'quiz' },
+  { slug: 'local-gov', to: '/local-government-nepal/', kicker: 'Learn', title: 'Who decides what?', blurb: 'What your ward, municipality and province are each responsible for.', meta: '6 min read', tone: 'surface', art: 'map' },
+  { slug: 'system', to: '/electoral-system-nepal/', kicker: 'Learn', title: 'How your vote becomes a seat', blurb: 'Nepal’s mixed electoral system, explained simply.', meta: '7 min read', tone: 'surface', art: 'find' }
 ]
 
 export function ToolArt({ kind }) {
@@ -560,12 +581,13 @@ export function ToolArt({ kind }) {
   }
 }
 
-export function ToolTiles({ only }) {
-  const list = only ? TOOLS.filter((t) => only.includes(t.slug)) : TOOLS
+export function ToolTiles({ only, items, small }) {
+  const base = items || TOOLS
+  const list = only ? base.filter((t) => only.includes(t.slug)) : base
   return (
     <div className="tiles">
       {list.map((t, i) => (
-        <Link key={t.slug} to={t.to} className={`tile tile--${t.tone} ${i < 4 ? 'tile--big' : ''}`}>
+        <Link key={t.slug} to={t.to} className={`tile tile--${t.tone} ${i < 4 && !small ? 'tile--big' : ''}`}>
           <div className="tile-top"><span className="tile-kicker">{t.kicker}</span><span className="sticker">{t.meta}</span></div>
           <div className="tile-art"><ToolArt kind={t.art} /></div>
           <h3>{t.title}</h3>

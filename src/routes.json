@@ -1,13 +1,28 @@
 [
  {
   "path": "/",
-  "title": "NiTi_LAB | Free tools and campaigns for Nepal's next leaders",
-  "description": "Find your leader type, check your post against the algorithm, time your speech and find your win number. Free tools from NiTi_LAB, plus campaigns for every election in Nepal."
+  "title": "NiTi_LAB | Better leaders start with better questions",
+  "description": "Free civic tools for every Nepali: who represents you, what your ward needs and the questions to ask candidates, how close your last election was, and report cards for local government."
  },
  {
   "path": "/lab/",
-  "title": "NiTi Lab: free tools for candidates and campaign teams | NiTi_LAB",
-  "description": "Leader type test, social media post checker, speech lab with teleprompter, win number calculator and close-race finder. Free, no sign-up."
+  "title": "NiTi Lab: free civic and leadership tools | NiTi_LAB",
+  "description": "Ward priorities and questions for candidates, did your vote count, local government report card, leader type test, post checker, speech lab and win number."
+ },
+ {
+  "path": "/lab/ward-needs/",
+  "title": "What does your ward need? Questions to ask candidates | NiTi_LAB",
+  "description": "Pick your ward's top issues and get the questions to ask every candidate, ready to share on WhatsApp."
+ },
+ {
+  "path": "/lab/vote-count/",
+  "title": "Did your vote count? How close was your local election | NiTi_LAB",
+  "description": "See how many votes decided your mayor or chair in 2022, and check you are ready to vote next time."
+ },
+ {
+  "path": "/lab/report-card/",
+  "title": "Rate your local government: citizen report card | NiTi_LAB",
+  "description": "Rate your ward office on water, roads, health, schools, service and honesty. Download and share your report card."
  },
  {
   "path": "/lab/candidate-type/",
