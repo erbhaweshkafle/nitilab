@@ -78,6 +78,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="credits" element={<Credits />} />
           <Route path="admin/*" element={<AdminRedirect />} />
+          <Route path=":prefix/admin/*" element={<AdminRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

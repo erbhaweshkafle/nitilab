@@ -9,9 +9,11 @@ const base = process.env.BASE_PATH ? process.env.BASE_PATH.replace(/\/?$/, '/') 
 // The content admin (public/admin/index.html) is a separate page, not part of the React app.
 // Without this, the dev server's single-page fallback answers /admin/ with the site's 404 page.
 const adminPage = () => {
+  // Any address ending in /admin or /admin/ (with or without a /nitilab/ prefix) opens the admin page,
+  // so both localhost:5173/admin/ and localhost:5173/nitilab/admin/ work.
   const rewrite = (req, _res, next) => {
-    const m = req.url && req.url.match(/^(.*\/admin)\/?(\?.*)?$/)
-    if (m) req.url = `${m[1]}/index.html${m[2] || ''}`
+    const m = req.url && req.url.match(/^[^?]*\/admin\/?(\?.*)?$/)
+    if (m) req.url = `${base}admin/index.html${m[1] || ''}`
     next()
   }
   return {
