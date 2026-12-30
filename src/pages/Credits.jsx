@@ -2,6 +2,7 @@ import { PageHero, SectionHead } from '../components/UI'
 import { PHOTOS, src } from '../lib/images'
 import { Link } from 'react-router-dom'
 import { POSTS, imgUrl, photoSource } from '../lib/editorial'
+import { PHOTOS_PX, pxSrc } from '../components/Landmarks'
 
 export default function Credits() {
   return (
@@ -19,6 +20,15 @@ export default function Credits() {
                   <h3 style={{ fontSize: '1.05rem' }}><Link to={`/insights/${p.slug}/`}>{p.title}</Link></h3>
                   <p className="muted small" style={{ margin: 0 }}>Photo by <a href={p.coverCreditUrl || 'https://www.pexels.com/'} target="_blank" rel="noopener noreferrer">{p.coverCredit || 'a Pexels photographer'}</a> on <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></p>
                 </figcaption>
+              </figure>
+            ))}
+          </div>
+          <h3 className="h3" style={{ marginTop: '2.5rem' }}>Page and section photos</h3>
+          <div className="grid g3">
+            {Object.entries(PHOTOS_PX).filter(([, p]) => !POSTS.some((x) => x.cover && x.cover.includes(String(p.id)))).map(([k, p]) => (
+              <figure className="card post" key={k}>
+                <div className="thumb"><img src={pxSrc(k, 800, 450)} alt={p.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+                <figcaption className="body"><p className="muted small" style={{ margin: 0 }}>{p.alt}. Photo by <a href={p.url} target="_blank" rel="noopener noreferrer">{p.by}</a> on <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></p></figcaption>
               </figure>
             ))}
           </div>

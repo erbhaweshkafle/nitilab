@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { photoBg } from './Landmarks'
 
 /* What "Niti" means, and the roles NiTi_LAB takes on in the policy cycle.
    Edit the wording here; Nepali first, English below it. */
@@ -129,7 +130,7 @@ export function StatementBand() {
   }, [])
   const words = (t, start) => t.split(' ').map((w, k) => <Fragment key={k}><span className="sw"><span style={{ transitionDelay: `${(start + k) * 90}ms` }}>{w}</span></span>{' '}</Fragment>)
   return (
-    <section ref={ref} className={`statement-band ${inView ? 'is-in' : ''}`} aria-labelledby="statement-title">
+    <section ref={ref} className={`statement-band statement-band--photo ${inView ? 'is-in' : ''}`} style={photoBg('patan', 1920, 900)} aria-labelledby="statement-title">
       <div className="container statement-inner">
         <h2 id="statement-title">{words('Policy, explained.', 0)}<span className="statement-accent">{words('For every Nepali.', 2)}</span></h2>
         <p>Understand the decisions, budgets, laws and leaders shaping your everyday life. Independent explanations, sourced information and public data, free for everyone.</p>

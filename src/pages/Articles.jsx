@@ -1,3 +1,4 @@
+import { photoBg } from '../components/Landmarks'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SectionHead, Seg } from '../components/UI'
@@ -20,7 +21,7 @@ export function ArticlesIndex() {
   const [lead, ...rest] = list
   return (
     <>
-      <section className="ed-hero" aria-labelledby="art-title">
+      <section className="ed-hero ed-hero--photo" style={photoBg('skyline', 1920, 720)} aria-labelledby="art-title">
         <div className="container">
           <span className="eyebrow">Articles · लेख</span>
           <h1 id="art-title">News, explainers, analysis and data</h1>

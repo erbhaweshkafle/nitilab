@@ -9,6 +9,8 @@ import { Cover, TopicTile, VideoCard, QuizCard, NewsletterBand, SeeAll, TypeLabe
 import { SocialSection } from '../components/Social'
 import { NitiDefinition, NitiDuty, StatementBand } from '../components/NitiHero'
 import GrowingPolicy from '../components/GrowingPolicy'
+import { NumbersBand, JourneyTimeline, DocumentsBanner, TakePartBand } from '../components/Landmarks'
+import { neNum } from '../lib/bsdate'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
@@ -23,7 +25,7 @@ function VoterTools() {
     <section className="section" id="tools" aria-labelledby="tools-title">
       <div className="container">
         <div className="head-row">
-          <SectionHead eyebrow={<><span className="sec-n">04</span>Elections and democracy</>} title="Your vote. Your representation." id="tools-title">Type your municipality or rural municipality to see who you elected, and how close it was.</SectionHead>
+          <SectionHead eyebrow={<Kick n="04" k="Elections and democracy" />} title="Your vote. Your representation." id="tools-title">Type your municipality or rural municipality to see who you elected, and how close it was.</SectionHead>
           <Tabs label="Choose a tool" value={tool} onChange={setTool} tabs={[{ id: 'find', label: 'Who represents me?' }, { id: 'quiz', label: 'Quick quiz' }]} />
         </div>
         <div className="tab-panel" key={tool} id={`panel-${tool}`} role="tabpanel" aria-labelledby={`tab-${tool}`}>
@@ -51,10 +53,13 @@ const COMING = [
   ['Where are public projects?', 'Status, budget, spending, responsible agency and delays, project by project.']
 ]
 
+const NE_KICK = { Editorial: 'सम्पादकीय', 'Understanding Nepal': 'नेपाल बुझौं', 'Public accountability': 'सार्वजनिक जवाफदेहिता', 'Elections and democracy': 'निर्वाचन र लोकतन्त्र', Learn: 'सिकौं', 'Public information': 'सार्वजनिक सूचना', 'Follow us': 'हामीसँग जोडिनुहोस्' }
+const Kick = ({ n, k }) => <><span className="sec-n" lang="ne">{neNum(n)}</span>{NE_KICK[k] && <span className="kick-ne" lang="ne">{NE_KICK[k]}</span>}<span className="kick-en">{k}</span></>
+
 function SecHead({ n, kicker, title, id, children, to, cta }) {
   return (
     <div className="head-row">
-      <SectionHead eyebrow={<><span className="sec-n">{n}</span>{kicker}</>} title={title} id={id}>{children}</SectionHead>
+      <SectionHead eyebrow={<Kick n={n} k={kicker} />} title={title} id={id}>{children}</SectionHead>
       {to && <SeeAll to={to}>{cta}</SeeAll>}
     </div>
   )
@@ -131,6 +136,8 @@ export default function Home() {
         </div>
       </section>
 
+      <NumbersBand />
+
       <section className="section" aria-labelledby="civic-title">
         <div className="container">
           <SecHead n="03" kicker="Public accountability" title="Follow public money and public promises" id="civic-title" to="/lab/" cta="Open all civic tools">
@@ -159,6 +166,8 @@ export default function Home() {
         </div>
       </section>
 
+      <JourneyTimeline />
+
       <section className="section" aria-labelledby="watch-title">
         <div className="container">
           <SecHead n="05" kicker="Learn" title="Two minutes to understand it" id="watch-title" to="/videos/" cta="Watch all videos" />
@@ -171,10 +180,12 @@ export default function Home() {
         </div>
       </section>
 
+      <DocumentsBanner />
+
       <section className="section section--surface" aria-labelledby="cal-title">
         <div className="container split split--top">
           <div>
-            <SectionHead eyebrow={<><span className="sec-n">06</span>Public information</>} title="What is happening next?" id="cal-title">
+            <SectionHead eyebrow={<Kick n="06" k="Public information" />} title="What is happening next?" id="cal-title">
               <p>Local and provincial elections, plus the student, professional and business bodies that elect their leaders too. Dates are marked as expected, estimated or proposed until officially announced.</p>
             </SectionHead>
             <p className="small muted">Calendar reviewed 29 December 2026.</p>
@@ -184,7 +195,9 @@ export default function Home() {
         </div>
       </section>
 
-      <SocialSection eyebrow={<><span className="sec-n">07</span>Follow us</>} />
+      <TakePartBand />
+
+      <SocialSection eyebrow={<Kick n="07" k="Follow us" />} />
 
       <NewsletterBand />
 

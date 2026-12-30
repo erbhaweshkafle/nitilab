@@ -69,7 +69,7 @@ export function LocalElection2027() {
             Every metropolitan city, sub-metropolitan city, municipality and rural municipality elects its leadership on one ballot, using first-past-the-post voting.
           </SectionHead>
           <div className="dash">
-            <div className="table-wrap" style={{ maxHeight: 'none' }} data-reveal>
+            <div className="table-wrap" style={{ maxHeight: 'none' }} data-reveal tabIndex={0} role="region" aria-label="Table">
               <table className="data">
                 <thead><tr><th scope="col">Type of local government</th><th scope="col" className="num">Number</th><th scope="col">Elected leadership</th><th scope="col" className="bar-cell">Share</th></tr></thead>
                 <tbody>{TYPES.map(([t, n, l]) => <tr key={t}><th scope="row">{t}</th><td className="num"><b>{n}</b></td><td>{l}</td><td className="bar-cell"><div className="hbar"><span style={{ width: `${(n / 460) * 100}%`, background: 'var(--blue)' }} /></div></td></tr>)}</tbody>

@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useRef, Suspense, Component } from 'r
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { NAV, UTILITY, CONTACT } from '../lib/site'
 import { SocialIcons } from './Social'
+import { bsLong } from '../lib/bsdate'
 import { useRevealAll } from '../lib/hooks'
 import { Logo, I } from './Icons'
 import CommandPalette from './CommandPalette'
@@ -61,7 +62,7 @@ function Header({ onSearch }) {
     <>
     <div className="utility">
       <div className="container utility-inner">
-        <p><b>Nepal's civic knowledge platform</b><span> · Independent · Evidence-based · For everyone</span></p>
+        <p className="utility-date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg><b lang="ne">{bsLong()}</b><span> · {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></p>
         <nav aria-label="About NiTi_LAB">
           {UTILITY.map((u) => <Link key={u.to} to={u.to}>{u.label}</Link>)}
           <SocialIcons />

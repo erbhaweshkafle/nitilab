@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import settings from '../content/settings.json'
+import { Link } from 'react-router-dom'
 import { SectionHead } from './UI'
+import { POSTS, imgUrl } from '../lib/editorial'
 
 const S = settings.social || {}
 const handle = S.instagramHandle || 'nitilabnepal'
@@ -88,14 +90,26 @@ function InstagramPanel() {
           ))}
         </ul>
       ) : (
-        <div className="spanel-empty">
-          {state === 'loading' ? <p>Loading the latest posts…</p> : (
-            <>
-              <p className="spanel-big">Daily policy explainers, in under a minute.</p>
-              <p>Follow <b>@{handle}</b> for short videos, carousels and election updates.</p>
-            </>
-          )}
-        </div>
+        state === 'loading' ? <div className="spanel-empty"><p>Loading the latest posts…</p></div> : (
+          <div className="ig-fallback">
+            <p className="ig-fallback-label">Our latest explainers</p>
+            <ul className="ig-grid">
+              {POSTS.filter((p) => p.cover).slice(0, 5).map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/insights/${p.slug}/`} className="ig-tile ig-tile--post">
+                    {near && <img src={imgUrl(p.cover, 400, 400)} alt="" loading="lazy" />}
+                    <span>{p.title}</span>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href={S.instagram} target="_blank" rel="noopener noreferrer" className="ig-tile ig-tile--follow">
+                  {Glyph.instagram}<b>@{handle}</b><span>Follow us</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        )
       )}
       <div className="spanel-foot"><a href={S.instagram} target="_blank" rel="noopener noreferrer">See more on Instagram →</a></div>
     </article>
@@ -118,7 +132,7 @@ function FacebookPanel() {
     return () => { ro.disconnect(); clearTimeout(t) }
   }, [])
   const manual = (S.facebookPosts || []).filter((p) => p.url).slice(0, 6)
-  const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(S.facebook)}&tabs=timeline&width=${w}&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lazy=true`
+  const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(S.facebook)}&tabs=timeline&width=${w}&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lazy=true`
   return (
     <article className="spanel" ref={ref} aria-labelledby="fb-title">
       <PanelHead id="facebook" title={<span id="fb-title">Facebook</span>} sub="NiTi_LAB Nepal" href={S.facebook} />
@@ -128,7 +142,7 @@ function FacebookPanel() {
         </ul>
       ) : (
         <div className="fb-box">
-          {near ? <iframe key={w} src={src} width={w} height="640" title="Latest posts from NiTi_LAB on Facebook" loading="lazy" allow="encrypted-media; clipboard-write; picture-in-picture; web-share" /> : <p className="spanel-wait">Latest posts load as you scroll.</p>}
+          {near ? <iframe key={w} src={src} width={w} height="520" title="Latest posts from NiTi_LAB on Facebook" loading="lazy" allow="encrypted-media; clipboard-write; picture-in-picture; web-share" /> : <p className="spanel-wait">Latest posts load as you scroll.</p>}
         </div>
       )}
       <div className="spanel-foot"><a href={S.facebook} target="_blank" rel="noopener noreferrer">See more on Facebook →</a></div>

@@ -1,3 +1,4 @@
+import { photoBg } from '../components/Landmarks'
 import { Link, useParams } from 'react-router-dom'
 import { SectionHead } from '../components/UI'
 import { Cover, TopicRow, PostCard, VideoCard, QuizCard, ShareRow, NewsletterBand } from '../components/Editorial'
@@ -7,7 +8,7 @@ import { TOPICS, POSTS, VIDEOS, topicBySlug, quizBySlug } from '../lib/editorial
 export function PolicyHub() {
   return (
     <>
-      <section className="ed-hero" aria-labelledby="policy-title">
+      <section className="ed-hero ed-hero--photo" style={photoBg('patanSquare', 1920, 720)} aria-labelledby="policy-title">
         <div className="container">
           <span className="eyebrow">Policy topics · नीति</span>
           <h1 id="policy-title">Policy, explained for every Nepali</h1>

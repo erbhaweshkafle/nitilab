@@ -1,3 +1,4 @@
+import { photoBg } from '../components/Landmarks'
 import { Link, useParams } from 'react-router-dom'
 import { SectionHead } from '../components/UI'
 import { Quiz } from '../components/Interactive'
@@ -7,7 +8,7 @@ import { QUIZZES, quizBySlug, topicBySlug } from '../lib/editorial'
 export function QuizHub() {
   return (
     <>
-      <section className="ed-hero" aria-labelledby="quiz-title">
+      <section className="ed-hero ed-hero--photo" style={photoBg('village', 1920, 720)} aria-labelledby="quiz-title">
         <div className="container">
           <span className="eyebrow">Quizzes · प्रश्नोत्तर</span>
           <h1 id="quiz-title">How well do you know your democracy?</h1>

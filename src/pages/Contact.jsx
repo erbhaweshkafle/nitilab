@@ -8,7 +8,7 @@ import { electionBySlug, serviceById } from '../lib/content'
 
 const CHOICES = ['proposal', 'databrief', 'training', 'office', 'contact', 'media', 'careers', 'concern']
 // Old ?topic= links from around the site map onto the right form
-const TOPIC_MAP = { general: 'contact', contact: 'contact', civic: 'workshop', campaign: 'proposal', proposal: 'proposal', databrief: 'databrief', data: 'databrief', training: 'training', cohort: 'cohort', office: 'office', research: 'databrief', transparency: 'contact', ethics: 'concern', correction: 'contact', press: 'media', careers: 'careers', workshop: 'workshop', media: 'media', concern: 'concern', partner: 'partner' }
+const TOPIC_MAP = { general: 'contact', contact: 'contact', civic: 'workshop', campaign: 'proposal', proposal: 'proposal', databrief: 'databrief', data: 'databrief', training: 'training', cohort: 'cohort', office: 'office', research: 'databrief', transparency: 'contact', ethics: 'concern', correction: 'contact', press: 'media', careers: 'careers', volunteer: 'careers', workshop: 'workshop', media: 'media', concern: 'concern', partner: 'partner' }
 const PREFILL = { correction: { topic: 'Report an error in our content' }, transparency: { topic: 'Something else' } }
 
 /** Turns ?election=&role=&services=&message=&level=&area= into form values (from the planner, packages and data preview). */

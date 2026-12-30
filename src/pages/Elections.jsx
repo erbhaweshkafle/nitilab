@@ -54,7 +54,7 @@ function PartyTable({ tab, rows }) {
   const max = Math.max(...rows.map((r) => r[key] || 0))
   const sum = (k) => rows.reduce((a, r) => a + (r[k] || 0), 0)
   return (
-    <div className="table-wrap" style={{ maxHeight: 520 }}>
+    <div className="table-wrap" style={{ maxHeight: 520 }} tabIndex={0} role="region" aria-label="Results table">
       <table className="data">
         <thead><tr><th scope="col">Party</th>{cols.map(([k, l]) => <th key={k} scope="col" className="num">{l}</th>)}<th scope="col" className="bar-cell">Share</th></tr></thead>
         <tbody>
@@ -151,7 +151,7 @@ function DetailTable({ tab, rows, q, setQ }) {
         </div>
       </div>
       <p className="small muted" aria-live="polite" style={{ margin: '0 0 .6rem' }}>{fmt(filtered.length)} {tab === 'local' ? 'local levels' : 'constituencies'}{q && <> matching “{q}” · <button type="button" className="text-link" style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => setQ('')}>clear</button></>}</p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Party seats table">
         <table className="data">
           <thead>
             {tab === 'local' ? (

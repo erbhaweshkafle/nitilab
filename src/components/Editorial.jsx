@@ -19,7 +19,7 @@ export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size
   return (
     <div className={`cover cover--${size}`} style={{ '--c': color }} aria-hidden="true">
       {kicker && <span className={`cover-kicker type type--${typeSlug(kicker)}`}>{kicker}</span>}
-      {ne && <span className="cover-ne" lang="ne">{ne}</span>}
+      {ne && <span className="cover-ne" lang="ne" data-ne={ne} />}
       {label && <span className="cover-label">{label}</span>}
       {video && <span className="cover-play" />}
     </div>

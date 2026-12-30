@@ -1,10 +1,11 @@
+import { photoBg } from '../components/Landmarks'
 import { VideoCard, NewsletterBand } from '../components/Editorial'
 import { VIDEOS } from '../lib/editorial'
 
 export default function Videos() {
   return (
     <>
-      <section className="ed-hero" aria-labelledby="vid-title">
+      <section className="ed-hero ed-hero--photo" style={photoBg('townSquare', 1920, 720)} aria-labelledby="vid-title">
         <div className="container">
           <span className="eyebrow">Watch · भिडियो</span>
           <h1 id="vid-title">Short videos on how Nepal is governed</h1>
