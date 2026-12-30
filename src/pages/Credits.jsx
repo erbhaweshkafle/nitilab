@@ -1,14 +1,32 @@
 import { PageHero, SectionHead } from '../components/UI'
 import { PHOTOS, src } from '../lib/images'
+import { Link } from 'react-router-dom'
+import { POSTS, imgUrl, photoSource } from '../lib/editorial'
 
 export default function Credits() {
   return (
     <>
       <PageHero eyebrow="Credits" title="Photography on this website"
-        lede="All photographs are from Unsplash and are used under the Unsplash License. Thank you to the photographers." />
-      <section className="section" aria-labelledby="cr-title">
+        lede="Article photographs are from Pexels (Pexels License) and other site photographs are from Unsplash (Unsplash License). Thank you to the photographers." />
+      <section className="section" aria-labelledby="px-title">
         <div className="container">
-          <SectionHead eyebrow="Unsplash" title="Photo credits" id="cr-title" />
+          <SectionHead eyebrow="Pexels" title="Article photos" id="px-title" />
+          <div className="grid g3">
+            {POSTS.filter((p) => p.cover && photoSource(p.cover) === 'Pexels').map((p) => (
+              <figure className="card post" key={p.slug}>
+                <div className="thumb"><img src={imgUrl(p.cover, 800, 450)} alt={p.coverAlt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+                <figcaption className="body">
+                  <h3 style={{ fontSize: '1.05rem' }}><Link to={`/insights/${p.slug}/`}>{p.title}</Link></h3>
+                  <p className="muted small" style={{ margin: 0 }}>Photo by <a href={p.coverCreditUrl || 'https://www.pexels.com/'} target="_blank" rel="noopener noreferrer">{p.coverCredit || 'a Pexels photographer'}</a> on <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section section--surface" aria-labelledby="cr-title">
+        <div className="container">
+          <SectionHead eyebrow="Unsplash" title="Other photos" id="cr-title" />
           <div className="grid g3">
             {Object.entries(PHOTOS).map(([k, p]) => (
               <figure className="card post" key={k} data-reveal>

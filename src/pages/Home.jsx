@@ -7,6 +7,7 @@ import { ToolTiles } from '../components/Lab'
 import { CIVIC_TOOLS } from '../components/Civic'
 import { Cover, TopicTile, VideoCard, QuizCard, NewsletterBand, SeeAll, TypeLabel } from '../components/Editorial'
 import { SocialSection } from '../components/Social'
+import { NitiDefinition, NitiDuty, StatementBand } from '../components/NitiHero'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
@@ -67,9 +68,9 @@ export default function Home() {
       <section className="ed-front" aria-labelledby="front-title">
         <div className="container front-grid">
           <div className="front-intro">
-            <p className="front-date"><span className="front-kicker">Nepal's civic knowledge platform</span><span>{today()}</span></p>
-            <h1 id="front-title">Policy, explained. <span className="accent">For every Nepali.</span></h1>
-            <p className="lede">Understand the decisions, budgets, laws and leaders shaping your everyday life. Independent explanations, sourced information and public data, free for everyone.</p>
+            <p className="front-date"><span>{today()}</span></p>
+            <NitiDefinition headingId="front-title" />
+            <NitiDuty />
             <button type="button" className="front-search" onClick={() => window.dispatchEvent(new Event('nl:search'))}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
               <span>Search policies, elections, your municipality or a topic…</span><kbd>/</kbd>
@@ -79,12 +80,12 @@ export default function Home() {
               <li><Link to="/methodology/"><b>Every fact</b> sourced</Link></li>
               <li><Link to="/corrections/"><b>Corrections</b> made in public</Link></li>
             </ul>
-            <div className="front-topics"><span className="front-topics-label">Popular topics</span>{TOPICS.slice(0, 6).map((t) => <Link key={t.slug} to={`/policy/${t.slug}/`} style={{ '--c': t.color }}>{t.title}</Link>)}</div>
+
           </div>
           {lead && (
             <div className="front-lead">
               <span className="front-label">Featured</span>
-              <Link to={`/insights/${lead.slug}/`} className="front-lead-cover" tabIndex={-1} aria-hidden="true"><Cover color={leadTopic?.color} kicker={lead.category} ne={leadTopic?.ne} label={leadTopic?.title} video={!!lead.video} image={lead.cover} size="lg" /></Link>
+              <Link to={`/insights/${lead.slug}/`} className="front-lead-cover" tabIndex={-1} aria-hidden="true"><Cover color={leadTopic?.color} kicker={lead.category} ne={leadTopic?.ne} label={leadTopic?.title} video={!!lead.video} image={lead.cover} size="lg" eager /></Link>
               <h2><Link to={`/insights/${lead.slug}/`}>{lead.title}</Link></h2>
               <p>{lead.summary}</p>
               <span className="pcard-date"><time dateTime={lead.date}>{fmtDate(lead.date)}</time> · {lead.minutes} min read · {lead.author}</span>
@@ -95,6 +96,8 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      <StatementBand />
 
       <div className="countbar" role="note">
         <div className="container">

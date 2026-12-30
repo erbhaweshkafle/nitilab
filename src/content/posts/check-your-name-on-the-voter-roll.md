@@ -6,6 +6,10 @@ topic: elections-and-voting
 summary: "Three steps to make sure you can vote in the 2084 local elections: check the roll, register or update, and find your polling station."
 author: NiTi_LAB Editorial Desk
 updated: 2026-12-28
+cover: "https://images.pexels.com/photos/5926278/pexels-photo-5926278.jpeg"
+coverAlt: "A white ballot box with a VOTE sign on a table"
+coverCredit: "Sora Shimazaki"
+coverCreditUrl: "https://www.pexels.com/photo/photo-of-white-ballot-box-on-the-table-5926278/"
 sources:
   - label: "Election Commission of Nepal"
     url: "https://election.gov.np/"

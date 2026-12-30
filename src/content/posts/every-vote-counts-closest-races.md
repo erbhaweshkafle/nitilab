@@ -6,6 +6,10 @@ topic: elections-and-voting
 summary: "In 2022, 58 mayors and chairs won by fewer than 100 votes. In 2026, one House seat was decided by five. What the margins tell us about every single vote."
 author: NiTi_LAB Data Desk
 updated: 2026-12-29
+cover: "https://images.pexels.com/photos/1550337/pexels-photo-1550337.jpeg"
+coverAlt: "A hand placing a folded ballot into a ballot box"
+coverCredit: "Element5 Digital"
+coverCreditUrl: "https://www.pexels.com/photo/person-dropping-paper-on-box-1550337/"
 sources:
   - label: "Election Commission of Nepal: official results (2022 local, 2026 House)"
     url: "https://election.gov.np/"

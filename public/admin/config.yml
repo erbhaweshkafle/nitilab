@@ -65,7 +65,10 @@ collections:
         fields:
           - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
           - { name: note, label: What was wrong and what we changed, widget: text }
-      - { name: cover, label: Cover image (optional), widget: image, required: false }
+      - { name: cover, label: Cover photo (upload, or paste a Pexels image link), widget: image, required: false, hint: 'Pexels: open the photo, right-click it, Copy image address, paste here. Then fill in the three fields below.' }
+      - { name: coverAlt, label: Photo description (for screen readers), widget: string, required: false }
+      - { name: coverCredit, label: Photographer name, widget: string, required: false }
+      - { name: coverCreditUrl, label: Link to the photo page on Pexels, widget: string, required: false }
       - { name: video, label: YouTube link or ID (optional), widget: string, required: false, hint: 'Shown at the top of the article. You can also paste a YouTube link on its own line in the body.' }
       - { name: draft, label: Draft (hide from the site), widget: boolean, default: false, required: false }
       - { name: body, label: Article, widget: markdown, hint: 'Use ## for section headings. Paste a YouTube link on its own line to embed the video.' }

@@ -7,6 +7,10 @@ summary: "A short animation shows how the same local budget can be scattered acr
 author: NiTi_LAB Editorial Desk
 video: 0mAyoUV5_ok
 updated: 2026-12-26
+cover: "https://images.pexels.com/photos/20825921/pexels-photo-20825921.jpeg"
+coverAlt: "Aerial view of a hill village in Nepal with winding roads and green fields"
+coverCredit: "Prabin Sunar"
+coverCreditUrl: "https://www.pexels.com/photo/aerial-view-of-the-village-on-top-of-the-mountain-20825921/"
 sources:
   - label: "International IDEA: Same budget, two stories"
     url: "https://www.idea.int/news/same-budget-two-stories-how-local-governments-nepal-can-invest-and-impact-their-communities"

@@ -6,6 +6,10 @@ topic: local-government
 summary: "Local terms end on 19 May 2027, but the government has not fixed a polling date yet. Here is where things stand."
 author: NiTi_LAB Editorial Desk
 updated: 2026-12-29
+cover: "https://images.pexels.com/photos/31520637/pexels-photo-31520637.jpeg"
+coverAlt: "Kathmandu's skyline of houses and temples in daylight"
+coverCredit: "Roman Saienko"
+coverCreditUrl: "https://www.pexels.com/photo/scenic-view-of-kathmandu-cityscape-31520637/"
 sources:
   - label: "Kathmandu Post: Nepal has two major elections next year (22 November 2026)"
     url: "https://kathmandupost.com/politics/2026/11/22/nepal-has-two-major-elections-next-year-search-on-for-ways-to-hold-them-together"

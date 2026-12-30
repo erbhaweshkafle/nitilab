@@ -6,6 +6,10 @@ topic: transparency
 summary: "Good candidates answer with a place, a number and a date. Use these questions at the door, at a town hall or in the comments."
 author: NiTi_LAB Editorial Desk
 updated: 2026-12-27
+cover: "https://images.pexels.com/photos/24205559/pexels-photo-24205559.jpeg"
+coverAlt: "Neighbours sitting together in a traditional town square in Nepal"
+coverCredit: "The Duluwa"
+coverCreditUrl: "https://www.pexels.com/photo/a-group-of-people-sitting-outdoors-24205559/"
 sources:
   - label: "Springer: Local government in Nepal (country chapter)"
     url: "https://link.springer.com/chapter/10.1007/978-3-031-41283-7_12"

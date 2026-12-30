@@ -1,15 +1,21 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Arrow } from './Icons'
-import { fmtDate, renderMarkdown, topicBySlug, typeSlug } from '../lib/editorial'
+import { fmtDate, renderMarkdown, topicBySlug, typeSlug, imgUrl, imgSrcSet, photoSource } from '../lib/editorial'
 import { submitForm, FORM_ENDPOINT } from '../lib/submit'
 import { CONTACT } from '../lib/site'
 import { copyText } from '../lib/toast'
 
 /* Typographic cover: navy paper, the topic's name in Devanagari, a thin topic-colour rule.
    Colour carries meaning (topic and article type), not decoration. */
-export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size = 'md' }) {
-  if (image) return <div className={`cover cover--${size} cover--img`}><img src={image} alt="" loading="lazy" />{video && <span className="cover-play" aria-hidden="true" />}</div>
+export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size = 'md', alt = '', eager = false }) {
+  if (image) return (
+    <div className={`cover cover--${size} cover--img`} style={{ '--c': color }}>
+      <img src={imgUrl(image, 800, 450)} srcSet={imgSrcSet(image)} sizes={size === 'lg' ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 600px) 100vw, 33vw'} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="450" />
+      {kicker && <span className={`cover-kicker type type--${typeSlug(kicker)}`} aria-hidden="true">{kicker}</span>}
+      {video && <span className="cover-play" aria-hidden="true" />}
+    </div>
+  )
   return (
     <div className={`cover cover--${size}`} style={{ '--c': color }} aria-hidden="true">
       {kicker && <span className={`cover-kicker type type--${typeSlug(kicker)}`}>{kicker}</span>}
@@ -17,6 +23,21 @@ export function Cover({ color = '#1d4ed8', label, kicker, ne, video, image, size
       {label && <span className="cover-label">{label}</span>}
       {video && <span className="cover-play" />}
     </div>
+  )
+}
+
+/* Lead photo with a visible credit line */
+export function Photo({ post, size = 'lg' }) {
+  const t = topicBySlug(post.topic)
+  if (!post.cover) return null
+  const src = photoSource(post.cover)
+  return (
+    <figure className="photo">
+      <Cover image={post.cover} alt={post.coverAlt} color={t?.color} size={size} eager />
+      {(post.coverCredit || src) && (
+        <figcaption>{post.coverAlt && <span>{post.coverAlt}. </span>}Photo: {post.coverCreditUrl ? <a href={post.coverCreditUrl} target="_blank" rel="noopener noreferrer">{post.coverCredit || 'photographer'}</a> : post.coverCredit}{src ? ` / ${src}` : ''}</figcaption>
+      )}
+    </figure>
   )
 }
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SectionHead, Seg } from '../components/UI'
-import { PostCard, ArticleBody, ShareRow, NewsletterBand, LiteYouTube, Cover, TypeLabel, SourceList } from '../components/Editorial'
+import { PostCard, ArticleBody, ShareRow, NewsletterBand, LiteYouTube, Cover, TypeLabel, SourceList, Photo } from '../components/Editorial'
 import { HaveYourSay } from '../components/Interactive'
 import { Arrow } from '../components/Icons'
 import { POSTS, postBySlug, topicBySlug, fmtDate, typeOf } from '../lib/editorial'
@@ -87,7 +87,7 @@ export function ArticlePage() {
           <ShareRow title={p.title} />
           <p className="topic-lede">{p.summary}</p>
           {p.video && <div className="article-video"><LiteYouTube id={p.video} title={p.title} /></div>}
-          {p.cover && !p.video && <div className="article-cover"><Cover image={p.cover} size="lg" /></div>}
+          {p.cover && !p.video && <div className="article-cover"><Photo post={p} /></div>}
           <ArticleBody markdown={p.body} />
           <SourceList sources={p.sources} />
           <div className="article-end">

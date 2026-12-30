@@ -120,6 +120,9 @@ export const POSTS = Object.entries(files).map(([path, raw]) => {
     author: data.author || 'NiTi_LAB',
     color: data.color || '#1d4ed8',
     cover: data.cover ? withBase(data.cover) : '',
+    coverAlt: data.coverAlt || '',
+    coverCredit: data.coverCredit || '',
+    coverCreditUrl: data.coverCreditUrl || '',
     video: youTubeId(data.video || ''),
     draft: data.draft === true,
     updated: data.updated ? String(data.updated).slice(0, 10) : '',
@@ -142,3 +145,13 @@ export const fmtDate = (d) => {
   const dt = new Date(`${d}T12:00:00`)
   return Number.isNaN(dt.getTime()) ? d : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
+
+/* Responsive image URL. Pexels and Unsplash resize on their CDN, so cards download small files. */
+export function imgUrl(url, w, h) {
+  if (!url) return ''
+  if (/images\.pexels\.com/.test(url)) return `${url.split('?')[0]}?auto=compress&cs=tinysrgb&w=${w}${h ? `&h=${h}&fit=crop` : ''}`
+  if (/images\.unsplash\.com/.test(url)) return `${url.split('?')[0]}?auto=format&q=70&w=${w}${h ? `&h=${h}&fit=crop` : ''}`
+  return url
+}
+export const imgSrcSet = (url, ratio = 9 / 16) => [480, 800, 1200, 1600].map((w) => `${imgUrl(url, w, Math.round(w * ratio))} ${w}w`).join(', ')
+export const photoSource = (url = '') => (/pexels\.com/.test(url) ? 'Pexels' : /unsplash\.com/.test(url) ? 'Unsplash' : '')
