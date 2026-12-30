@@ -2279,3 +2279,162 @@ a:hover .cover-blocks, .pcard:hover .cover-blocks { transform: translateY(-4px) 
   .statement-band .sw > span, .statement-band p { transform: none; opacity: 1; transition: none; }
 }
 .front-intro h1.niti-word { animation: none; }
+
+/* ── Hero v3: typewriter नीति + growing policy plant ───────────────── */
+.front-grid { align-items: center; }
+.niti-ink { animation: none; clip-path: none; -webkit-text-stroke: 0; color: var(--navy-i); }
+.niti-type { display: inline-flex; align-items: center; min-width: 2.2em; min-height: 1.15em; }
+.niti-caret { display: inline-block; width: .07em; min-width: 4px; height: .9em; margin-left: .06em; background: var(--red); animation: caretBlink 1s steps(1) infinite; }
+.niti-type.is-done .niti-caret { animation: caretBlink 1s steps(1) infinite, caretGone .3s ease 3s forwards; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+@keyframes caretGone { to { width: 0; min-width: 0; margin: 0; opacity: 0; } }
+/* timing after typing (about 1.5s) */
+.niti-word::after { animation-delay: 1.55s; }
+.niti-mean::before { animation-delay: 1.5s; }
+.niti-mean > p:nth-child(1) { animation-delay: 1.65s; }
+.niti-mean > p:nth-child(2) { animation-delay: 1.85s; }
+.niti-mean > p:nth-child(3) { animation-delay: 2.05s; }
+.niti-eq::after { animation-delay: 2.2s; }
+.niti-duty { animation-delay: 2.3s; }
+.front-intro { padding-top: .5rem; }
+
+.grow { margin: 0; }
+.grow-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.grow-svg .g-ne { font-size: 15px; font-weight: 750; fill: var(--navy-i); }
+.grow-svg .g-en { font-size: 12px; font-weight: 500; fill: var(--muted); }
+.g-sun circle { fill: #f6b93b; }
+.g-rays line { stroke: #f6b93b; stroke-width: 3; stroke-linecap: round; }
+.g-can-body, .g-can-spout { fill: var(--brand); }
+.g-can-handle { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
+.g-drop { fill: #60a5fa; opacity: 0; }
+.g-soil { fill: #efe6d8; }
+.g-soil-title { font-size: 17px; font-weight: 800; fill: #6b4f2a; }
+.g-soil-sub { font-size: 12px; font-weight: 600; fill: #8a6d45; }
+.g-roots path { fill: none; stroke: #8a6d45; stroke-width: 3; stroke-linecap: round; }
+.g-root-l, .g-root-r { fill: #6b4f2a !important; }
+.g-stem { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.g-leaf path:first-child { fill: #22a06b; }
+.g-leaf .g-vein { fill: none; stroke: #0f6e4a; stroke-width: 1.5; opacity: .6; }
+.g-flower ellipse { fill: #fca5a5; stroke: #fff; stroke-width: 1.5; }
+.g-flower-core { fill: #f6b93b; }
+
+/* start states (before growing) */
+.grow-svg .g-roots path { stroke-dasharray: 160; stroke-dashoffset: 160; }
+.grow-svg .g-leaf { transform: scale(0); }
+.grow-svg .g-label, .grow-svg .g-root-l, .grow-svg .g-root-r, .grow-svg .g-flower-label, .grow-svg .g-soil-title, .grow-svg .g-soil-sub { opacity: 0; }
+.grow-svg .g-flower { transform: scale(0); transform-origin: 240px 108px; }
+.grow-svg .g-sun, .grow-svg .g-can { opacity: 0; }
+
+/* growing */
+.grow-svg.is-growing .g-soil-title, .grow-svg.is-growing .g-soil-sub { animation: gFade .6s ease .1s forwards; }
+.grow-svg.is-growing .g-roots path { animation: gDraw 1.1s ease .3s forwards; }
+.grow-svg.is-growing .g-root-l, .grow-svg.is-growing .g-root-r { animation: gFade .5s ease 1.1s forwards; }
+.grow-svg.is-growing .g-can { animation: gFade .6s ease .6s forwards; }
+.grow-svg.is-growing .g-drop { animation: gDrip 1.8s ease-in infinite; }
+.grow-svg.is-growing .g-sun { animation: gFade .8s ease .9s forwards; }
+.grow-svg.is-growing .g-rays { transform-origin: 420px 62px; animation: gSpin 24s linear infinite; }
+.grow-svg.is-growing .g-stem { animation: gStem 1.8s cubic-bezier(.4,0,.2,1) 1s forwards; }
+.grow-svg.is-growing .g-leaf { animation-name: gLeaf, gSway; animation-duration: .7s, 4s; animation-timing-function: cubic-bezier(.3,1.5,.5,1), ease-in-out; animation-fill-mode: forwards, none; animation-iteration-count: 1, infinite; }
+.grow-svg.is-growing .g-label { animation: gFade .5s ease forwards; }
+.grow-svg.is-growing .g-flower { animation: gBloom .9s cubic-bezier(.3,1.6,.5,1) 4.4s forwards; }
+.grow-svg.is-growing .g-flower-label { animation: gFade .5s ease 4.9s forwards; }
+@keyframes gFade { to { opacity: 1; } }
+@keyframes gDraw { to { stroke-dashoffset: 0; } }
+@keyframes gStem { to { stroke-dashoffset: 0; } }
+@keyframes gLeaf { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes gSway { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1) rotate(-4deg); } }
+@keyframes gBloom { from { transform: scale(0) rotate(-60deg); } to { transform: scale(1) rotate(0); } }
+@keyframes gSpin { to { transform: rotate(360deg); } }
+@keyframes gDrip { 0% { opacity: 0; transform: translateY(0); } 12% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: 0; transform: translateY(150px); } }
+.grow figcaption { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .6rem 1rem; margin-top: .6rem; font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.grow figcaption > span { flex: 1 1 260px; }
+.grow figcaption b { color: var(--navy-i); }
+.grow-replay { flex: none; border: 1px solid var(--line-strong); background: #fff; border-radius: 4px; padding: .4rem .7rem; font: inherit; font-size: .85rem; font-weight: 650; color: var(--navy-i); cursor: pointer; min-height: 36px; }
+.grow-replay:hover { border-color: var(--navy-i); }
+@media (max-width: 900px) { .grow { max-width: 520px; margin: 1rem auto 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .niti-caret { display: none; }
+  .grow-svg .g-roots path, .grow-svg .g-stem { stroke-dashoffset: 0; animation: none !important; }
+  .grow-svg .g-leaf, .grow-svg .g-flower { transform: none; animation: none !important; }
+  .grow-svg .g-label, .grow-svg .g-root-l, .grow-svg .g-root-r, .grow-svg .g-flower-label, .grow-svg .g-soil-title, .grow-svg .g-sun, .grow-svg .g-can { opacity: 1; animation: none !important; }
+  .grow-svg .g-drop, .grow-svg .g-rays { animation: none !important; }
+}
+/* plant v2: word leaves, poured policy words */
+.g-leaf path { fill: #22a06b; }
+.grow-svg .g-leaf-ne { font-size: 15px; font-weight: 800; fill: #fff; }
+.grow-svg .g-leaf-en { font-size: 10.5px; font-weight: 600; fill: #e3f6ec; letter-spacing: .02em; }
+.g-can-label { font-size: 15px; font-weight: 800; fill: #fff; }
+.grow-svg .g-word { opacity: 0; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.grow-svg .g-word-ne { font-size: 14px; font-weight: 800; fill: var(--brand); }
+.grow-svg .g-word-en { font-size: 10.5px; font-weight: 600; fill: #3b6fd8; }
+.grow-svg.is-growing .g-word { animation: gPour 4.5s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes gPour {
+  0% { opacity: 0; transform: translate(0, 0) scale(.7); }
+  8% { opacity: 1; transform: translate(-3px, 10px) scale(1); }
+  70% { opacity: 1; transform: translate(-22px, 196px) scale(1); }
+  82% { opacity: 0; transform: translate(-24px, 226px) scale(.6); }
+  100% { opacity: 0; transform: translate(-24px, 226px) scale(.6); }
+}
+.grow-svg .g-pour { opacity: 0; }
+.grow-svg.is-growing .g-pour { opacity: 1; transition: opacity .3s 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .grow-svg .g-word { animation: none !important; opacity: 0; }
+  .grow-svg .g-word:nth-child(1) { opacity: 1; transform: translate(-6px, 60px); }
+  .grow-svg .g-word:nth-child(2) { opacity: 1; transform: translate(-10px, 130px); }
+}
+.grow-svg .g-word { transform-box: fill-box; transform-origin: center; }
+
+/* ── Word tree (hero, right side) ─────────────────────────────── */
+.wtree .wt-ground { fill: #d9f2c4; }
+.wtree .wt-grass path { fill: none; stroke: #4ade80; stroke-width: 2.5; stroke-linecap: round; }
+.wtree .wt-ground-ne { font-size: 15px; font-weight: 800; fill: #3f6212; }
+.wtree .wt-ground-en { font-size: 11px; font-weight: 600; fill: #4d7c0f; }
+.wtree .wt-trunk { fill: none; stroke: #6b4423; stroke-width: 30; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wtree .wt-trunk-base { fill: #6b4423; }
+.wtree .wt-branch { fill: none; stroke: #7a4f2a; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wtree .wt-leaf { transform: scale(0); transform-box: fill-box; transform-origin: center; }
+.wtree .wt-bloom { opacity: 0; transform: scale(0); transform-box: fill-box; transform-origin: center; }
+.wtree .wt-glow { opacity: 0; }
+.wtree .wt-word { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; }
+.wtree .wt-ne { font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.wtree .wt-en { font-size: 11px; font-weight: 700; letter-spacing: .02em; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; opacity: .9; }
+.wtree .wt-can { opacity: 0; }
+.wtree .wt-can-body, .wtree .wt-can-spout { fill: var(--brand); }
+.wtree .wt-can-handle { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
+.wtree .wt-can-label { font-size: 15px; font-weight: 800; fill: #fff; }
+.wtree .wt-can-ne { font-size: 16px; font-weight: 800; fill: var(--navy-i); }
+.wtree .wt-can-en { font-size: 12px; font-weight: 600; fill: var(--muted); }
+.wtree .wt-drop { opacity: 0; transform-box: fill-box; transform-origin: center; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.wtree .wt-drop-ne { font-size: 13px; font-weight: 800; fill: var(--brand); }
+.wtree .wt-drop-en { font-size: 9.5px; font-weight: 700; fill: #3b6fd8; }
+
+.wtree.is-growing .wt-glow { animation: gFade 1.2s ease .2s forwards; }
+.wtree.is-growing .wt-can { animation: gFade .5s ease .5s forwards; }
+.wtree.is-growing .wt-drop { animation: wtPour 3.6s cubic-bezier(.45,.05,.55,.95) infinite; }
+.wtree.is-growing .wt-trunk { animation: gStem 1s cubic-bezier(.4,0,.2,1) .4s forwards; }
+.wtree.is-growing .wt-branch { animation: gStem .8s cubic-bezier(.4,0,.2,1) forwards; }
+.wtree.is-growing .wt-leaf { animation: gLeaf .5s cubic-bezier(.3,1.6,.5,1) forwards; }
+.wtree.is-growing .wt-bloom { animation: wtBloom .6s cubic-bezier(.3,1.6,.5,1) forwards; }
+.wtree.is-growing .wt-word { animation-name: wtWord, wtFloat; animation-duration: .6s, 5s; animation-timing-function: cubic-bezier(.3,1.5,.5,1), ease-in-out; animation-fill-mode: forwards, none; animation-iteration-count: 1, infinite; }
+@keyframes wtWord { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes wtFloat { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes wtBloom { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes wtPour {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  10% { opacity: 1; transform: translate(2px, 6px) scale(1); }
+  72% { opacity: 1; transform: translate(14px, 70px) scale(1); }
+  86% { opacity: 0; transform: translate(16px, 86px) scale(.5); }
+  100% { opacity: 0; transform: translate(16px, 86px) scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wtree .wt-trunk, .wtree .wt-branch { stroke-dashoffset: 0; animation: none !important; }
+  .wtree .wt-leaf, .wtree .wt-bloom, .wtree .wt-word { opacity: 1; transform: none; animation: none !important; }
+  .wtree .wt-glow, .wtree .wt-can { opacity: 1; animation: none !important; }
+  .wtree .wt-drop { animation: none !important; }
+}
+.wtree .wt-trunk { fill: #6b4423; stroke: none; stroke-dasharray: none; stroke-dashoffset: 0; transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; }
+.wtree .wt-bark { fill: none; stroke: #4a2e17; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.wtree.is-growing .wt-trunk { animation: wtTrunk .9s cubic-bezier(.3,1.2,.5,1) .4s forwards; }
+.wtree.is-growing .wt-bark { animation: gFade .5s ease 1.2s forwards; }
+@keyframes wtTrunk { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .wtree .wt-trunk { transform: none; animation: none !important; } .wtree .wt-bark { opacity: 1; } }

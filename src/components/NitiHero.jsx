@@ -13,10 +13,27 @@ export const ROLES = [
 
 const HOLD = 3800
 
+/* Types नीति one letter at a time, with a blinking cursor */
+function Typewriter({ text, start = 350, speed = 280 }) {
+  const chars = Array.from(text)
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [n, setN] = useState(reduce ? chars.length : 0)
+  useEffect(() => {
+    if (n >= chars.length) return
+    const t = setTimeout(() => setN((x) => x + 1), n === 0 ? start : speed)
+    return () => clearTimeout(t)
+  }, [n])
+  return (
+    <span className={`niti-type ${n >= chars.length ? 'is-done' : ''}`} aria-hidden="true">
+      <span lang="ne">{chars.slice(0, n).join('')}</span><span className="niti-caret" />
+    </span>
+  )
+}
+
 export function NitiDefinition({ headingId }) {
   return (
     <div className="niti-def">
-      <h1 className="niti-word" id={headingId}><span lang="ne" className="niti-ink" data-text="नीति">नीति</span><span className="visually-hidden">: Policy, explained for every Nepali</span></h1>
+      <h1 className="niti-word" id={headingId}><Typewriter text="नीति" /><span className="visually-hidden">नीति (Niti): Policy, explained for every Nepali</span></h1>
       <div className="niti-mean">
         <p className="niti-head"><b>Niti</b><span>noun</span><b className="niti-eq">= Policy</b></p>
         <p>The plan a government follows to decide, spend and serve.</p>

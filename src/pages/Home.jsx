@@ -8,6 +8,7 @@ import { CIVIC_TOOLS } from '../components/Civic'
 import { Cover, TopicTile, VideoCard, QuizCard, NewsletterBand, SeeAll, TypeLabel } from '../components/Editorial'
 import { SocialSection } from '../components/Social'
 import { NitiDefinition, NitiDuty, StatementBand } from '../components/NitiHero'
+import GrowingPolicy from '../components/GrowingPolicy'
 import { Arrow } from '../components/Icons'
 import { daysUntil } from '../lib/hooks'
 import { DATES } from '../lib/site'
@@ -61,14 +62,11 @@ function SecHead({ n, kicker, title, id, children, to, cta }) {
 
 export default function Home() {
   const days = daysUntil(DATES.localTermsEnd)
-  const [lead, ...more] = POSTS
-  const leadTopic = lead && topicBySlug(lead.topic)
   return (
     <>
       <section className="ed-front" aria-labelledby="front-title">
         <div className="container front-grid">
           <div className="front-intro">
-            <p className="front-date"><span>{today()}</span></p>
             <NitiDefinition headingId="front-title" />
             <NitiDuty />
             <button type="button" className="front-search" onClick={() => window.dispatchEvent(new Event('nl:search'))}>
@@ -82,18 +80,7 @@ export default function Home() {
             </ul>
 
           </div>
-          {lead && (
-            <div className="front-lead">
-              <span className="front-label">Featured</span>
-              <Link to={`/insights/${lead.slug}/`} className="front-lead-cover" tabIndex={-1} aria-hidden="true"><Cover color={leadTopic?.color} kicker={lead.category} ne={leadTopic?.ne} label={leadTopic?.title} video={!!lead.video} image={lead.cover} size="lg" eager /></Link>
-              <h2><Link to={`/insights/${lead.slug}/`}>{lead.title}</Link></h2>
-              <p>{lead.summary}</p>
-              <span className="pcard-date"><time dateTime={lead.date}>{fmtDate(lead.date)}</time> · {lead.minutes} min read · {lead.author}</span>
-              <ul className="front-more">
-                {more.slice(0, 2).map((p) => <li key={p.slug}><TypeLabel type={p.category} /><Link to={`/insights/${p.slug}/`}>{p.title}</Link><span className="pcard-date">{fmtDate(p.date)}</span></li>)}
-              </ul>
-            </div>
-          )}
+          <GrowingPolicy />
         </div>
       </section>
 
